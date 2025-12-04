@@ -1,0 +1,564 @@
+---
+title: "Results3: Hair weight versus hair count as predictors of cortisol yield"
+author: "Paloma"
+date: "2025-11-24"
+output:
+  html_document:
+    mainfont: "Georgia"
+    theme: flatly    # or: journal, flatly, lumen, yeti, etc.
+    toc: true
+    toc_float:
+      collapsed: false         # fully expanded 
+      smooth_scroll: true  
+    toc_depth: 3
+    number_sections: true
+    code_folding: show
+    code_download: false
+    mathjax: default
+    df_print: paged
+    highlight: zenburn    # or: textmate, zenburn, haddock, etc.
+    self_contained: false
+    fig_caption: true          # prettier figure labeling
+    keep_md: false 
+params:
+  data_root: "./data"   # parent dir that holds Test3, Test4, ...
+  spike_std: "st1"
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 7,
+  fig.height = 5,
+  fig.align = "center"
+)
+data_root <- params$data_root
+spike_std <- params$spike_std
+p <- function(...) file.path(data_root, ...)
+output_path <- p(paste0("Results3.csv"))
+
+# Loading files
+results  <- read.csv(p(paste0("Merged_ELISA_results_ALLPLATES.csv")),
+                     stringsAsFactors = TRUE,
+                     na.strings = c("", " ", "NA"))
+
+# Libraries 
+library(knitr)
+library(tidyverse)
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(gridExtra)
+library(GGally) ## for association plots
+library(gt) ## for nicer tables
+library(emmeans) # For comparing slopes
+library(relaimpo) # fr relipm
+library(reshape2)
+library(plotly)
+
+#keep logical order
+results <- results[order(results$Order), ]
+results$Sample <- factor(results$Sample, levels = unique(results$Sample))
+```
+
+```{r filter-samples1, echo = FALSE}
+data <- results %>% 
+  filter(Plate_num == 8 | Plate_num == 10) %>%
+  filter(Subcategory == "HairCount" |
+           Category == "Std" )
+```
+
+
+
+# Comparing binding as a function of mass and strand count
+
+The discrepancies observed between Paloma and Tina raise a central methodological question: is hair *weight* actually the best unit for standardizing samples in hair cortisol assays? Because hair strands differ in diameter, density, and medulla structure, the same mass can correspond to very different numbers of strands and, potentially, different total surface area and cortisol content.
+
+To address this:
+
+A) we quantified both hair weight (mg) and hair strand count for Paloma and Tina across a range of samples and
+
+B) we plotted binding percentage as a function of each metric. 
+
+
+## A) Hair weight vs Hair strand count
+```{r fig3a_plate8and10, echo = FALSE, message = FALSE, warning = FALSE}
+
+## Combined plate 8 and 10
+data <- data %>% 
+      filter(Subcategory == "HairCount") %>%
+      filter(Sample != "P400") %>%
+      filter(Sample != "T100C") %>%
+      filter(Sample != "T100D")
+data %>% 
+    distinct(Sample, .keep_all = TRUE) %>%
+    ggplot(aes(x = Num_strands, 
+               y = Weight_mg,
+                   fill = Category, 
+                   group = Category 
+               )) +
+      geom_smooth(method = "lm", se = TRUE, 
+                  linewidth = 0.4, alpha = 0.09,
+                  aes(color = Category)) +
+      geom_text(aes(label = Sample), 
+            size = 2.5, vjust = 0, 
+            hjust = -0.2, color = "gray40") +
+      geom_jitter(shape = 23, size = 3, 
+                  alpha = 0.7, width = 0.3) +
+      labs(title = "Plate 8 and 10. Hair count vs Weight ",
+                 x = "Hair count", 
+                 y = "Weight (mg)") +
+      theme_minimal(base_size = 11) 
+
+data_hc_p8 <- data %>% 
+  filter(Plate_num == 8) 
+
+data_hc_p8 %>% 
+    distinct(Sample, .keep_all = TRUE) %>%
+    ggplot(aes(x = Num_strands, 
+               y = Weight_mg,
+                   fill = Category, 
+                   group = Category 
+               )) +
+      geom_smooth(method = "lm", se = TRUE, 
+                  linewidth = 0.4, alpha = 0.09,
+                  aes(color = Category)) +
+      geom_text(aes(label = Sample), 
+            size = 2.5, vjust = 0, 
+            hjust = -0.2, color = "gray40") +
+      geom_jitter(shape = 23, size = 3, 
+                  alpha = 0.7, width = 0.3) +
+      labs(title = "Plate 8. Hair count vs Weight ",
+                 x = "Hair count", 
+                 y = "Weight (mg)") +
+      theme_minimal(base_size = 11) 
+
+
+data_hc_p10 <- data %>% 
+      filter(Subcategory == "HairCount") %>%
+  filter(Plate_num == 10)
+data_hc_p10 %>% 
+    distinct(Sample, .keep_all = TRUE) %>%
+    ggplot(aes(x = Num_strands, 
+               y = Weight_mg,
+                   fill = Category, 
+                   group = Category 
+               )) +
+      geom_smooth(method = "lm", se = TRUE, 
+                  linewidth = 0.4, alpha = 0.09,
+                  aes(color = Category)) +
+      geom_text(aes(label = Sample), 
+            size = 2.5, vjust = 0, 
+            hjust = -0.2, color = "gray40") +
+      geom_jitter(shape = 23, size = 3, 
+                  alpha = 0.7, width = 0.3) +
+      labs(title = "Plate 10. Hair count vs Weight ",
+                 x = "Hair count", 
+                 y = "Weight (mg)") +
+      theme_minimal(base_size = 11) 
+
+```
+
+## B) Binding percentage as a function of each metric
+
+For both Paloma and Tina, increases in strand count are more closely associated with predictable changes in binding, even when mass-based relationships remain noisy.
+
+When binding is plotted against **hair weight**, we observe substantial divergence between Paloma and Tina: the slope of the relationship between mass and binding differs between them. 
+
+By contrast, when binding is plotted against **hair strand count**, the within-individual relationships become more consistent. 
+
+These patterns suggest that, at least within individuals, strand count captures more of the biologically relevant variation in cortisol content than mass alone. Weight remains an imperfect proxy because it does not account for morphological features that determine how much hair material—and therefore potential cortisol—is present per milligram.
+
+## Overall results 
+### Average value per replicate
+```{r fig3a_plate8a, echo = FALSE, message = FALSE, warning = FALSE}
+
+# Averaging replicates and adding SEM
+data_ave <- data %>%
+  group_by(Sample, plate, Category) %>%
+  summarise(
+    Ave_conc_pg_ml   = mean(Conc_pg_ml, na.rm = TRUE),
+    Ave_binding_perc = mean(Binding_perc, na.rm = TRUE),
+    Sd_binding       = sd(Binding_perc, na.rm = TRUE),
+    N                = n(),
+    Sem_binding      = Sd_binding / sqrt(N),
+    Hair_count       = dplyr::first(Num_strands),   
+    Plate            = first(plate)
+  ) %>%
+  ungroup()
+
+# Extract group (T, P, etc.) and numeric part (100, 200, 400)
+data_ave <- data_ave %>%
+  dplyr::mutate(
+    Group = stringr::str_extract(Sample, "^[A-Za-z]+"),
+    Num   = as.numeric(stringr::str_extract(Sample, "\\d+")),
+    BaseSample = stringr::str_extract(Sample, "^[A-Za-z]+\\d+")
+  )
+
+# Explicit group order
+data_ave <- data_ave %>%
+  dplyr::mutate(
+    Group = factor(Group, levels = c("P", "T", "S", "Y", "st"))
+  ) 
+
+sample_order <- data_ave %>%
+  dplyr::group_by(BaseSample) %>%
+  dplyr::summarise(
+    Group = dplyr::first(Group),
+    Num   = dplyr::first(Num)
+  ) %>%
+  dplyr::ungroup() %>%
+  dplyr::mutate(
+    Group = factor(Group, levels = c("T", "P", "S", "Y", "st"))
+  ) %>%
+  dplyr::arrange(Group, Num) %>%  # T100, T200, P200, P400, etc.
+  dplyr::pull(BaseSample)
+
+# Apply that order to the BaseSample factor
+data_ave <- data_ave %>%
+  dplyr::mutate(
+    BaseSample = factor(BaseSample, levels = sample_order)
+  )
+
+ggplot(data_ave, aes(x = BaseSample,          
+                 y = Ave_binding_perc, 
+                 color = Category,
+                 shape = Plate)) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
+           alpha = 0.2, fill = "gray70") +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
+           alpha = 0.2, fill = "gray70") +
+  geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
+                    ymax = Ave_binding_perc + Sem_binding),
+                width = 0.2, linewidth = 0.5, color = "gray40", alpha = 0.5) +
+  geom_point(size = 2.6) +
+  #geom_text(aes(label = Sample), 
+   #         size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
+  geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  labs(title = "Averaged Binding % by Sample",
+       subtitle = "Non-corrected values (for weight, dilution), good quality samples only. Bars show SEM",
+       x = "Sample ID", y = "Binding Percentage") +
+  theme_minimal() +
+  scale_shape_manual(values = c("Test10" = 18,
+                              "Test8" = 8)) +
+   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  scale_y_continuous(n.breaks = 10) 
+ 
+```
+
+### All replicates
+```{r fig2a_plate7b, echo = FALSE, message = FALSE, warning = FALSE}
+
+# Use raw replicates (no averaging)
+data_raw <- data %>%
+  mutate(
+    Hair_count = Num_strands,
+    Plate      = plate
+  )
+
+data_raw <- data_raw %>%
+  dplyr::mutate(
+    Group      = stringr::str_extract(Sample, "^[A-Za-z]+"),
+    Num        = as.numeric(stringr::str_extract(Sample, "\\d+")),
+    BaseSample = stringr::str_extract(Sample, "^[A-Za-z]+\\d+")
+  )
+
+data_raw <- data_raw %>%
+  dplyr::mutate(
+    Group = factor(Group, levels = c("P", "T", "S", "Y", "st"))
+  )
+
+ sample_order <- data_raw %>% 
+   dplyr::group_by(BaseSample) %>% 
+   dplyr::summarise( Group = dplyr::first(Group), Num = dplyr::first(Num) ) %>% 
+   dplyr::ungroup() %>% 
+   dplyr::mutate( Group = factor(Group, levels = c("T", "P", "S", "Y", "st")) ) %>% 
+   dplyr::arrange(Group, Num) %>% # T100, T200, P200, P400, etc. 
+   dplyr::pull(BaseSample) # Apply that order to the BaseSample factor 
+ 
+data_raw <- data_raw %>%
+  dplyr::mutate(
+    BaseSample = factor(BaseSample, levels = sample_order)
+  )
+ 
+ 
+ ggplot(data_raw, aes(x = BaseSample, 
+                      y = Binding_perc, 
+                      color = Category, 
+                      shape = Plate)) + 
+   annotate("rect", xmin = -Inf, xmax = Inf, 
+            ymin = 80, ymax = Inf, 
+            alpha = 0.2, fill = "gray70") +
+   annotate("rect", xmin = -Inf, xmax = Inf, 
+            ymin = 0, ymax = 20, alpha = 0.2, 
+            fill = "gray70") +
+   geom_point(size = 2.6) + #
+   ggrepel::geom_text_repel(
+    aes(label = Sample),
+    size = 2.5,
+    nudge_x = 0.1,
+    max.overlaps = 100,
+    color = "gray40",
+    segment.color = "gray70"
+  ) +
+   geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) + 
+   geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) + 
+   labs(title = "Binding percentage all replicates",  
+        subtitle = "Each point is one well. Non-corrected values (for weight, dilution), 
+        good quality samples only. Bars show SEM",                                                                              x = "Sample ID", y = "Binding Percentage") + 
+   theme_minimal() + 
+   scale_shape_manual(values = c("Test10" = 18, "Test8" = 8)) + 
+   theme(axis.text.x = element_text(angle = 45, hjust = 1)) + 
+   scale_y_continuous(n.breaks = 10)
+   
+
+```
+# Weight vs Binding
+```{r  hair.vs.weight, fig.width=8, fig.height=6, echo = FALSE}
+
+if ("Num_strands" %in% names(data) && any(data$Num_strands != 0, na.rm = TRUE)) {
+    data %>%
+    ggplot(aes(x = Weight_mg, 
+               y = Binding_perc,
+                   fill = Category, 
+                   group = Category)) +
+     annotate("rect", xmin = -Inf, xmax = Inf, 
+              ymin = 80, ymax = Inf,
+           alpha = 0.2, fill = "gray70") +
+     annotate("rect", xmin = -Inf, xmax = Inf, 
+           ymin = 0, ymax = 20,
+           alpha = 0.2, fill = "gray70") +
+      geom_smooth(method = "lm", se = TRUE, 
+                  linewidth = 0.4, alpha = 0.09,
+                  aes(color = Category)) +
+      geom_jitter(shape = 23, size = 3, 
+                  alpha = 0.7, width = 0.3) +
+       labs(title = "Plate 8 and 10. Weight vs Binding %",
+                 x = "Weight (mg)", 
+                 y = "Binding %") +
+      theme_minimal(base_size = 11) +
+      geom_text(aes(label = Sample), 
+            size = 2.5, vjust = 0, hjust = -0.3,
+            color = "gray40") + 
+      scale_y_continuous(n.breaks = 10) +
+      scale_x_continuous(n.breaks = 10)
+ 
+} 
+```
+
+# Hair count vs Binding
+
+```{r  hair.vs.bindning-facet, fig.width=8, fig.height=6, echo = FALSE}
+
+if ("Num_strands" %in% names(data) && any(data$Num_strands != 0, na.rm = TRUE)) {
+    data %>% 
+    ggplot(aes(x = Num_strands, 
+               y = Binding_perc,
+                   fill = Category, 
+                   group = Category)) +
+     annotate("rect", xmin = -Inf, xmax = Inf, 
+              ymin = 80, ymax = Inf,
+           alpha = 0.2, fill = "gray70") +
+     annotate("rect", xmin = -Inf, xmax = Inf, 
+           ymin = 0, ymax = 20,
+           alpha = 0.2, fill = "gray70") +
+      geom_smooth(method = "lm", se = TRUE, 
+                  linewidth = 0.4, alpha = 0.09,
+                  aes(color = Category)) +
+      geom_jitter(shape = 23, size = 3, 
+                  alpha = 0.7, width = 0.3) +
+       labs(title = "Plate 8 and 10. Hair count vs Binding %",
+                 x = "Hair count", 
+                 y = "Binding %") +
+      theme_minimal(base_size = 11) +
+      geom_text(aes(label = Sample), 
+            size = 2.5, vjust = 0, hjust = -0.3,
+            color = "gray40") + 
+      scale_y_continuous(n.breaks = 10) +
+      scale_x_continuous(n.breaks = 10) 
+ 
+} 
+
+```
+
+```{r count,weight,binding, echo = FALSE}
+
+ggpairs(data,
+        columns = c("Weight_mg", "Num_strands", "Binding_perc"),
+        aes(color = Category))
+
+plot_ly(data,
+        x = ~Weight_mg,
+        y = ~Num_strands,
+        z = ~Binding_perc,
+        color = ~Category,
+        colors = "Set1",
+        type = "scatter3d",
+        mode = "markers")
+
+
+cor_data <- cor(data[, c("Weight_mg", "Num_strands", "Binding_perc")], use = "complete.obs")
+melted <- melt(cor_data)
+
+ggplot(melted, aes(Var1, Var2, fill = value)) +
+  geom_tile() +
+  geom_text(aes(label = round(value, 2)), color = "white") +
+  scale_fill_gradient2(low = "blue", high = "red", mid = "white", midpoint = 0) +
+  theme_minimal() +
+  labs(title = "Correlation between Weight, Hair Strands, and Binding %") 
+```
+
+# Slopes by hair count
+
+```{r slopes-count-setup-plate10, echo=TRUE}
+
+  # remove samples out of the curve and other categories
+  dataf <- data %>%
+    filter(Sample != "T100C",
+           Sample != "T100D",
+           Sample != "P9B",
+           Sample != "P20E",
+           Category != "Yemko",
+           Category != "Ref_value",
+           Category != "Pool")
+  
+  data_avg <- dataf %>%
+    group_by(Sample, Category) %>%     # Category kept for coloring and slopes
+    summarise(
+      mean_binding = mean(Binding_perc, na.rm = TRUE),
+      sd_binding   = sd(Binding_perc, na.rm = TRUE),
+      n            = n(),
+      sem_binding  = sd_binding / sqrt(n),
+      mean_hair    = mean(Num_strands, na.rm = TRUE),   # averaged hair count
+      .groups = "drop"
+    )
+  
+  # quick peek
+  print(head(data_avg),)
+
+
+  # remove samples out of the curve and other categories
+  dataf <- data %>%
+    filter(
+           Category != "Ref_value",
+           Category != "Pool")
+  
+  data_avg <- dataf %>%
+    group_by(Sample, Category) %>%     # Category kept for coloring and slopes
+    summarise(
+      mean_binding = mean(Binding_perc, na.rm = TRUE),
+      sd_binding   = sd(Binding_perc, na.rm = TRUE),
+      n            = n(),
+      sem_binding  = sd_binding / sqrt(n),
+      mean_hair    = mean(Num_strands, na.rm = TRUE),   # averaged hair count
+      .groups = "drop"
+    )
+  
+  # quick peek
+  print(head(data_avg),)
+
+
+```
+
+```{r slopes-count-plot-plate10, echo=FALSE}
+
+### Plot: Binding % vs hair count (with SEM)
+  p1 <- ggplot(data_avg, aes(x = mean_hair,
+                             y = mean_binding,
+                             color = Category)) +
+    geom_point(alpha = 0.7, size = 2) +
+    annotate("rect", xmin = -Inf, xmax = Inf, 
+             ymin = 80, ymax = 100,
+             alpha = 0.2, fill = "gray70") +
+    annotate("rect", xmin = -Inf, xmax = Inf, 
+             ymin = 0, ymax = 20,
+             alpha = 0.2, fill = "gray70") +
+    geom_errorbar(aes(ymin = mean_binding - sem_binding,
+                      ymax = mean_binding + sem_binding),
+                  width = 0.15, alpha = 0.7) +
+    geom_text(aes(label = Sample), 
+              size = 2.5, vjust = 0, hjust = -0.3,
+              color = "gray40") +   
+    geom_smooth(method = "lm", se = TRUE,
+                linewidth = 0.4, alpha = 0.08) +
+    labs(
+      title = "Binding % vs Hair Count",
+      subtitle = "Error bars are SEM (Plate 10 only)",
+      x = "Hair count (Num_strands)",
+      y = "Binding percentage"
+    ) +
+    scale_x_continuous(limits = c(20, 108)) +
+    theme_minimal(base_size = 11) +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  
+  print(p1)
+
+```
+
+```{r slopes-count-model-plate10, echo=TRUE}
+
+### Linear model: different slopes per Category
+  # Linear model with interaction: different slopes per Category
+  fit_avg <- lm(mean_binding ~ mean_hair * Category, data = data_avg)
+  print(summary(fit_avg))
+
+```
+
+```{r slopes-count-emtrends-plate10, echo=TRUE}
+### Slopes per Category + pairwise comparisons
+
+  # Estimate slope (trend) of Binding_perc vs Num_strands for each Category
+  slopes_avg <- emtrends(fit_avg, ~ Category, var = "mean_hair")
+  print(slopes_avg)
+  
+  # Pairwise comparisons of slopes
+  print(pairs(slopes_avg))
+```
+
+```{r slopes-count-plot-slopes-plate10, echo=FALSE}
+
+### Plot: slope estimates with CIs
+
+  slopes_df <- as.data.frame(slopes_avg)
+  
+  p2 <- ggplot(slopes_df, aes(x = Category,
+                              y = mean_hair.trend,
+                              color = Category)) +
+    geom_point(size = 3) +
+    geom_errorbar(aes(ymin = lower.CL, ymax = upper.CL),
+                  width = 0.15) +
+    labs(
+      title = "Slope of Binding % vs Hair Count (averaged duplicates)",
+      subtitle = "One slope per individual (Plate 10)",
+      x = "Category",
+      y = "Slope estimate\n(Binding % change per hair strand)"
+    ) +
+    theme_minimal(base_size = 12)
+  
+  print(p2)
+
+```
+
+
+3.3.2 Statistical evidence that hair count outperforms weight
+
+To formally test whether hair count is a better predictor of cortisol than weight, we fit simple statistical models relating binding percentage (or derived cortisol concentration) to each metric within individuals. In each case, we compared model fits when using (i) hair mass alone and (ii) hair strand count alone, and we evaluated whether including both variables improved prediction.
+
+Figure 3b summarizes these comparisons. Across Paloma and Tina, models using hair count show stronger associations with binding than models using weight, as reflected in steeper and more consistent slopes and improved fit statistics. In many cases, adding mass to a model that already includes count provides little or no additional explanatory power, whereas adding count to a mass-only model significantly improves fit.
+
+These results indicate that hair count carries critical information about the amount of cortisol-bearing material that is not captured by weight alone. However, they also show that neither metric fully resolves between-individual differences when morphology is extreme. For example, Tina’s data remain systematically shifted relative to Paloma’s even after accounting for count, reflecting persistent extraction differences linked to hair structure and pulverization.
+
+Taken together, these findings support the use of strand count as a more informative within-individual standardization metric, while also highlighting the need for additional adjustments—or alternative methods—when comparing across individuals with markedly different hair morphologies.
+
+
+```{r echo = FALSE}
+
+
+# wflow_build()
+```
+

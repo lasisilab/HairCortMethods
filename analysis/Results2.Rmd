@@ -1,0 +1,354 @@
+---
+title: "Results2"
+author: "Paloma"
+date: "2025-11-22"
+output:
+  html_document:
+    mainfont: "Georgia"
+    theme: flatly    # or: journal, flatly, lumen, yeti, etc.
+    toc: true
+    toc_float:
+      collapsed: false         # fully expanded 
+      smooth_scroll: true  
+    toc_depth: 3
+    number_sections: true
+    code_folding: show
+    code_download: false
+    mathjax: default
+    df_print: paged
+    highlight: zenburn    # or: textmate, zenburn, haddock, etc.
+    self_contained: false
+    fig_caption: true          # prettier figure labeling
+    keep_md: false 
+params:
+  data_root: "./data"   # parent dir that holds Test3, Test4, ...
+  spike_std: "st1"
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 7,
+  fig.height = 5,
+  fig.align = "center"
+)
+data_root <- params$data_root
+spike_std <- params$spike_std
+p <- function(...) file.path(data_root, ...)
+output_path <- p(paste0("Results2.csv"))
+
+# Loading files
+results  <- read.csv(p(paste0("Merged_ELISA_results_ALLPLATES.csv")),
+                     stringsAsFactors = TRUE,
+                     na.strings = c("", " ", "NA"))
+
+# Libraries 
+library(knitr)
+library(tidyverse)
+library(dplyr)
+library(tidyr)
+library(stringr)
+
+#keep logical order
+results <- results[order(results$Order), ]
+results$Sample <- factor(results$Sample, levels = unique(results$Sample))
+```
+
+```{r filter-samples1, echo = FALSE}
+data <- results %>% 
+  filter(Plate_num == 7) %>%
+  filter(Category == "T20" | #Category == "P10" |
+           Category == "P20" | 
+
+           Category == "Std-B")
+```
+
+# Morphological differences cause assay failure in some individuals
+
+## Extending the protocol to a new individual: Tina falls outside the curve
+
+We asked whether the protocol behaves consistently across individuals. To do this, we applied our standard extraction and assay procedures to hair from two participants—Paloma and Tina—using equivalent 20 mg hair samples on Plate 7.
+
+For Paloma, the 20 mg extract produced binding values that fell cleanly within the standard curve, yielding hair cortisol concentrations that were biologically plausible and internally consistent [not sure if the figure if this is better shown in plot with sample id or the log2 serial dilution on the x axis]. When we repeated the same procedure with Tina’s hair, however, the results were markedly different. Despite using the same nominal mass (20 mg), **Tina’s samples routinely fell outside the calibrated range of the assay**, with binding values that could not be reliably converted to cortisol concentrations.
+
+The figure below illustrates this discrepancy. Paloma’s 20 mg measurements align with the standard curve, whereas Tina’s 20 mg values cluster beyond the curve’s limits. 
+
+Two qualitative observations are relevant here:
+
+- First, to obtain 20 mg from Tina, we required a much larger number of strands than from Paloma, indicating clear differences in hair diameter and density. 
+
+- Second, Tina’s hair pulverized into a much finer powder during processing, increasing the total surface area exposed to methanol extraction.
+
+Together, these observations suggest that hair morphology—specifically strand thickness and pulverization behavior—can substantially increase extraction efficiency and apparent cortisol yield per milligram of hair. For Tina, these morphological differences push the assay outside its calibrated range, even when nominal mass is held constant. This already indicates a limitation of weight-based input metrics and motivates a closer look at serial dilutions.
+
+```{r fig2a_plate7, echo = FALSE, message = FALSE, warning = FALSE}
+# Code to generate Figure 2a (Plate 7; Paloma vs Tina 20 mg) goes here
+
+ggplot(data, aes(x = Sample, 
+                 y = Binding_perc, 
+                 color = Category)) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
+           alpha = 0.2, fill = "gray70") +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
+           alpha = 0.2, fill = "gray70") +
+  geom_point(size = 2) +
+  # geom_text(aes(label = Well), 
+   #         size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
+  geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  labs(title = "Binding % by Sample",
+       subtitle = "Non-corrected values (for weight, dilution)",
+       x = "Sample ID", y = "Binding Percentage") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  scale_y_continuous(n.breaks = 10) 
+
+```
+
+## Average value per replicate
+```{r fig2a_plate7a, echo = FALSE, message = FALSE, warning = FALSE}
+
+# Averaging replicates and adding SEM
+data_ave <- data %>%
+  group_by(Sample, Category) %>%
+ summarise(
+   Ave_conc_pg_ml = mean(Conc_pg_ml, na.rm = TRUE),
+   Ave_binding_perc = mean(Binding_perc, na.rm = TRUE),
+## ADD SEM (Standard error of the mean)
+   Sd_binding = sd(Binding_perc, na.rm = TRUE),
+   N = n(),
+   Sem_binding = Sd_binding / sqrt(N)
+  )
+
+ggplot(data_ave, aes(x = Sample, 
+                 y = Ave_binding_perc, 
+                 color = Category, 
+                 group = Category)) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
+           alpha = 0.2, fill = "gray70") +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
+           alpha = 0.2, fill = "gray70") +
+  geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
+                    ymax = Ave_binding_perc + Sem_binding),
+                width = 0.2, linewidth = 0.5, color = "gray40") +
+  geom_point(size = 2.5) +
+  geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  labs(title = "Averaged Binding % by Sample",
+       subtitle = "Non-corrected values (for weight, dilution), good quality samples only. Bars show SEM",
+       x = "Sample ID", y = "Binding Percentage") +
+  theme_minimal() +
+   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+   
+  scale_y_continuous(n.breaks = 10) 
+ 
+```
+
+## Average value by dilution factor
+```{r fig2a_plate7b, echo = FALSE, message = FALSE, warning = FALSE}
+
+# Averaging replicates and adding SEM
+data_ave <- data %>%
+  group_by(Sample, Category) %>%
+ summarise(
+   Ave_conc_pg_ml = mean(Conc_pg_ml, na.rm = TRUE),
+   Ave_binding_perc = mean(Binding_perc, na.rm = TRUE),
+## ADD SEM (Standard error of the mean)
+   Sd_binding = sd(Binding_perc, na.rm = TRUE),
+   N = n(),
+   Sem_binding = Sd_binding / sqrt(N),
+   Dilution_factor_sample = mean(Dilution_factor_sample, na.rm = TRUE)
+  )
+
+data_ave <- data_ave %>%
+  mutate(
+    id_num = as.numeric(str_extract(Sample, "\\d+")),
+    Dilution_factor_sample = if_else(
+      str_starts(Sample, "st"),
+      2^(id_num - 1),   # compute dilution for standards
+      Dilution_factor_sample  # leave everything else unchanged
+    )
+  )
+
+ggplot(data_ave, aes(x = log2(Dilution_factor_sample), 
+                 y = Ave_binding_perc, 
+                 color = Category, 
+                 group = Category)) +
+  geom_smooth(method = "lm", se = FALSE, linewidth = 0.7) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
+           alpha = 0.2, fill = "gray70") +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
+           alpha = 0.2, fill = "gray70") +
+  geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
+                    ymax = Ave_binding_perc + Sem_binding),
+                width = 0.2, linewidth = 0.5, color = "gray40") +
+  geom_point(size = 2.5) +
+  geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  labs(title = "Averaged Binding % by dilution factor",
+       subtitle = "Bars show SEM",
+       x = "log2(Dilution factor)", y = "Binding Percentage") +
+  theme_minimal() +
+   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  scale_y_continuous(n.breaks = 10) 
+ 
+```
+
+## All replicates
+```{r fig2a_plate7c, echo = FALSE, message = FALSE, warning = FALSE}
+
+ggplot(data, aes(x = Sample, 
+                 y = Binding_perc, 
+                 color = Category)) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
+           alpha = 0.2, fill = "gray70") +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
+           alpha = 0.2, fill = "gray70") +
+  geom_point(size = 2) +
+  geom_text(aes(label = Well), 
+            size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
+  geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  labs(title = "Averaged Binding % by Sample",
+       subtitle = "Non-corrected values (for weight, dilution)",
+       x = "Sample ID", y = "Binding Percentage") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  scale_y_continuous(n.breaks = 10) 
+
+```
+
+# Serial dilutions reveal non-parallelism in Tina’s hair
+
+In ELISAs, diluting samples when they are too concentrated and fall outside the curve is a common practice. The obtained value is later multiplied by the dilution factor to obtain the original hormone concentration. Therefore, here we prepared a series of decreasing extract concentrations, with the expectation that, under ideal assay behavior, all dilution series should run parallel to the standard curve and to each other. This parallelism assumption is foundational to ELISA-based quantification: if the assay is functioning properly, halving the concentration should produce a predictable, proportional shift in binding.
+
+Figure below shows the dilution curve for Tina in plate 8. While Figure 2a shows that Paloma’s dilution series behave as expected (i.e. the curves are approximately linear on the log scale, run parallel to the standard curve, and 10 mg and 20 mg equivalents produce consistent results), Figure 2b shows that Tina’s dilution series fail to produce reliable results. As expected for samples below the standard curve, they are not parallel to the standard curve. Her sample falls inside the curve only at the eight dilution by a factor of two (1:256), which results in a cortisol concentration value that after correcting for dilution is not biologically realistic. [again, not sure if this is better seen using sample id or log2(dilution factor) on the x axis]
+
+This lack of parallelism in Tina’s data reinforces the conclusion that her hair behaves differently throughout the extraction and assay process. It is possible that most studies would exclude samples like these from their datasets, keeping only ranges of variation that are most common within the population and therefore, eliminating the possibility of generating good quality data from diverse populations or individuals with exceptionally high hormone concentration values. These results suggest that factors such as morphological variation may undermine the core assumptions required for standard ELISA quantification and that some individuals’ hair will not produce valid estimates under protocols that treat weight as the primary input.
+
+```{r filter-samples2, echo = FALSE}
+data <- results %>% 
+  filter(Plate_num == 8) %>%
+  filter(Category == "Tina" |
+           Category == "Std") %>%
+  filter(Subcategory != "HairCount")
+```
+
+```{r fig2b_plate8a, echo = FALSE, message = FALSE, warning = FALSE}
+
+# Averaging replicates and adding SEM
+data_ave <- data %>%
+  group_by(Sample, Category) %>%
+ summarise(
+   Ave_conc_pg_ml = mean(Conc_pg_ml, na.rm = TRUE),
+   Ave_binding_perc = mean(Binding_perc, na.rm = TRUE),
+## ADD SEM (Standard error of the mean)
+   Sd_binding = sd(Binding_perc, na.rm = TRUE),
+   N = n(),
+   Sem_binding = Sd_binding / sqrt(N)
+  )
+
+ggplot(data_ave, aes(x = Sample, 
+                 y = Ave_binding_perc, 
+                 color = Category)) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
+           alpha = 0.2, fill = "gray70") +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
+           alpha = 0.2, fill = "gray70") +
+  geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
+                    ymax = Ave_binding_perc + Sem_binding),
+                width = 0.2, linewidth = 0.5, color = "gray40") +
+  geom_point(size = 2.5) +
+  #geom_text(aes(label = Sample), 
+   #         size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
+  geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  labs(title = "Averaged Binding % by Sample",
+       subtitle = "Non-corrected values (for weight, dilution), good quality samples only. Bars show SEM",
+       x = "Sample ID", y = "Binding Percentage") +
+  theme_minimal() +
+   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  scale_y_continuous(n.breaks = 10) 
+ 
+```
+
+## All replicates
+```{r fig2b_plate8b, echo = FALSE, message = FALSE, warning = FALSE}
+
+ggplot(data, aes(x = Sample, 
+                 y = Binding_perc, 
+                 color = Category)) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
+           alpha = 0.2, fill = "gray70") +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
+           alpha = 0.2, fill = "gray70") +
+  geom_point(size = 2) +
+   geom_text(aes(label = Well), 
+            size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
+  geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  labs(title = "Averaged Binding % by Sample",
+       subtitle = "Non-corrected values (for weight, dilution)",
+       x = "Sample ID", y = "Binding Percentage") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  scale_y_continuous(n.breaks = 10) 
+
+```
+
+## Average value by dilution factor
+```{r fig2a_plate8c, echo = FALSE, message = FALSE, warning = FALSE}
+# Averaging replicates and adding SEM
+data_ave <- data %>%
+  group_by(Sample, Category) %>%
+ summarise(
+   Ave_conc_pg_ml = mean(Conc_pg_ml, na.rm = TRUE),
+   Ave_binding_perc = mean(Binding_perc, na.rm = TRUE),
+## ADD SEM (Standard error of the mean)
+   Sd_binding = sd(Binding_perc, na.rm = TRUE),
+   N = n(),
+   Sem_binding = Sd_binding / sqrt(N), 
+   Dilution_factor_sample = mean(Dilution_factor_sample, na.rm = TRUE)
+  )
+
+data_ave <- data_ave %>%
+  mutate(
+    id_num = as.numeric(str_extract(Sample, "\\d+")),
+    Dilution_factor_sample = if_else(
+      str_starts(Sample, "st"),
+      2^(id_num - 1),   # compute dilution for standards
+      Dilution_factor_sample  # leave everything else unchanged
+    )
+  )
+
+
+ggplot(data_ave, aes(x = log2(Dilution_factor_sample), 
+                 y = Ave_binding_perc, 
+                 color = Category)) +
+  geom_smooth(method = "lm", se = FALSE, linewidth = 0.8) +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
+           alpha = 0.2, fill = "gray70") +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
+           alpha = 0.2, fill = "gray70") +
+  geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
+                    ymax = Ave_binding_perc + Sem_binding),
+                width = 0.2, linewidth = 0.5, color = "gray40") +
+  geom_point(size = 2.5) +
+  #geom_text(aes(label = Sample), 
+   #         size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
+  geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
+  labs(title = "Averaged Binding % by Dilution factor",
+       subtitle = " Bars show SEM",
+       x = "log2(Dilution factor)", y = "Binding Percentage") +
+  theme_minimal() +
+   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  scale_y_continuous(n.breaks = 10) 
+ 
+```
+
+

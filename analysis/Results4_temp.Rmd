@@ -1,0 +1,186 @@
+---
+title: "Results4"
+author: "Paloma"
+date: "2025-11-24"
+output:
+  html_document:
+    mainfont: "Georgia"
+    theme: flatly    # or: journal, flatly, lumen, yeti, etc.
+    toc: true
+    toc_float:
+      collapsed: false         # fully expanded 
+      smooth_scroll: true  
+    toc_depth: 3
+    number_sections: true
+    code_folding: show
+    code_download: false
+    mathjax: default
+    df_print: paged
+    highlight: zenburn    # or: textmate, zenburn, haddock, etc.
+    self_contained: false
+    fig_caption: true          # prettier figure labeling
+    keep_md: false 
+params:
+  data_root: "./data"   # parent dir that holds Test3, Test4, ...
+  spike_std: "st1"
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 7,
+  fig.height = 5,
+  fig.align = "center"
+)
+data_root <- params$data_root
+spike_std <- params$spike_std
+p <- function(...) file.path(data_root, ...)
+output_path <- p(paste0("Results3.csv"))
+
+# Loading files
+results  <- read.csv(p(paste0("Merged_ELISA_results_ALLPLATES.csv")),
+                     stringsAsFactors = TRUE,
+                     na.strings = c("", " ", "NA"))
+
+# Libraries 
+library(knitr)
+library(tidyverse)
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(gridExtra)
+library(GGally) ## for association plots
+library(gt) ## for nicer tables
+library(emmeans) # For comparing slopes
+library(relaimpo) # fr relipm
+library(reshape2)
+library(plotly)
+
+#keep logical order
+results <- results[order(results$Order), ]
+results$Sample <- factor(results$Sample, levels = unique(results$Sample))
+```
+
+```{r filter-samples1, echo = FALSE}
+data <- results %>% 
+  filter(Plate_num == 8 | Plate_num == 10) %>%
+  filter(Subcategory == "HairCount" |
+           Category == "Std" )
+```
+
+# Final cortisol concentrations 
+
+```{r fig3a_plate8and10, echo = FALSE, message = FALSE, warning = FALSE}
+
+## Combined plate 8 and 10
+data <- data %>% 
+      filter(Subcategory == "HairCount") %>%
+      filter(Sample != "P400") %>%
+      filter(Sample != "T100C") %>%
+      filter(Sample != "T100D") 
+
+data %>% 
+    distinct(Sample, .keep_all = TRUE) %>%
+    ggplot(aes(x = Num_strands, 
+               y = Final_pg_mg,
+                   fill = Category, 
+                   group = Category 
+               )) +
+      geom_smooth(method = "lm", se = FALSE, 
+                  linewidth = 0.4, alpha = 0.09,
+                  aes(color = Category)) +
+      geom_text(aes(label = Sample), 
+            size = 2.5, vjust = 0, 
+            hjust = -0.2, color = "gray40") +
+      geom_jitter(shape = 23, size = 3, 
+                  alpha = 0.7, width = 0.3) +
+      labs(title = "Plate 8 and 10. Hair count and Final cort concentration ",
+                 x = "Hair count", 
+                 y = "Final Cort Concentration (pg/mg)") +
+      theme_minimal(base_size = 11) 
+
+
+data %>% 
+    distinct(Sample, .keep_all = TRUE) %>%
+    ggplot(aes(x = Weight_mg, 
+               y = Final_pg_mg,
+                   fill = Category, 
+                   group = Category 
+               )) +
+      geom_smooth(method = "lm", se = FALSE, 
+                  linewidth = 0.4, alpha = 0.09,
+                  aes(color = Category)) +
+      geom_text(aes(label = Sample), 
+            size = 2.5, vjust = 0, 
+            hjust = -0.2, color = "gray40") +
+      geom_jitter(shape = 23, size = 3, 
+                  alpha = 0.7, width = 0.3) +
+      labs(title = "Plate 8 and 10. Weight and Final cortisol concentration",
+                 x = "Weight_mg", 
+                 y = "Final Cort Concentration (pg/mg)") +
+      theme_minimal(base_size = 11) 
+
+
+```
+
+
+## Remove Yemko
+```{r}
+## Combined plate 8 and 10
+data <- data %>% 
+      filter(Subcategory == "HairCount") %>%
+      filter(Sample != "P400") %>%
+      filter(Sample != "T100C") %>%
+      filter(Sample != "T100D") %>%
+      filter(Category != "Yemko")
+
+data %>% 
+    distinct(Sample, .keep_all = TRUE) %>%
+    ggplot(aes(x = Num_strands, 
+               y = Final_pg_mg,
+                   fill = Category, 
+                   group = Category 
+               )) +
+      geom_smooth(method = "lm", se = TRUE, 
+                  linewidth = 0.4, alpha = 0.09,
+                  aes(color = Category)) +
+      geom_text(aes(label = Sample), 
+            size = 2.5, vjust = 0, 
+            hjust = -0.2, color = "gray40") +
+      geom_jitter(shape = 23, size = 3, 
+                  alpha = 0.7, width = 0.3) +
+      labs(title = "Plate 8 and 10. Hair count and Final cort concentration ",
+                 x = "Hair count", 
+                 y = "Final Cort Concentration (pg/mg)") +
+      theme_minimal(base_size = 11) 
+
+
+data %>% 
+    distinct(Sample, .keep_all = TRUE) %>%
+    ggplot(aes(x = Weight_mg, 
+               y = Final_pg_mg,
+                   fill = Category, 
+                   group = Category 
+               )) +
+      geom_smooth(method = "lm", se = TRUE, 
+                  linewidth = 0.4, alpha = 0.09,
+                  aes(color = Category)) +
+      geom_text(aes(label = Sample), 
+            size = 2.5, vjust = 0, 
+            hjust = -0.2, color = "gray40") +
+      geom_jitter(shape = 23, size = 3, 
+                  alpha = 0.7, width = 0.3) +
+      labs(title = "Plate 8 and 10. Weight and Final cortisol concentration",
+                 x = "Weight_mg", 
+                 y = "Final Cort Concentration (pg/mg)") +
+      theme_minimal(base_size = 11) 
+
+
+```
+
+```
+
