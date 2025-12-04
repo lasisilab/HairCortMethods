@@ -560,5 +560,6 @@ Taken together, these findings support the use of strand count as a more informa
 
 
 # wflow_build()
+# wflow_publish(message = "publishing website", files = "analysis/*", all = TRUE, republish = TRUE, update = TRUE)
 ```
 

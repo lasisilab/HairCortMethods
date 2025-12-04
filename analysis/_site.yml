@@ -11,6 +11,13 @@ navbar:
     href: license.html
   - text: Result1
     href: Results1.html
+  - text: Result2
+    href: Results2.html
+  - text: Result3
+    href: Results3.html
+  - text: Result4
+    href: Results4_temp.html
+
 output:
   workflowr::wflow_html:
     toc: yes
