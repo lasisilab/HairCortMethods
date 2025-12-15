@@ -3,23 +3,21 @@ title: "Results3: Hair weight versus hair count as predictors of cortisol yield"
 author: "Paloma"
 date: "2025-11-24"
 output:
-  html_document:
-    mainfont: "Georgia"
-    theme: flatly    # or: journal, flatly, lumen, yeti, etc.
+  html_document: 
+    mainfont: Georgia
+    theme: flatly
     toc: true
     toc_float:
-      collapsed: false         # fully expanded 
-      smooth_scroll: true  
-    toc_depth: 3
+      collapsed: false
+      smooth_scroll: true
     number_sections: true
     code_folding: show
     code_download: false
     mathjax: default
-    df_print: paged
-    highlight: zenburn    # or: textmate, zenburn, haddock, etc.
+    highlight: zenburn
     self_contained: false
-    fig_caption: true          # prettier figure labeling
-    keep_md: false 
+    fig_caption: true
+    keep_md: true
 params:
   data_root: "./data"   # parent dir that holds Test3, Test4, ...
   spike_std: "st1"
@@ -560,6 +558,6 @@ Taken together, these findings support the use of strand count as a more informa
 
 
 # wflow_build()
-# wflow_publish(message = "publishing website", files = "analysis/*", all = TRUE, republish = TRUE, update = TRUE)
+# wflow_publish(message = " ", files = "analysis/*", all = TRUE, republish = TRUE, update = TRUE)
 ```
 

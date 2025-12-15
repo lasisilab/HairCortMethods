@@ -178,7 +178,7 @@ ggplot(data_ave, aes(x = log2(Dilution_factor_sample),
                  y = Ave_binding_perc, 
                  color = Category, 
                  group = Category)) +
-  geom_smooth(method = "lm", se = FALSE, linewidth = 0.7) +
+#  geom_smooth(method = "lm", se = FALSE, linewidth = 0.7) +
   annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
            alpha = 0.2, fill = "gray70") +
   annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
@@ -329,7 +329,7 @@ data_ave <- data_ave %>%
 ggplot(data_ave, aes(x = log2(Dilution_factor_sample), 
                  y = Ave_binding_perc, 
                  color = Category)) +
-  geom_smooth(method = "lm", se = FALSE, linewidth = 0.8) +
+#  geom_smooth(method = "lm", se = FALSE, linewidth = 0.8) +
   annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
            alpha = 0.2, fill = "gray70") +
   annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,

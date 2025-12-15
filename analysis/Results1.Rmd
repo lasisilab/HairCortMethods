@@ -52,7 +52,7 @@ library(tidyverse)
 library(dplyr)
 library(tidyr)
 library(stringr)
-
+source("./code/plot_config.R")
 #keep logical order
 results <- results[order(results$Order), ]
 results$Sample <- factor(results$Sample, levels = unique(results$Sample))
@@ -84,30 +84,54 @@ data <- results %>%
   filter(Plate_num == 8) %>%
   filter(Category == "P-SPIKED" | Category == "Paloma-TrueVal" |
            Category == "SPIKE-TrueVal" | Category == "P10" |
-           Category == "P20" | 
-           Category == "Std")
+           Category == "P20")
+
+# Have standard as a grey line
+std <- results %>% 
+  filter(Plate_num == 8) %>%
+  filter(Category == "Std") %>% 
+  group_by(Sample, Conc_pg_ml) %>% 
+  summarize(mean_bind = mean(Binding_perc))
+
+# modify category names
+data <- data %>%
+  mutate(
+    Category = case_when(Category == "Paloma-TrueVal" ~ "Subject1",
+                         Category == "P-SPIKED" ~ "Subject1-Spiked",
+                         Category == "SPIKE-TrueVal" ~ "Spike", 
+                           TRUE ~ Category)) %>% 
+  mutate(
+    Spike = if_else(is.na(Spike), 1, Spike)
+  )
+
 ```
 
 ```{r fig1_plate8.a, echo = FALSE, message = FALSE, warning = FALSE,  eval = FALSE}
 ## All replicates
-ggplot(data, aes(x = Sample, 
+ggplot(data, aes(x = log(Conc_pg_ml), 
                  y = Binding_perc, 
-                 color = Category)) +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
-           alpha = 0.2, fill = "gray70") +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
-           alpha = 0.2, fill = "gray70") +
+                 color = Category,
+                 shape = factor(Spike))) +
+  
+  # Background aesthetics
+        block_out_low + line_low +
+        block_out_high + line_high +
+        geom_line(data = std, 
+            aes(x = log(Conc_pg_ml), y = mean_bind), 
+                     color = "gray",  inherit.aes = FALSE) +
+       # geom_point(data = std, 
+        #    aes(x = log(Conc_pg_ml), y = mean_bind), 
+         #            color = "gray",  inherit.aes = FALSE) + 
+        scale_color_manual(values = group_colors) +
+        scale_shape_manual(values = group_shapes) +
+        pub_theme +
+          
   geom_point(size = 2) +
-  # geom_text(aes(label = Well), 
-   #         size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
-  geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
-  geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
   labs(title = "Binding % by Sample",
        subtitle = "Non-corrected values (for weight, dilution)",
-       x = "Sample ID", y = "Binding Percentage") +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
-  scale_y_continuous(n.breaks = 10) 
+       x = "log(Concentration)", y = "Binding Percentage") +
+   scale_y_continuous(n.breaks = 10) 
+
 ```
 
 ## Average value per replicate
@@ -125,29 +149,64 @@ data_ave <- data %>%
    Sem_binding = Sd_binding / sqrt(N)
   )
 
-ggplot(data_ave, aes(x = Sample, 
+
+
+ggplot(data_ave, aes(x = log(Ave_conc_pg_ml), 
                  y = Ave_binding_perc, 
                  color = Category)) +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
-           alpha = 0.2, fill = "gray70") +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
-           alpha = 0.2, fill = "gray70") +
+  
+    # Background aesthetics
+        block_out_low + line_low +
+        block_out_high + line_high +
+        geom_line(data = std, 
+            aes(x = log(Conc_pg_ml), y = mean_bind), 
+                     color = "gray") +
+        geom_point(data = std, 
+            aes(x = log(Conc_pg_ml), y = mean_bind), 
+                     color = "gray") + 
+        pub_theme +
+  
   geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
                     ymax = Ave_binding_perc + Sem_binding),
-                width = 0.2, linewidth = 0.5, color = "gray40") +
+                width = 0.1, linewidth = 0.5, color = "gray40") +
   geom_point(size = 2.5) +
-  #geom_text(aes(label = Sample), 
-   #         size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
-  geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
-  geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
-  labs(title = "Averaged Binding % by Sample",
+       labs(title = "Averaged Binding %",
        subtitle = "Non-corrected values (for weight, dilution), good quality samples only. Bars show SEM",
-       x = "Sample ID", y = "Binding Percentage") +
-  theme_minimal() +
-   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
-  scale_y_continuous(n.breaks = 10) 
+       x = "Concentration (pg/ml)", y = "Binding Percentage") +
+  scale_y_continuous(n.breaks = 10)  
  
 ```
+
+## x = Sample ID 
+
+```{r}
+
+ggplot(data_ave, aes(x = Sample, 
+                 y = Ave_binding_perc)) +
+  
+    # Background aesthetics
+        block_out_low + line_low +
+        block_out_high + line_high +
+        geom_line(data = std, 
+            aes(x =  Sample, y = mean_bind), 
+                     color = "gray") +
+        geom_point(data = std, 
+            aes(x =  Sample, y = mean_bind), 
+                     color = "gray") + 
+        pub_theme +
+  
+  geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
+                    ymax = Ave_binding_perc + Sem_binding),
+                width = 0.1, linewidth = 0.5, color = "gray40") +
+  geom_point(size = 2.5) +
+       labs(title = "Averaged Binding %",
+       subtitle = "Non-corrected values (for weight, dilution), good quality samples only. Bars show SEM",
+       x = "SampleID", y = "Binding Percentage") +
+  scale_y_continuous(n.breaks = 10)  
+ 
+
+```
+
 
 # B. Spike-and-substraction that works (?)
 ```{r filter-samples2, echo = FALSE}
@@ -160,6 +219,8 @@ data <- results %>%
 data <- data[order(data$Order), ]
 data$Sample <- factor(data$Sample, levels = unique(data$Sample))
 ```
+
+
 
 *Experiment B*:
 
@@ -286,5 +347,11 @@ From transcription of last meeting:
 PENDING: Estimating recovery
 
 
+```{r echo = FALSE}
+
+
+# wflow_build()
+# wflow_publish(message = " ", files = "analysis/*", all = TRUE, republish = TRUE, update = TRUE)
+```
 
 
