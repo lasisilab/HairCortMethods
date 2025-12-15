@@ -46,7 +46,7 @@ results  <- read.csv(p(paste0("Merged_ELISA_results_ALLPLATES.csv")),
                      stringsAsFactors = TRUE,
                      na.strings = c("", " ", "NA"))
 
-# Libraries 
+# Libraries
 library(knitr)
 library(tidyverse)
 library(dplyr)
@@ -171,7 +171,8 @@ ggplot(data_ave, aes(x = log(Ave_conc_pg_ml),
                 width = 0.1, linewidth = 0.5, color = "gray40") +
   geom_point(size = 2.5) +
        labs(title = "Averaged Binding %",
-       subtitle = "Non-corrected values (for weight, dilution), good quality samples only. Bars show SEM",
+       subtitle = "Non-corrected values (for weight, dilution), 
+       good quality samples only. Bars show SEM",
        x = "Concentration (pg/ml)", y = "Binding Percentage") +
   scale_y_continuous(n.breaks = 10)  
  
@@ -327,7 +328,7 @@ ggplot(data_ave, aes(x = Sample,
        x = "Sample ID", y = "Binding Percentage") +
   theme_minimal() +
    theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
-  scale_y_continuous(n.breaks = 10) 
+  scale_y_continuous(n.breaks = 10)
  
 ```
 
