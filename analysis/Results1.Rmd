@@ -49,6 +49,7 @@ results  <- read.csv(p(paste0("Merged_ELISA_results_ALLPLATES.csv")),
 # Libraries
 library(knitr)
 library(tidyverse)
+library(pandoc)
 library(dplyr)
 library(tidyr)
 library(stringr)
