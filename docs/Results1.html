@@ -394,7 +394,7 @@ aria-hidden="true"></span> </a>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2025-12-12
+<strong>Last updated:</strong> 2025-12-16
 </p>
 <p>
 <strong>Checks:</strong> <span
@@ -528,15 +528,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreeb4860339d8e16704a330c4df9243cb7d76284fb2targetblankb486033a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree463213f27c5fd50ccf65a9013f01c2a53517c1cbtargetblank463213fa">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/lasisilab/HairCortMethods/tree/b4860339d8e16704a330c4df9243cb7d76284fb2" target="_blank">b486033</a>
+<a href="https://github.com/lasisilab/HairCortMethods/tree/463213f27c5fd50ccf65a9013f01c2a53517c1cb" target="_blank">463213f</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreeb4860339d8e16704a330c4df9243cb7d76284fb2targetblankb486033a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree463213f27c5fd50ccf65a9013f01c2a53517c1cbtargetblank463213fa"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -546,7 +546,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/lasisilab/HairCortMethods/tree/b4860339d8e16704a330c4df9243cb7d76284fb2" target="_blank">b486033</a>.
+<a href="https://github.com/lasisilab/HairCortMethods/tree/463213f27c5fd50ccf65a9013f01c2a53517c1cb" target="_blank">463213f</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -565,13 +565,9 @@ Ignored files:
     Ignored:    .Rhistory
     Ignored:    .Rproj.user/
 
-Untracked files:
-    Untracked:  code/plot_config.R
-
 Unstaged changes:
     Modified:   analysis/Results1.Rmd
-    Modified:   analysis/Results2.Rmd
-    Modified:   analysis/Results3.Rmd
+    Modified:   code/plot_config.R
 
 </code></pre>
 <p>
@@ -616,6 +612,74 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/463213f27c5fd50ccf65a9013f01c2a53517c1cb/analysis/Results1.Rmd" target="_blank">463213f</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2025-12-15
+</td>
+<td>
+wflow_git_commit(all = TRUE)
+</td>
+</tr>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/808b41cb100022a9db091458210d73812923ad03/analysis/Results1.Rmd" target="_blank">808b41c</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2025-12-15
+</td>
+<td>
+wflow_git_commit("analysis/Results1.Rmd")
+</td>
+</tr>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/759c0e94f728407245f334e1e7e9953b70213634/analysis/Results1.Rmd" target="_blank">759c0e9</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2025-12-15
+</td>
+<td>
+modified: analysis/Results4_temp.Rmd
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/lasisilab/HairCortMethods/759c0e94f728407245f334e1e7e9953b70213634/docs/Results1.html" target="_blank">759c0e9</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2025-12-15
+</td>
+<td>
+modified: analysis/Results4_temp.Rmd
+</td>
+</tr>
 <tr>
 <td>
 html
@@ -694,6 +758,9 @@ publishing website
 <div id="a.-spike-and-subtraction-the-spike-dominates-the-signal"
 class="section level1">
 <h1>A. Spike-and-subtraction: the spike dominates the signal</h1>
+</div>
+<div id="asdasdas" class="section level1">
+<h1>ASDASDAS</h1>
 <p>The spike-and-substraction method is an strategy for dealing with low
 hair mass or low endogenous cortisol concentrations. It consists in
 adding a known cortisol spike to the sample, and then subtracting the
@@ -776,6 +843,32 @@ Paloma
 </table>
 </div>
 </div>
+</div>
+<div id="x-sample-id" class="section level2">
+<h2>x = Sample ID</h2>
+<pre class="r"><code>ggplot(data_ave, aes(x = Sample, 
+                 y = Ave_binding_perc)) +
+  
+    # Background aesthetics
+        block_out_low + line_low +
+        block_out_high + line_high +
+        geom_line(data = std, 
+            aes(x =  Sample, y = mean_bind), 
+                     color = &quot;gray&quot;) +
+        geom_point(data = std, 
+            aes(x =  Sample, y = mean_bind), 
+                     color = &quot;gray&quot;) + 
+        pub_theme +
+  
+  geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
+                    ymax = Ave_binding_perc + Sem_binding),
+                width = 0.1, linewidth = 0.5, color = &quot;gray40&quot;) +
+  geom_point(size = 2.5) +
+       labs(title = &quot;Averaged Binding %&quot;,
+       subtitle = &quot;Non-corrected values (for weight, dilution), good quality samples only. Bars show SEM&quot;,
+       x = &quot;SampleID&quot;, y = &quot;Binding Percentage&quot;) +
+  scale_y_continuous(n.breaks = 10)  </code></pre>
+<p><img src="figure/Results1.Rmd/unnamed-chunk-1-1.png" width="672" style="display: block; margin: auto;" /></p>
 </div>
 </div>
 <div id="b.-spike-and-substraction-that-works" class="section level1">
@@ -914,7 +1007,7 @@ Session information
 <pre class="r"><code>sessionInfo()</code></pre>
 <pre><code>R version 4.5.2 (2025-10-31)
 Platform: aarch64-apple-darwin20
-Running under: macOS Tahoe 26.1
+Running under: macOS Tahoe 26.2
 
 Matrix products: default
 BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
@@ -930,24 +1023,25 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
- [1] lubridate_1.9.4 forcats_1.0.0   stringr_1.5.1   dplyr_1.1.4    
- [5] purrr_1.0.4     readr_2.1.5     tidyr_1.3.1     tibble_3.2.1   
- [9] ggplot2_4.0.0   tidyverse_2.0.0 knitr_1.50      workflowr_1.7.1
+ [1] pandoc_0.2.0    lubridate_1.9.4 forcats_1.0.0   stringr_1.5.1  
+ [5] dplyr_1.1.4     purrr_1.0.4     readr_2.1.5     tidyr_1.3.1    
+ [9] tibble_3.2.1    ggplot2_4.0.0   tidyverse_2.0.0 knitr_1.50     
+[13] workflowr_1.7.1
 
 loaded via a namespace (and not attached):
- [1] sass_0.4.10        generics_0.1.3     stringi_1.8.7      hms_1.1.3         
- [5] digest_0.6.37      magrittr_2.0.3     timechange_0.3.0   evaluate_1.0.3    
- [9] grid_4.5.2         RColorBrewer_1.1-3 fastmap_1.2.0      rprojroot_2.1.1   
-[13] jsonlite_2.0.0     processx_3.8.6     whisker_0.4.1      ps_1.9.1          
-[17] promises_1.3.2     httr_1.4.7         scales_1.4.0       jquerylib_0.1.4   
-[21] cli_3.6.4          rlang_1.1.6        withr_3.0.2        cachem_1.1.0      
-[25] yaml_2.3.10        tools_4.5.2        tzdb_0.5.0         httpuv_1.6.16     
-[29] vctrs_0.6.5        R6_2.6.1           lifecycle_1.0.4    git2r_0.36.2      
-[33] fs_1.6.6           pkgconfig_2.0.3    callr_3.7.6        pillar_1.10.2     
-[37] bslib_0.9.0        later_1.4.2        gtable_0.3.6       glue_1.8.0        
-[41] Rcpp_1.0.14        xfun_0.52          tidyselect_1.2.1   rstudioapi_0.17.1 
-[45] farver_2.1.2       htmltools_0.5.8.1  labeling_0.4.3     rmarkdown_2.29    
-[49] compiler_4.5.2     getPass_0.2-4      S7_0.2.0          </code></pre>
+ [1] rappdirs_0.3.3     sass_0.4.10        generics_0.1.3     stringi_1.8.7     
+ [5] hms_1.1.3          digest_0.6.37      magrittr_2.0.3     timechange_0.3.0  
+ [9] evaluate_1.0.3     grid_4.5.2         RColorBrewer_1.1-3 fastmap_1.2.0     
+[13] rprojroot_2.1.1    jsonlite_2.0.0     processx_3.8.6     whisker_0.4.1     
+[17] ps_1.9.1           promises_1.3.2     httr_1.4.7         scales_1.4.0      
+[21] jquerylib_0.1.4    cli_3.6.4          rlang_1.1.6        withr_3.0.2       
+[25] cachem_1.1.0       yaml_2.3.10        tools_4.5.2        tzdb_0.5.0        
+[29] httpuv_1.6.16      vctrs_0.6.5        R6_2.6.1           lifecycle_1.0.4   
+[33] git2r_0.36.2       fs_1.6.6           pkgconfig_2.0.3    callr_3.7.6       
+[37] pillar_1.10.2      bslib_0.9.0        later_1.4.2        gtable_0.3.6      
+[41] glue_1.8.0         Rcpp_1.0.14        xfun_0.52          tidyselect_1.2.1  
+[45] rstudioapi_0.17.1  farver_2.1.2       htmltools_0.5.8.1  labeling_0.4.3    
+[49] rmarkdown_2.29     compiler_4.5.2     getPass_0.2-4      S7_0.2.0          </code></pre>
 </div>
 </div>
 </div>

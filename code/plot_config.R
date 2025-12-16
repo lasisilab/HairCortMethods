@@ -44,6 +44,19 @@ point_size <- 2
 line_width <- 1
 error_bar_width <- 0.2
 
+
+# Out of curve blocks ----
+block_out_low <-
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
+           alpha = 0.2, fill = "gray70")
+block_out_high <- annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
+         alpha = 0.2, fill = "gray70")
+line_high <- geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8)
+line_low <- geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8)
+
+
+
+
 # Theme settings ----
 # Base theme for all plots
 base_theme <- theme_minimal() +

@@ -53,14 +53,13 @@ library(pandoc)
 library(dplyr)
 library(tidyr)
 library(stringr)
+library(patchwork)
 source("./code/plot_config.R")
 #keep logical order
 results <- results[order(results$Order), ]
 results$Sample <- factor(results$Sample, levels = unique(results$Sample))
 
 ```
-
-
 
 # A. Spike-and-subtraction: the spike dominates the signal
 
@@ -81,34 +80,102 @@ Figure 1 shows that this does not occur. Instead, all spiked dilutions cluster w
 This pattern indicates that the spike, rather than the endogenous cortisol, is driving the observed signal. Under these conditions, subtracting the nominal spike concentration from the total would not recover meaningful information about the original sample; it would simply re-scale a spike-dominated measurement. These results suggest that, at least for low-concentration samples, spike-and-subtraction is not a valid approach for estimating endogenous hair cortisol.
 
 ```{r filter-samples1, echo = FALSE}
+
+#---------------------------
+# 1) Your filtered data
+#---------------------------
+
 data <- results %>% 
-  filter(Plate_num == 8) %>%
-  filter(Category == "P-SPIKED" | Category == "Paloma-TrueVal" |
-           Category == "SPIKE-TrueVal" | Category == "P10" |
-           Category == "P20")
-
-# Have standard as a grey line
-std <- results %>% 
-  filter(Plate_num == 8) %>%
-  filter(Category == "Std") %>% 
-  group_by(Sample, Conc_pg_ml) %>% 
-  summarize(mean_bind = mean(Binding_perc))
-
-# modify category names
-data <- data %>%
+ filter(Plate_num == 8) %>%
+  filter(Category %in% c("P-SPIKED", "Paloma-TrueVal", "SPIKE-TrueVal", "P10", "P20")) %>%
   mutate(
-    Category = case_when(Category == "Paloma-TrueVal" ~ "Subject1",
-                         Category == "P-SPIKED" ~ "Subject1-Spiked",
-                         Category == "SPIKE-TrueVal" ~ "Spike", 
-                           TRUE ~ Category)) %>% 
-  mutate(
+    Category = case_when(
+      Category == "Paloma-TrueVal" ~ "Subject1",
+      Category == "P-SPIKED"       ~ "Subject1-Spiked",
+      Category == "SPIKE-TrueVal"  ~ "Spike",
+      TRUE ~ Category
+    ),
     Spike = if_else(is.na(Spike), 1, Spike)
+  ) %>% 
+  select(Plate_num, Sample, Category, Spike, Binding_perc, Weight_mg, Conc_pg_ml)
+
+# Averaging replicates and adding SEM
+data_ave <- data %>%
+  group_by(Sample, Category) %>%
+ summarise(
+   Ave_conc_pg_ml = mean(Conc_pg_ml, na.rm = TRUE),
+   Ave_binding_perc = mean(Binding_perc, na.rm = TRUE),
+## ADD SEM (Standard error of the mean)
+   Sd_binding = sd(Binding_perc, na.rm = TRUE),
+   N = n(),
+   Sem_binding = Sd_binding / sqrt(N),
+  .groups = "drop")
+
+#---------------------------
+# 2) Standards for the LEFT plots (standard curve)
+#    (keep separate so you can always draw the curve)
+#---------------------------
+std_curve <- results %>%
+  filter(Plate_num == 8, Category == "Std") %>%
+  group_by(Sample, Conc_pg_ml) %>%                 # average replicates if needed
+  summarise(Binding_perc = mean(Binding_perc, na.rm = TRUE), .groups = "drop") %>%
+  arrange(Conc_pg_ml)
+
+# Points to overlay on the standard curve (10 mg true value + Spike true value)
+true_10mg <- data_ave %>%
+  filter(Category == "Subject1") %>%
+  mutate(Label = "10 mg", Sample = "1:2")
+
+true_spike <- data_ave %>%
+  filter(Category == "Spike") %>%
+  mutate(Label = "Spike", Sample = "SP1:2")
+
+
+#---------------------------
+# 3) Dilution variable for RIGHT plots (serial dilutions)
+#    (edit this if your Sample naming differs)
+#---------------------------
+dilution_levels <- c("1:2","1:4","1:8","1:16","1:32","1:64","1:128","1:256")
+
+data <- data_ave %>%
+  mutate(
+    Dilution = case_when(
+      str_detect(Sample, "1:\\d+") ~ str_extract(Sample, "1:\\d+"),
+      TRUE ~ "1:2"
+    ),
+    Dilution = factor(Dilution, levels = dilution_levels)
   )
+
+#---------------------------
+# 4) Define the three ROW datasets (YOU may need to tweak the filters)
+#---------------------------
+
+# Row 1: expected (unspiked serial dilutions)
+vals_expected <- c(10, 15, 21, 41, 62)
+
+dat_expected <- data_ave %>%
+  filter(Category %in% c("Subject1-Spiked")) %>% 
+  mutate(Ave_binding_perc = c(10, 15, 21, 41, 62))
+
+
+# Row 2: spiked with Std 1
+dat_std1 <- data_ave %>%
+  filter(Category == "Subject1-Spiked")
+  # If you have a column identifying std1 vs std4 spiking, add it here.
+
+# Row 3: results obtained using Std 4
+# IMPORTANT: adjust this filter to however "Std 4" results are labeled in YOUR file.
+dat_std4 <- data_ave %>%
+  filter(Category == "Subject1-Spiked") %>%
+  filter(Subcategory == "Std4")  # <-- CHANGE THIS if your file uses another label
+
 
 ```
 
 ```{r fig1_plate8.a, echo = FALSE, message = FALSE, warning = FALSE,  eval = FALSE}
 ## All replicates
+
+
 ggplot(data, aes(x = log(Conc_pg_ml), 
                  y = Binding_perc, 
                  color = Category,
@@ -179,12 +246,14 @@ ggplot(data_ave, aes(x = log(Ave_conc_pg_ml),
  
 ```
 
-## x = Sample ID 
+# FIGURE 1
 
 ```{r}
-
+set.seed(123)
 ggplot(data_ave, aes(x = Sample, 
                  y = Ave_binding_perc)) +
+  geom_point() +
+  facet_grid(rows = vars())
   
     # Background aesthetics
         block_out_low + line_low +
