@@ -6,11 +6,18 @@
 # Color palettes ----
 # Define colors for different experimental groups
 group_colors <- c(
-  "Std" = "#1f77b4",      # blue
-  "Paloma" = "#ff7f0e",  # orange
-  "Tina" = "#2ca02c",  # green
- # "Shannon" = "#d62728"   # red
-  "Spike" = "#d62728"   # red
+  "Std" = "#c9c9c9",      # blue
+  "Paloma" = "#f8c060",  # orange
+  "Tina" = "#13675a",
+  "Tina2" = "#517f84",
+  "Shannon" = "#CC79A7",   # red
+  "Yemko" = "#e1888c",
+  "Spike_ref8" = "#903000",   # red
+  "Spike_ref9" = "#903000",
+  "P10-SP-expect" = "#85a7a7",
+  "Subject1-Spiked" = "#f89040",
+  "P10-SP" = "#f8e098",
+  "P20-SP" = "#f8c060"
 )
 
 # Alternative: colorblind-friendly palette
@@ -40,19 +47,22 @@ group_linetypes <- c(
 )
 
 # Size definitions ----
-point_size <- 2
+point_size <- 2.2
 line_width <- 1
 error_bar_width <- 0.2
 
 
 # Out of curve blocks ----
 block_out_low <-
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
-           alpha = 0.2, fill = "gray70")
-block_out_high <- annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
-         alpha = 0.2, fill = "gray70")
-line_high <- geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8)
-line_low <- geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8)
+  annotate("rect", xmin = -Inf, xmax = Inf,
+           ymin = 0, ymax = 20,
+           alpha = 0.2, fill = "gray80")
+block_out_high <-
+  annotate("rect", xmin = -Inf, xmax = Inf,
+           ymin = 80, ymax = Inf,
+           alpha = 0.2, fill = "gray80")
+line_high <- geom_hline(yintercept = 80, linetype = "dashed", color = "gray80", linewidth = 0.6)
+line_low <- geom_hline(yintercept = 20, linetype = "dashed", color = "gray80", linewidth = 0.6)
 
 
 
@@ -82,9 +92,9 @@ pub_theme <- theme_classic() +
   )
 
 # Figure dimensions for saving ----
-fig_width_single <- 3.5  # inches (single column)
-fig_width_double <- 7    # inches (double column)
-fig_height <- 3          # inches
+fig_width_single <- 4  # inches (single column)
+fig_width_double <- 8    # inches (double column)
+fig_height <- 6          # inches
 fig_dpi <- 300           # resolution for publication
 
 
@@ -92,7 +102,6 @@ fig_dpi <- 300           # resolution for publication
 
 ## # At the top of each script
 #source("plot_config.R")
-#library(ggplot2)
 
 # Create a plot using your configured styles
 #ggplot(data, aes(x = time, y = value, color = group, shape = group)) +
@@ -107,3 +116,5 @@ fig_dpi <- 300           # resolution for publication
 #       width = fig_width_single,
 #       height = fig_height,
 #       dpi = fig_dpi)
+#
+#

@@ -36,6 +36,7 @@ knitr::opts_chunk$set(
   fig.height = 5,
   fig.align = "center"
 )
+
 data_root <- params$data_root
 spike_std <- params$spike_std
 p <- function(...) file.path(data_root, ...)
@@ -54,6 +55,7 @@ library(dplyr)
 library(tidyr)
 library(stringr)
 library(patchwork)
+library(grid)
 source("./code/plot_config.R")
 #keep logical order
 results <- results[order(results$Order), ]
@@ -79,29 +81,33 @@ Figure 1 shows that this does not occur. Instead, all spiked dilutions cluster w
 
 This pattern indicates that the spike, rather than the endogenous cortisol, is driving the observed signal. Under these conditions, subtracting the nominal spike concentration from the total would not recover meaningful information about the original sample; it would simply re-scale a spike-dominated measurement. These results suggest that, at least for low-concentration samples, spike-and-subtraction is not a valid approach for estimating endogenous hair cortisol.
 
-```{r filter-samples1, echo = FALSE}
+```{r six-panels, echo = FALSE}
 
 #---------------------------
 # 1) Your filtered data
 #---------------------------
 
 data <- results %>% 
- filter(Plate_num == 8) %>%
-  filter(Category %in% c("P-SPIKED", "Paloma-TrueVal", "SPIKE-TrueVal", "P10", "P20")) %>%
+ filter(Plate_num == 8 | Plate_num == 9) %>%
+  filter(!(Plate_num == 9 & Well == "D4")) %>%
+  filter(!(Plate_num == 9 & Well == "D5")) %>%
+  filter(!(Plate_num == 9 & Well == "D6")) %>%
+  filter(Category %in% c("P-SPIKED", "Paloma-TrueVal", "SPIKE-TrueVal", "P10-NS", "P10-SP", "P20-NS", "P20-SP", "Spike")) %>%
   mutate(
     Category = case_when(
       Category == "Paloma-TrueVal" ~ "Subject1",
       Category == "P-SPIKED"       ~ "Subject1-Spiked",
-      Category == "SPIKE-TrueVal"  ~ "Spike",
+      Category == "SPIKE-TrueVal"  ~ "Spike_ref8",
+      Category == "Spike" ~ "Spike_ref9",
       TRUE ~ Category
     ),
     Spike = if_else(is.na(Spike), 1, Spike)
   ) %>% 
-  select(Plate_num, Sample, Category, Spike, Binding_perc, Weight_mg, Conc_pg_ml)
+  select(Plate_num, Sample, Category, Spike, Binding_perc, Weight_mg, Conc_pg_ml, Well)
 
 # Averaging replicates and adding SEM
 data_ave <- data %>%
-  group_by(Sample, Category) %>%
+  group_by(Sample, Category, Plate_num) %>%
  summarise(
    Ave_conc_pg_ml = mean(Conc_pg_ml, na.rm = TRUE),
    Ave_binding_perc = mean(Binding_perc, na.rm = TRUE),
@@ -115,29 +121,50 @@ data_ave <- data %>%
 # 2) Standards for the LEFT plots (standard curve)
 #    (keep separate so you can always draw the curve)
 #---------------------------
-std_curve <- results %>%
+
+std_dil <- c("1:1", "1:2","1:4","1:8","1:16","1:32","1:64")
+std_curve_plate8 <- results %>%
   filter(Plate_num == 8, Category == "Std") %>%
   group_by(Sample, Conc_pg_ml) %>%                 # average replicates if needed
   summarise(Binding_perc = mean(Binding_perc, na.rm = TRUE), .groups = "drop") %>%
-  arrange(Conc_pg_ml)
+  arrange(desc(Conc_pg_ml)) %>% 
+  mutate(Dilution = factor(std_dil, levels = std_dil))
+
+std_curve_plate9 <- results %>%
+  filter(Plate_num == 9, Category == "Std") %>%
+  group_by(Sample, Conc_pg_ml) %>%                 # average replicates if needed
+  summarise(Binding_perc = mean(Binding_perc, na.rm = TRUE), .groups = "drop") %>%
+  arrange(desc(Conc_pg_ml)) %>% 
+  mutate(Dilution = std_dil)
 
 # Points to overlay on the standard curve (10 mg true value + Spike true value)
-true_10mg <- data_ave %>%
+true_10mg8 <- data_ave %>%
   filter(Category == "Subject1") %>%
-  mutate(Label = "10 mg", Sample = "1:2")
+  mutate(Label = "10 mg", Sample = "10 mg")
 
-true_spike <- data_ave %>%
-  filter(Category == "Spike") %>%
-  mutate(Label = "Spike", Sample = "SP1:2")
+true_spike8 <- data_ave %>%
+  filter(Category == "Spike_ref8") %>%
+  mutate(Label = "Spike", Sample = "Spike")
+true_spike8$Ave_binding_perc <- 60
+
+
+true_10mg9 <- data_ave %>%
+  filter(Category == "P10-NS") %>%
+  mutate(Label = "10 mg", Sample = "10 mg")
+
+true_spike9 <- data_ave %>%
+  filter(Category == "Spike_ref9") %>%
+  mutate(Label = "Spike", Sample = "Spike") 
+  
 
 
 #---------------------------
 # 3) Dilution variable for RIGHT plots (serial dilutions)
 #    (edit this if your Sample naming differs)
 #---------------------------
-dilution_levels <- c("1:2","1:4","1:8","1:16","1:32","1:64","1:128","1:256")
+dilution_levels <- c("1:1","1:2","1:4","1:8","1:16","1:32","1:64","1:128","1:256")
 
-data <- data_ave %>%
+data_ave <- data_ave %>%
   mutate(
     Dilution = case_when(
       str_detect(Sample, "1:\\d+") ~ str_extract(Sample, "1:\\d+"),
@@ -151,12 +178,19 @@ data <- data_ave %>%
 #---------------------------
 
 # Row 1: expected (unspiked serial dilutions)
-vals_expected <- c(10, 15, 21, 41, 62)
 
 dat_expected <- data_ave %>%
-  filter(Category %in% c("Subject1-Spiked")) %>% 
-  mutate(Ave_binding_perc = c(10, 15, 21, 41, 62))
+   filter(Plate_num == "9" & Category == "P10-SP") %>%
+    mutate(
+    Dilution = case_when(
+       Sample %in% c("P10-SPneat", "P20-SPneat") ~ "1:1",
+       TRUE ~ Dilution
+    ),
+    Dilution = factor(Dilution, levels = dilution_levels)
+  ) %>%
+  mutate(Ave_binding_perc = c(35, 45, 51, 56, 59, 60))
 
+dat_expected$Category <- "P10-SP-expect"
 
 # Row 2: spiked with Std 1
 dat_std1 <- data_ave %>%
@@ -166,9 +200,122 @@ dat_std1 <- data_ave %>%
 # Row 3: results obtained using Std 4
 # IMPORTANT: adjust this filter to however "Std 4" results are labeled in YOUR file.
 dat_std4 <- data_ave %>%
-  filter(Category == "Subject1-Spiked") %>%
-  filter(Subcategory == "Std4")  # <-- CHANGE THIS if your file uses another label
+  filter(Plate_num == "9") %>%
+  filter(Category == "P10-SP" | Category == "P20-SP") %>%
+  mutate(
+    Dilution = case_when(
+       Sample %in% c("P10-SPneat", "P20-SPneat") ~ "1:1",
+       TRUE ~ Dilution
+    ),
+    Dilution = factor(Dilution, levels = dilution_levels)
+  )
 
+#---------------------------
+# 5) Plot builders
+#---------------------------
+
+make_left_stdplot <- function(plate = NULL, ref = NULL, spike = NULL) {
+  ggplot(plate, aes(x = Dilution, y = Binding_perc, group = 1)) +
+        block_out_low + line_low +
+        block_out_high + line_high +
+    geom_line(linewidth = 0.5, alpha = 0.7, color = "grey70") + # standards
+    geom_point(size = point_size, alpha = 0.8, color = "grey70") + # standards
+    geom_point(data = ref, aes(x = Sample, y = Ave_binding_perc), # non-spiked
+               inherit.aes = FALSE, size = point_size, color = "royalblue") + 
+    geom_point(data = spike, aes(x = Sample, y = Ave_binding_perc), # spike symbol
+               inherit.aes = FALSE, size = 2.5, 
+               shape = 8, color = "gold2") + 
+    labs(title = NULL,
+         x = NULL,
+         y = "Binding (%)") +
+    theme_classic() +
+    geom_text(aes(label = Sample), 
+            size = 2.5, vjust = 0, hjust = -0.2, color = "gray50") +
+    theme(
+      plot.margin = margin(0, 3, 0, 0),
+      legend.position = "none",
+      axis.text.x = element_text(angle = 45, hjust = 1)) + 
+    scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) +
+    scale_x_discrete(
+      limits = c("1:1","1:2","1:4","1:8","1:16","1:32", "10 mg", "Spike"),
+      drop = FALSE
+  )
+}
+
+make_right_serialplot <- function(dat) {
+  ggplot(dat, aes(x = Dilution, y = Ave_binding_perc, group = Category, color = Category)) +
+    block_out_low + line_low +
+    block_out_high + line_high +
+    scale_color_manual(values = group_colors) +
+    geom_smooth(alpha = 0.7, linewidth = 0.4, method = "loess", 
+                span = 0.8, se = FALSE) +
+    labs(title = NULL, x = NULL, y = NULL) +
+    geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
+                    ymax = Ave_binding_perc + Sem_binding),
+                width = 0.2, linewidth = 0.5, color = "gray45", alpha = 0.5) +
+    geom_point(size = point_size, alpha = 0.95) +
+    geom_point(size = point_size + 1, alpha = 1, 
+               shape = 8) +
+#    geom_text(aes(label = Sample), 
+#            size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
+     theme_classic() +
+     theme(
+      plot.title   = element_text(face = "bold"),
+      axis.title.y = element_blank(),
+      axis.text.y  = element_blank(),
+      axis.ticks.y = element_blank(),
+      axis.line.y = element_blank(),
+      axis.text.x = element_text(angle = 45, hjust = 1, size = 10),  
+      legend.position = "none",
+      plot.margin = margin(0, 0, 0, 1),
+    ) +
+   scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) +
+   scale_x_discrete(
+      limits = c("1:1","1:2","1:4","1:8","1:16","1:32"),
+      drop = FALSE
+  ) 
+}
+
+right_side_title <- function(label) {
+  wrap_elements(
+    full = textGrob(
+      label,
+      rot = 0,
+      gp = gpar(fontface = "bold", fontsize = 10)
+    )
+  )
+}
+
+#---------------------------
+# 6) Build the 6-panel layout (2 cols × 3 rows)
+#---------------------------
+
+w <- c(0.6, 0.7, 1)
+
+p_row1 <- (right_side_title("a) Expected")  |
+          make_left_stdplot(std_curve_plate8, true_10mg8, true_spike8) | 
+          make_right_serialplot(dat_expected)) + plot_layout(widths = w)
+#p_row1
+
+
+p_row2 <- (right_side_title("b) Spike using std 1") |
+          make_left_stdplot(std_curve_plate9, true_10mg9, true_spike9) |
+          make_right_serialplot(dat_std1)) + plot_layout(widths = w)
+#p_row2
+
+p_row3 <-(right_side_title("c) Spike using std 4") + labs(x = "Dilution")  | 
+         make_left_stdplot(std_curve_plate9,  true_10mg9, true_spike9) | 
+         (make_right_serialplot(dat_std4) + labs(x = "Dilution"))) + plot_layout(widths = w)
+#p_row3
+
+
+final_plot <-  (p_row1 / p_row2 / p_row3) 
+final_plot
+
+ggsave("figure1.png",
+      width = fig_width_double,
+       height = fig_height,
+       dpi = fig_dpi)
 
 ```
 
@@ -184,12 +331,6 @@ ggplot(data, aes(x = log(Conc_pg_ml),
   # Background aesthetics
         block_out_low + line_low +
         block_out_high + line_high +
-        geom_line(data = std, 
-            aes(x = log(Conc_pg_ml), y = mean_bind), 
-                     color = "gray",  inherit.aes = FALSE) +
-       # geom_point(data = std, 
-        #    aes(x = log(Conc_pg_ml), y = mean_bind), 
-         #            color = "gray",  inherit.aes = FALSE) + 
         scale_color_manual(values = group_colors) +
         scale_shape_manual(values = group_shapes) +
         pub_theme +
@@ -226,12 +367,12 @@ ggplot(data_ave, aes(x = log(Ave_conc_pg_ml),
     # Background aesthetics
         block_out_low + line_low +
         block_out_high + line_high +
-        geom_line(data = std, 
-            aes(x = log(Conc_pg_ml), y = mean_bind), 
-                     color = "gray") +
-        geom_point(data = std, 
-            aes(x = log(Conc_pg_ml), y = mean_bind), 
-                     color = "gray") + 
+  #      geom_line(data = std, 
+   #         aes(x = log(Conc_pg_ml), y = mean_bind), 
+    #                 color = "gray") +
+  #      geom_point(data = std, 
+   #         aes(x = log(Conc_pg_ml), y = mean_bind), 
+    #                 color = "gray") + 
         pub_theme +
   
   geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
@@ -249,21 +390,21 @@ ggplot(data_ave, aes(x = log(Ave_conc_pg_ml),
 # FIGURE 1
 
 ```{r}
-set.seed(123)
+
 ggplot(data_ave, aes(x = Sample, 
                  y = Ave_binding_perc)) +
   geom_point() +
-  facet_grid(rows = vars())
+  facet_grid(rows = vars()) +
   
     # Background aesthetics
         block_out_low + line_low +
         block_out_high + line_high +
-        geom_line(data = std, 
-            aes(x =  Sample, y = mean_bind), 
-                     color = "gray") +
-        geom_point(data = std, 
-            aes(x =  Sample, y = mean_bind), 
-                     color = "gray") + 
+    #    geom_line(data = std, 
+     #       aes(x =  Sample, y = mean_bind), 
+      #               color = "gray") +
+  #      geom_point(data = std, 
+   #         aes(x =  Sample, y = mean_bind), 
+    #                 color = "gray") + 
         pub_theme +
   
   geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,

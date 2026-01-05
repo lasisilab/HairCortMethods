@@ -63,7 +63,6 @@ data <- results %>%
   filter(Plate_num == 7) %>%
   filter(Category == "T20" | #Category == "P10" |
            Category == "P20" | 
-
            Category == "Std-B")
 ```
 
