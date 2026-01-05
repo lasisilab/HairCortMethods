@@ -290,7 +290,7 @@ right_side_title <- function(label) {
 # 6) Build the 6-panel layout (2 cols × 3 rows)
 #---------------------------
 
-w <- c(0.6, 0.7, 1)
+w <- c(0.6, 1, 1)
 
 p_row1 <- (right_side_title("a) Expected")  |
           make_left_stdplot(std_curve_plate8, true_10mg8, true_spike8) | 
@@ -552,18 +552,18 @@ From transcription of last meeting:
 **Justification**: I tested the traditional method for small samples described by Meyer et al. 2014 and noth 10 and 20 mg of my own hair and it worked. However, I wanted to be able to use very small sample masses, to hopefully not having to destroy a 100% of the sample. I tested the samples I had access to (less than 20 mg) and the readings were not producing values that fell within the curve. It seemed that using the same protocol for samples of mass around 10-15 mg was not working properly for all the samples. 
 
 
-2. "Here is what the process is in the laboratory for doing the spike and subtract. Here is what the mathematical process is for calculating the cortisol" --> I figured this could complicate things and did not add it here, but I have it written in a different rmarkdown! (Data_analysisALLPLATES.Rmd)
+2. "Here is what the process is in the laboratory for doing the spike and subtract. Here is what the mathematical process is for calculating the cortisol" --> I figured this could complicate things and did not add it here, but I have it written in a different rmarkdown! (Data_analysisALLPLATES.Rmd) 
 
 
 
-PENDING: Estimating recovery
+PENDING: Estimating recovery 
 
 
 ```{r echo = FALSE}
 
 
 # wflow_build()
-# wflow_publish(message = " ", files = "analysis/*", all = TRUE, republish = TRUE, update = TRUE)
+# wflow_publish(message = " ", files = "analysis/*.Rmd", all = TRUE, republish = TRUE, update = TRUE)
 ```
 
 

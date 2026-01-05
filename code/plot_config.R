@@ -93,8 +93,8 @@ pub_theme <- theme_classic() +
 
 # Figure dimensions for saving ----
 fig_width_single <- 4  # inches (single column)
-fig_width_double <- 8    # inches (double column)
-fig_height <- 6          # inches
+fig_width_double <- 5    # inches (double column)
+fig_height <- 8          # inches
 fig_dpi <- 300           # resolution for publication
 
 
