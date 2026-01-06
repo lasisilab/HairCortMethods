@@ -294,7 +294,7 @@ right_side_title <- function(label) {
 # 6) Build the 6-panel layout (2 cols × 3 rows)
 #---------------------------
 
-w <- c(0.5, 1, 1)
+w <- c(0.6, 1, 1)
 
 p_row1 <- (right_side_title("a) Expected")  |
           make_left_stdplot(std_curve_plate8, true_10mg8, fake_spike) | 
@@ -316,7 +316,7 @@ p_row3 <-(right_side_title("c) Spike using std 4") + labs(x = "Dilution")  |
 final_plot <-  (p_row1 / p_row2 / p_row3) 
 final_plot
 
-ggsave("figure1.png",
+ggsave("./docs/figure1.png",
       width = fig_width_double,
        height = fig_height,
        dpi = fig_dpi)

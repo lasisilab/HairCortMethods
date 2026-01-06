@@ -168,7 +168,7 @@ make_left_plot <- function(dat, ref) {
     scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) 
 }
 
-make_left_plot(data7_1, std7)
+#make_left_plot(data7_1, std7)
 
 
  make_right_plot <- function(dat, ref) {
@@ -231,14 +231,14 @@ wrap_plots(
   E = make_left_plot(data7_2, std7),
   F = make_right_plot(data8_2, std8),
   design = design,
-  widths = c(0.3, 0.7, 0.7)
+  widths = c(0.3, 0.8, 0.8)
 )
 
 
-ggsave("figure2.png",
+ggsave("./docs/figure2.png",
       width = fig_width_double,
        height = fig_height,
-       dpi = fig_dpi)
+       dpi = fig_dpi )
 
 
 ```

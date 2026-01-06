@@ -528,15 +528,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree8bb8054a1f34cc479855e7379eeee8ebb6deb352targetblank8bb8054a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreeb42055d238ac45d990a52d5a20d13a8ac015a878targetblankb42055da">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/lasisilab/HairCortMethods/tree/8bb8054a1f34cc479855e7379eeee8ebb6deb352" target="_blank">8bb8054</a>
+<a href="https://github.com/lasisilab/HairCortMethods/tree/b42055d238ac45d990a52d5a20d13a8ac015a878" target="_blank">b42055d</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree8bb8054a1f34cc479855e7379eeee8ebb6deb352targetblank8bb8054a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreeb42055d238ac45d990a52d5a20d13a8ac015a878targetblankb42055da"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -546,7 +546,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/lasisilab/HairCortMethods/tree/8bb8054a1f34cc479855e7379eeee8ebb6deb352" target="_blank">8bb8054</a>.
+<a href="https://github.com/lasisilab/HairCortMethods/tree/b42055d238ac45d990a52d5a20d13a8ac015a878" target="_blank">b42055d</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -564,15 +564,13 @@ Ignored files:
     Ignored:    .DS_Store
     Ignored:    .Rhistory
     Ignored:    .Rproj.user/
-    Ignored:    analysis/figure/
-
-Untracked files:
-    Untracked:  figure2.png
 
 Unstaged changes:
     Modified:   analysis/Results1.Rmd
     Modified:   analysis/Results2.Rmd
-    Modified:   figure1.png
+    Modified:   code/plot_config.R
+    Deleted:    figure1.png
+    Deleted:    figure2.png
 
 </code></pre>
 <p>
@@ -617,6 +615,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/b42055d238ac45d990a52d5a20d13a8ac015a878/analysis/Results2.Rmd" target="_blank">b42055d</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-01-06
+</td>
+<td>
+fig2
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/lasisilab/HairCortMethods/b42055d238ac45d990a52d5a20d13a8ac015a878/docs/Results2.html" target="_blank">b42055d</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-01-06
+</td>
+<td>
+fig2
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -850,9 +882,10 @@ metrics and motivates a closer look at serial dilutions.</p>
     scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) 
 }
 
-make_left_plot(data7_1, std7)</code></pre>
-<p><img src="figure/Results2.Rmd/new%20figure-1.png" width="672" style="display: block; margin: auto;" /></p>
-<pre class="r"><code> make_right_plot &lt;- function(dat, ref) {
+#make_left_plot(data7_1, std7)
+
+
+ make_right_plot &lt;- function(dat, ref) {
    ggplot(dat, aes(x = Dilution, y = Ave_binding_perc, group = Category, color = Category)) +
     block_out_low + line_low +
     block_out_high + line_high +
@@ -912,13 +945,50 @@ wrap_plots(
   E = make_left_plot(data7_2, std7),
   F = make_right_plot(data8_2, std8),
   design = design,
-  widths = c(0.3, 0.7, 0.7)
+  widths = c(0.3, 0.8, 0.8)
 )</code></pre>
-<p><img src="figure/Results2.Rmd/new%20figure-2.png" width="672" style="display: block; margin: auto;" /></p>
-<pre class="r"><code>ggsave(&quot;figure2.png&quot;,
+<p><img src="figure/Results2.Rmd/new%20figure-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-no-spaces-new-figure-1">
+Past versions of "new figure-1.png"
+</button>
+</p>
+<div id="fig-no-spaces-new-figure-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/b42055d238ac45d990a52d5a20d13a8ac015a878/docs/figure/Results2.Rmd/new figure-1.png" target="_blank">b42055d</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-01-06
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="r"><code>ggsave(&quot;./docs/figure2.png&quot;,
       width = fig_width_double,
        height = fig_height,
-       dpi = fig_dpi)</code></pre>
+       dpi = fig_dpi )</code></pre>
 <p><img src="figure/Results2.Rmd/fig2a_plate7-1.png" width="672" style="display: block; margin: auto;" /></p>
 <p>
 <button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-fig2a_plate7-1">
@@ -942,6 +1012,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/b42055d238ac45d990a52d5a20d13a8ac015a878/docs/figure/Results2.Rmd/fig2a_plate7-1.png" target="_blank">b42055d</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-01-06
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/e5648408abffea25f8000cb7b7c8ea12f910f368/docs/figure/Results2.Rmd/fig2a_plate7-1.png" target="_blank">e564840</a>
@@ -985,6 +1066,17 @@ Date
 <tbody>
 <tr>
 <td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/b42055d238ac45d990a52d5a20d13a8ac015a878/docs/figure/Results2.Rmd/fig2a_plate7a-1.png" target="_blank">b42055d</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-01-06
+</td>
+</tr>
+<tr>
+<td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/e5648408abffea25f8000cb7b7c8ea12f910f368/docs/figure/Results2.Rmd/fig2a_plate7a-1.png" target="_blank">e564840</a>
 </td>
 <td>
@@ -1024,6 +1116,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/b42055d238ac45d990a52d5a20d13a8ac015a878/docs/figure/Results2.Rmd/fig2a_plate7b-1.png" target="_blank">b42055d</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-01-06
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/759c0e94f728407245f334e1e7e9953b70213634/docs/figure/Results2.Rmd/fig2a_plate7b-1.png" target="_blank">759c0e9</a>
@@ -1076,6 +1179,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/b42055d238ac45d990a52d5a20d13a8ac015a878/docs/figure/Results2.Rmd/fig2a_plate7c-1.png" target="_blank">b42055d</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-01-06
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/e5648408abffea25f8000cb7b7c8ea12f910f368/docs/figure/Results2.Rmd/fig2a_plate7c-1.png" target="_blank">e564840</a>
