@@ -84,6 +84,91 @@ Two qualitative observations are relevant here:
 
 Together, these observations suggest that hair morphology—specifically strand thickness and pulverization behavior—can substantially increase extraction efficiency and apparent cortisol yield per milligram of hair. For Tina, these morphological differences push the assay outside its calibrated range, even when nominal mass is held constant. This already indicates a limitation of weight-based input metrics and motivates a closer look at serial dilutions.
 
+
+```{r new figure}
+
+# Averaging replicates and adding SEM
+data_ave <- data %>%
+  group_by(Sample, Category, Plate_num) %>%
+ summarise(
+   Ave_conc_pg_ml = mean(Conc_pg_ml, na.rm = TRUE),
+   Ave_binding_perc = mean(Binding_perc, na.rm = TRUE),
+## ADD SEM (Standard error of the mean)
+   Sd_binding = sd(Binding_perc, na.rm = TRUE),
+   N = n(),
+   Sem_binding = Sd_binding / sqrt(N),
+  .groups = "drop")
+
+std_dil <- c("1:1", "1:2","1:4","1:8","1:16","1:32","1:64")
+
+std_curve <- data %>%
+  filter(Plate_num == 7, Category == "Std-B") %>%
+  group_by(Sample, Ave_conc_pg_ml) %>%     # 
+  summarise(Ave_binding_perc = mean(Binding_perc, na.rm = TRUE), .groups = "drop") %>%
+  arrange(desc(Ave_conc_pg_ml)) %>% 
+  mutate(Dilution = factor(std_dil, levels = std_dil))
+
+make_left_stdplot <- function(ref) {
+  ggplot(ref, aes(x = Dilution, y = Ave_binding_perc, group = 1)) +
+        block_out_low + line_low +
+        block_out_high + line_high +
+    geom_line(linewidth = 0.5, alpha = 0.7, color = "grey70") + # standards
+    geom_point(size = point_size, alpha = 0.8, color = "grey70") + # standards
+    labs(title = NULL,
+         x = NULL,
+         y = "Binding (%)") +
+    theme_classic() +
+    geom_text(aes(label = Sample), 
+            size = 2.5, vjust = 0, hjust = -0.2, color = "gray50") +
+    theme(
+      plot.margin = margin(0, 3, 0, 0),
+      legend.position = "none",
+      axis.text.x = element_text(angle = 45, hjust = 1)) + 
+    scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) 
+}
+
+
+make_right_plot <- function(dat) {
+  ggplot(dat, aes(x = Sample, y = Ave_binding_perc, group = Category, color = Category)) +
+    block_out_low + line_low +
+    block_out_high + line_high +
+    scale_color_manual(values = group_colors) +
+    geom_smooth(alpha = 0.7, linewidth = 0.4, method = "loess", 
+                span = 0.8, se = FALSE) +
+    labs(title = NULL, x = NULL, y = NULL) +
+    geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
+                    ymax = Ave_binding_perc + Sem_binding),
+                width = 0.2, linewidth = 0.5, color = "gray45", alpha = 0.5) +
+    geom_point(size = point_size, alpha = 0.95) +
+    geom_point(size = point_size + 1, alpha = 1, 
+               shape = 8) +
+#    geom_text(aes(label = Sample), 
+#            size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
+     theme_classic() +
+     theme(
+      plot.title   = element_text(face = "bold"),
+      axis.title.y = element_blank(),
+      axis.text.y  = element_blank(),
+      axis.ticks.y = element_blank(),
+      axis.line.y = element_blank(),
+      axis.text.x = element_text(angle = 45, hjust = 1, size = 10),  
+      legend.position = "none",
+      plot.margin = margin(0, 0, 0, 1),
+    ) +
+   scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) 
+  # scale_x_discrete(
+   #   limits = c("1:1","1:2","1:4","1:8","1:16","1:32"),
+    #  drop = FALSE
+   
+}
+
+
+(make_left_stdplot(std_curve) | make_right_plot(data_ave)) + plot_layout(widths = c(0.7, 1))
+
+```
+
+
+
 ```{r fig2a_plate7, echo = FALSE, message = FALSE, warning = FALSE}
 # Code to generate Figure 2a (Plate 7; Paloma vs Tina 20 mg) goes here
 

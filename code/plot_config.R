@@ -17,7 +17,10 @@ group_colors <- c(
   "P10-SP-expect" = "#85a7a7",
   "Subject1-Spiked" = "#f89040",
   "P10-SP" = "#f8e098",
-  "P20-SP" = "#f8c060"
+  "P20-SP" = "#f8c060",
+  "P20" = "#f8c060",
+  "T20" = "#13675a",
+  "Std-B" = "#c9c9c9"
 )
 
 # Alternative: colorblind-friendly palette

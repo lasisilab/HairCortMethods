@@ -139,13 +139,13 @@ std_curve_plate9 <- results %>%
 
 # Points to overlay on the standard curve (10 mg true value + Spike true value)
 true_10mg8 <- data_ave %>%
-  filter(Category == "Subject1") %>%
+  filter(Plate_num == 8, Category == "Subject1") %>%
   mutate(Label = "10 mg", Sample = "10 mg")
 
 true_spike8 <- data_ave %>%
   filter(Category == "Spike_ref8") %>%
   mutate(Label = "Spike", Sample = "Spike")
-true_spike8$Ave_binding_perc <- 60
+fake_spike$Ave_binding_perc <- 60
 
 
 true_10mg9 <- data_ave %>%
@@ -293,13 +293,13 @@ right_side_title <- function(label) {
 w <- c(0.5, 1, 1)
 
 p_row1 <- (right_side_title("a) Expected")  |
-          make_left_stdplot(std_curve_plate8, true_10mg8, true_spike8) | 
+          make_left_stdplot(std_curve_plate8, true_10mg8, fake_spike) | 
           make_right_serialplot(dat_expected)) + plot_layout(widths = w)
 #p_row1
 
 
 p_row2 <- (right_side_title("b) Spike using std 1") |
-          make_left_stdplot(std_curve_plate9, true_10mg9, true_spike9) |
+          make_left_stdplot(std_curve_plate8, true_10mg8, true_spike8) |
           make_right_serialplot(dat_std1)) + plot_layout(widths = w)
 #p_row2
 
