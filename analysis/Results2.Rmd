@@ -51,7 +51,10 @@ library(knitr)
 library(tidyverse)
 library(dplyr)
 library(tidyr)
+library(patchwork)
 library(stringr)
+library(grid) 
+source("./code/plot_config.R")
 
 #keep logical order
 results <- results[order(results$Order), ]
@@ -59,11 +62,57 @@ results$Sample <- factor(results$Sample, levels = unique(results$Sample))
 ```
 
 ```{r filter-samples1, echo = FALSE}
-data <- results %>% 
-  filter(Plate_num == 7) %>%
-  filter(Category == "T20" | #Category == "P10" |
-           Category == "P20" | 
-           Category == "Std-B")
+
+# Averaging replicates and adding SEM
+data_ave <- results %>%
+  filter(Plate_num == 7 | Plate_num == 8) %>%
+  filter(Subcategory != "HairCount") %>% 
+  group_by(Sample, Category, Plate_num) %>%
+ summarise(
+   Ave_conc_pg_ml = mean(Conc_pg_ml, na.rm = TRUE),
+   Ave_binding_perc = mean(Binding_perc, na.rm = TRUE),
+## ADD SEM (Standard error of the mean)
+   Sd_binding = sd(Binding_perc, na.rm = TRUE),
+   N = n(),
+   Sem_binding = Sd_binding / sqrt(N),
+  .groups = "drop")
+
+
+std_dil6 <- c("1:1", "1:2","1:4","1:8","1:16","1:32")
+std_dil7 <- c("1:1", "1:2","1:4","1:8","1:16","1:32","1:64")
+std_dil9 <- c("1:1", "1:2","1:4","1:8","1:16","1:32","1:64", 
+              "1:128", "1:256")
+
+# Create separate groups of data for each plot
+data7_1 <- data_ave %>% 
+  filter(Plate_num == 7 ) %>%
+  filter(Category == "P20") %>%
+  arrange(desc(Ave_conc_pg_ml)) %>% 
+  mutate(Dilution = factor(std_dil6, levels = std_dil6))
+
+data7_2 <- data_ave %>% 
+  filter(Plate_num == 7 ) %>%
+  filter(Category == "T20" | Category == "Tina") %>%
+  arrange(desc(Ave_conc_pg_ml)) %>% 
+  mutate(Dilution = factor(std_dil6, levels = std_dil6))
+
+
+data8_2 <- data_ave %>% 
+  filter(Plate_num == 8 ) %>%
+  filter(Category == "Tina") %>%
+  mutate(Dilution = factor(std_dil9, levels = std_dil9))
+
+
+std7 <- data_ave %>%
+  filter(Plate_num == 7, Category == "Std-B") %>%
+  arrange(desc(Ave_conc_pg_ml)) %>% 
+  mutate(Dilution = factor(std_dil7, levels = std_dil7))
+
+std8 <- data_ave %>%
+  filter(Plate_num == 8, Category == "Std") %>%
+  arrange(desc(Ave_conc_pg_ml)) %>% 
+  mutate(Dilution = factor(std_dil7, levels = std_dil7))
+
 ```
 
 # Morphological differences cause assay failure in some individuals
@@ -87,83 +136,110 @@ Together, these observations suggest that hair morphology—specifically strand 
 
 ```{r new figure}
 
-# Averaging replicates and adding SEM
-data_ave <- data %>%
-  group_by(Sample, Category, Plate_num) %>%
- summarise(
-   Ave_conc_pg_ml = mean(Conc_pg_ml, na.rm = TRUE),
-   Ave_binding_perc = mean(Binding_perc, na.rm = TRUE),
-## ADD SEM (Standard error of the mean)
-   Sd_binding = sd(Binding_perc, na.rm = TRUE),
-   N = n(),
-   Sem_binding = Sd_binding / sqrt(N),
-  .groups = "drop")
 
-std_dil <- c("1:1", "1:2","1:4","1:8","1:16","1:32","1:64")
-
-std_curve <- data %>%
-  filter(Plate_num == 7, Category == "Std-B") %>%
-  group_by(Sample, Ave_conc_pg_ml) %>%     # 
-  summarise(Ave_binding_perc = mean(Binding_perc, na.rm = TRUE), .groups = "drop") %>%
-  arrange(desc(Ave_conc_pg_ml)) %>% 
-  mutate(Dilution = factor(std_dil, levels = std_dil))
-
-make_left_stdplot <- function(ref) {
-  ggplot(ref, aes(x = Dilution, y = Ave_binding_perc, group = 1)) +
-        block_out_low + line_low +
-        block_out_high + line_high +
-    geom_line(linewidth = 0.5, alpha = 0.7, color = "grey70") + # standards
-    geom_point(size = point_size, alpha = 0.8, color = "grey70") + # standards
-    labs(title = NULL,
-         x = NULL,
-         y = "Binding (%)") +
-    theme_classic() +
-    geom_text(aes(label = Sample), 
-            size = 2.5, vjust = 0, hjust = -0.2, color = "gray50") +
-    theme(
-      plot.margin = margin(0, 3, 0, 0),
-      legend.position = "none",
-      axis.text.x = element_text(angle = 45, hjust = 1)) + 
-    scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) 
-}
-
-
-make_right_plot <- function(dat) {
-  ggplot(dat, aes(x = Sample, y = Ave_binding_perc, group = Category, color = Category)) +
+make_left_plot <- function(dat, ref) {
+  ggplot(dat, aes(x = Dilution, y = Ave_binding_perc, group = Category, color = Category)) +
     block_out_low + line_low +
     block_out_high + line_high +
     scale_color_manual(values = group_colors) +
+    labs(title = "Plate 1", x = NULL, y = "Binding (%)") +
+    theme_classic() +
+    theme(
+      plot.title   = element_text(face = "bold"),
+      axis.text.x = element_text(angle = 45, hjust = 1, size = 10),  
+      legend.position = "none",
+      plot.margin = margin(0, 0, 0, 0),
+    ) +
+
+    # Main data
+    geom_point(size = point_size, alpha = 0.95) +
     geom_smooth(alpha = 0.7, linewidth = 0.4, method = "loess", 
                 span = 0.8, se = FALSE) +
-    labs(title = NULL, x = NULL, y = NULL) +
     geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
                     ymax = Ave_binding_perc + Sem_binding),
-                width = 0.2, linewidth = 0.5, color = "gray45", alpha = 0.5) +
-    geom_point(size = point_size, alpha = 0.95) +
-    geom_point(size = point_size + 1, alpha = 1, 
-               shape = 8) +
-#    geom_text(aes(label = Sample), 
-#            size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
-     theme_classic() +
-     theme(
+                width = 0.2, linewidth = 0.5, alpha = 0.5) +
+    
+    # Standard curve
+    geom_point(data = ref, aes(x = Dilution, y = Ave_binding_perc), # non-spiked
+               inherit.aes = TRUE, size = point_size, color = "gray75") + 
+    geom_smooth(data = ref, aes(x = Dilution, y = Ave_binding_perc),
+                alpha = 0.3, linewidth = 0.4, method = "loess", 
+                span = 0.8, se = FALSE,  color = "gray75") +
+    scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) 
+}
+
+make_left_plot(data7_1, std7)
+
+
+ make_right_plot <- function(dat, ref) {
+   ggplot(dat, aes(x = Dilution, y = Ave_binding_perc, group = Category, color = Category)) +
+    block_out_low + line_low +
+    block_out_high + line_high +
+    scale_color_manual(values = group_colors) +
+    labs(title = "Plate 2", x = NULL, y = "Binding (%)") +
+    theme_classic() +
+    theme(
       plot.title   = element_text(face = "bold"),
+      axis.text.x = element_text(angle = 45, hjust = 1, size = 10),  
       axis.title.y = element_blank(),
       axis.text.y  = element_blank(),
       axis.ticks.y = element_blank(),
       axis.line.y = element_blank(),
-      axis.text.x = element_text(angle = 45, hjust = 1, size = 10),  
       legend.position = "none",
-      plot.margin = margin(0, 0, 0, 1),
+      plot.margin = margin(0, 0, 0, 4),
     ) +
-   scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) 
-  # scale_x_discrete(
-   #   limits = c("1:1","1:2","1:4","1:8","1:16","1:32"),
-    #  drop = FALSE
-   
+
+    # Main data
+    geom_point(size = point_size, alpha = 0.95) +
+    geom_smooth(alpha = 0.7, linewidth = 0.4, method = "loess", 
+                span = 0.8, se = FALSE) +
+    geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
+                    ymax = Ave_binding_perc + Sem_binding),
+                width = 0.2, linewidth = 0.5, alpha = 0.5) +
+     
+    # Standard curve
+    geom_point(data = ref, aes(x = Dilution, y = Ave_binding_perc),    # non-spiked
+               inherit.aes = TRUE, size = point_size, color = "gray75") + 
+    geom_smooth(data = ref, aes(x = Dilution, y = Ave_binding_perc),
+                alpha = 0.3, linewidth = 0.4, method = "loess", 
+                span = 0.8, se = FALSE,  color = "gray75") +
+    scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) 
 }
+    
+left_side_title <- function(label) {
+  wrap_elements(
+    textGrob(
+      label,
+      rot = 0,
+      gp = gpar(fontface = "bold", fontsize = 12)
+    )
+  )
+}
+ 
+# A = top-left row label, B = top-left plot, C = top-right empty
+# D = bottom-left row label, E = bottom-left plot, F = bottom-right plot
+design <- "
+ABC
+DEF
+"
+
+wrap_plots(
+  A = left_side_title("Subject 1 "),
+  B = make_left_plot(data7_1, std7),
+  C = plot_spacer(),
+  D = left_side_title("Subject 2 "),
+  E = make_left_plot(data7_2, std7),
+  F = make_right_plot(data8_2, std8),
+  design = design,
+  widths = c(0.3, 0.7, 0.7)
+)
 
 
-(make_left_stdplot(std_curve) | make_right_plot(data_ave)) + plot_layout(widths = c(0.7, 1))
+ggsave("figure2.png",
+      width = fig_width_double,
+       height = fig_height,
+       dpi = fig_dpi)
+
 
 ```
 
@@ -171,7 +247,8 @@ make_right_plot <- function(dat) {
 
 ```{r fig2a_plate7, echo = FALSE, message = FALSE, warning = FALSE}
 # Code to generate Figure 2a (Plate 7; Paloma vs Tina 20 mg) goes here
-
+data <- results %>% 
+  filter(Plate_num == 7)
 ggplot(data, aes(x = Sample, 
                  y = Binding_perc, 
                  color = Category)) +
@@ -434,5 +511,6 @@ ggplot(data_ave, aes(x = log2(Dilution_factor_sample),
   scale_y_continuous(n.breaks = 10) 
  
 ```
+
 
 

@@ -145,8 +145,6 @@ true_10mg8 <- data_ave %>%
 true_spike8 <- data_ave %>%
   filter(Category == "Spike_ref8") %>%
   mutate(Label = "Spike", Sample = "Spike")
-fake_spike$Ave_binding_perc <- 60
-
 
 true_10mg9 <- data_ave %>%
   filter(Category == "P10-NS") %>%
@@ -191,6 +189,12 @@ dat_expected <- data_ave %>%
   mutate(Ave_binding_perc = c(35, 45, 51, 56, 59, 60))
 
 dat_expected$Category <- "P10-SP-expect"
+
+fake_spike <- data.frame(
+  Sample = "Spike",
+  Ave_binding_perc = 60
+)
+
 
 # Row 2: spiked with Std 1
 dat_std1 <- data_ave %>%
