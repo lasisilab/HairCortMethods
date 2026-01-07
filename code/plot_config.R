@@ -6,21 +6,26 @@
 # Color palettes ----
 # Define colors for different experimental groups
 group_colors <- c(
-  "Std" = "#c9c9c9",      # blue
-  "Paloma" = "#f8c060",  # orange
-  "Tina" = "#13675a",
-  "Tina2" = "#517f84",
-  "Shannon" = "#CC79A7",   # red
-  "Yemko" = "#e1888c",
-  "Spike_ref8" = "#903000",   # red
-  "Spike_ref9" = "#903000",
-  "P10-SP-expect" = "#85a7a7",
-  "Subject1-Spiked" = "#f89040",
-  "P10-SP" = "#f8e098",
-  "P20-SP" = "#f8c060",
-  "P20" = "#f8c060",
-  "T20" = "#13675a",
-  "Std-B" = "#c9c9c9"
+  "Std" = "#e5e4e4",
+  "Std-B" = "#e5e4e4",
+  "P10-SP-expect" = "#787a7b",
+  "Paloma" = "#a0cbe8",
+  "P20" = "#a0cbe8",
+  "Subject1-Spiked" = "#42c1d9",
+  "P10-SP" = "#42c1d9",
+  "P20-SP" = "#4793dd",
+
+  "Tina" = "#59a14f",
+  "T20" = "#59a14f",
+ # "T20" = "#59a14f",
+  "T10" = "#21aa4f",
+  "Shannon" = "#d37295",
+  "S" = "#d37295",
+  "Yemko" = "#f28e2b",
+  "Y" = "#f28e2b",
+  "Spike_ref8" = "#f08210",   #
+  "Spike_ref9" = "#f1a911"
+
 )
 
 # Alternative: colorblind-friendly palette

@@ -382,7 +382,7 @@ predictors of cortisol yield</h1>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
 <span class="glyphicon glyphicon-list" aria-hidden="true"></span>
-workflowr <span class="glyphicon glyphicon-ok text-success"
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
 aria-hidden="true"></span>
 </button>
 </p>
@@ -393,8 +393,8 @@ aria-hidden="true"></span>
 </li>
 <li>
 <a data-toggle="tab" href="#checks"> Checks <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
-</a>
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
 </li>
 <li>
 <a data-toggle="tab" href="#versions">Past versions</a>
@@ -403,13 +403,13 @@ class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-01-05
+<strong>Last updated:</strong> 2026-01-07
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 7
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 0
+aria-hidden="true"></span> 1
 </p>
 <p>
 <strong>Knit directory:</strong> <code>HairCortMethods/</code> <span
@@ -432,18 +432,21 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
-<span class="glyphicon glyphicon-ok text-success"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
-</a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguptodate"
+<div id="strongRMarkdownfilestronguncommittedchanges"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>Great! Since the R Markdown file has been committed to the Git
-repository, you know the exact version of the code that produced these
-results.</p>
+<p>The R Markdown file has unstaged changes. To know which version of
+the R Markdown file created these results, you’ll want to first commit
+it to the Git repo. If you’re still working on the analysis, you can
+ignore this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
 </div>
 </div>
 </div>
@@ -534,15 +537,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreedbcef3cd599817651b7d6db89a0c67ba258487detargetblankdbcef3ca">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreea50e8f6830f2da117011872ee6fc6da14a2ec2e9targetblanka50e8f6a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/lasisilab/HairCortMethods/tree/dbcef3cd599817651b7d6db89a0c67ba258487de" target="_blank">dbcef3c</a>
+<a href="https://github.com/lasisilab/HairCortMethods/tree/a50e8f6830f2da117011872ee6fc6da14a2ec2e9" target="_blank">a50e8f6</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreedbcef3cd599817651b7d6db89a0c67ba258487detargetblankdbcef3ca"
+id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreea50e8f6830f2da117011872ee6fc6da14a2ec2e9targetblanka50e8f6a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -552,7 +555,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/lasisilab/HairCortMethods/tree/dbcef3cd599817651b7d6db89a0c67ba258487de" target="_blank">dbcef3c</a>.
+<a href="https://github.com/lasisilab/HairCortMethods/tree/a50e8f6830f2da117011872ee6fc6da14a2ec2e9" target="_blank">a50e8f6</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -570,9 +573,13 @@ Ignored files:
     Ignored:    .DS_Store
     Ignored:    .Rhistory
     Ignored:    .Rproj.user/
+    Ignored:    analysis/.DS_Store
 
 Unstaged changes:
-    Modified:   figure1.png
+    Modified:   analysis/Results1.Rmd
+    Modified:   analysis/Results2.Rmd
+    Modified:   analysis/Results3.Rmd
+    Modified:   code/plot_config.R
 
 </code></pre>
 <p>
@@ -617,6 +624,23 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/lasisilab/HairCortMethods/1aea5091cf6773281ec70e8a871ae086823587a5/docs/Results3.html" target="_blank">1aea509</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-01-05
+</td>
+<td>
+Build site.
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -1100,7 +1124,7 @@ Paloma
 </div>
 </div>
 <div class="plotly html-widget html-fill-item" id="htmlwidget-68d01f11eebcc894da24" style="width:672px;height:480px;"></div>
-<script type="application/json" data-for="htmlwidget-68d01f11eebcc894da24">{"x":{"visdat":{"bc432931631a":["function () ","plotlyVisDat"]},"cur_data":"bc432931631a","attrs":{"bc432931631a":{"x":{},"y":{},"z":{},"mode":"markers","color":{},"colors":"Set1","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter3d"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"scene":{"xaxis":{"title":"Weight_mg"},"yaxis":{"title":"Num_strands"},"zaxis":{"title":"Binding_perc"}},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[38,38,17,17,11,11,18,18,19,19,19,19,15,15,8,8,9,9,9,9,4,4],"y":[200,200,100,100,50,50,100,100,100,100,100,100,75,75,50,50,50,50,50,50,25,25],"z":[38.200000000000003,38.100000000000001,56.899999999999999,56.700000000000003,71.700000000000003,71.700000000000003,49,45.600000000000001,60.200000000000003,62.100000000000001,66.299999999999997,61.799999999999997,62.5,61.799999999999997,73.599999999999994,69,63.899999999999999,69.900000000000006,79.799999999999997,71.200000000000003,82.200000000000003,78.400000000000006],"mode":"markers","type":"scatter3d","name":"Paloma","marker":{"color":"rgba(209,99,104,1)","line":{"color":"rgba(209,99,104,1)"}},"textfont":{"color":"rgba(209,99,104,1)"},"error_y":{"color":"rgba(209,99,104,1)"},"error_x":{"color":"rgba(209,99,104,1)"},"line":{"color":"rgba(209,99,104,1)"},"frame":null},{"x":[15,15,16,16,16,16,15,15,11.5,11.5,9,9,8.5,8.5,8.5,8.5,8.5,8.5,4,4],"y":[100,100,100,100,100,100,100,100,75,75,50,50,50,50,50,50,50,50,25,25],"z":[48.399999999999999,46,51.600000000000001,51.399999999999999,57.200000000000003,50.100000000000001,49.5,49,50.5,50.799999999999997,69,67.599999999999994,74.5,68.599999999999994,68.5,67.400000000000006,68.900000000000006,66.799999999999997,79.700000000000003,79],"mode":"markers","type":"scatter3d","name":"Shannon","marker":{"color":"rgba(207,158,48,1)","line":{"color":"rgba(207,158,48,1)"}},"textfont":{"color":"rgba(207,158,48,1)"},"error_y":{"color":"rgba(207,158,48,1)"},"error_x":{"color":"rgba(207,158,48,1)"},"line":{"color":"rgba(207,158,48,1)"},"frame":null},{"x":[15,15,23,23,16,16,12,12,4,4,2,2,10.5,10.5,7,7,7,7,4,4],"y":[100,100,200,200,100,100,100,100,50,50,25,25,75,75,50,50,50,50,25,25],"z":[39.5,42.700000000000003,25.300000000000001,25.600000000000001,42.100000000000001,43.399999999999999,41.5,39.799999999999997,70.599999999999994,69.599999999999994,90.700000000000003,89.900000000000006,45.399999999999999,45.200000000000003,57.799999999999997,56.100000000000001,63.200000000000003,59.5,73.200000000000003,70.299999999999997],"mode":"markers","type":"scatter3d","name":"Tina","marker":{"color":"rgba(187,147,166,1)","line":{"color":"rgba(187,147,166,1)"}},"textfont":{"color":"rgba(187,147,166,1)"},"error_y":{"color":"rgba(187,147,166,1)"},"error_x":{"color":"rgba(187,147,166,1)"},"line":{"color":"rgba(187,147,166,1)"},"frame":null},{"x":[22,22,22,17.5,17.5,17.5,10,10,10,11,11,11],"y":[100,100,100,75,75,75,50,50,50,50,50,50],"z":[5.3399999999999999,5.5999999999999996,5.8600000000000003,5.4699999999999998,5.9900000000000002,6.3799999999999999,12,12,13.5,7.29,7.29,6.25],"mode":"markers","type":"scatter3d","name":"Yemko","marker":{"color":"rgba(153,153,153,1)","line":{"color":"rgba(153,153,153,1)"}},"textfont":{"color":"rgba(153,153,153,1)"},"error_y":{"color":"rgba(153,153,153,1)"},"error_x":{"color":"rgba(153,153,153,1)"},"line":{"color":"rgba(153,153,153,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<script type="application/json" data-for="htmlwidget-68d01f11eebcc894da24">{"x":{"visdat":{"651e660e46c0":["function () ","plotlyVisDat"]},"cur_data":"651e660e46c0","attrs":{"651e660e46c0":{"x":{},"y":{},"z":{},"mode":"markers","color":{},"colors":"Set1","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter3d"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"scene":{"xaxis":{"title":"Weight_mg"},"yaxis":{"title":"Num_strands"},"zaxis":{"title":"Binding_perc"}},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[38,38,17,17,11,11,18,18,19,19,19,19,15,15,8,8,9,9,9,9,4,4],"y":[200,200,100,100,50,50,100,100,100,100,100,100,75,75,50,50,50,50,50,50,25,25],"z":[38.200000000000003,38.100000000000001,56.899999999999999,56.700000000000003,71.700000000000003,71.700000000000003,49,45.600000000000001,60.200000000000003,62.100000000000001,66.299999999999997,61.799999999999997,62.5,61.799999999999997,73.599999999999994,69,63.899999999999999,69.900000000000006,79.799999999999997,71.200000000000003,82.200000000000003,78.400000000000006],"mode":"markers","type":"scatter3d","name":"Paloma","marker":{"color":"rgba(209,99,104,1)","line":{"color":"rgba(209,99,104,1)"}},"textfont":{"color":"rgba(209,99,104,1)"},"error_y":{"color":"rgba(209,99,104,1)"},"error_x":{"color":"rgba(209,99,104,1)"},"line":{"color":"rgba(209,99,104,1)"},"frame":null},{"x":[15,15,16,16,16,16,15,15,11.5,11.5,9,9,8.5,8.5,8.5,8.5,8.5,8.5,4,4],"y":[100,100,100,100,100,100,100,100,75,75,50,50,50,50,50,50,50,50,25,25],"z":[48.399999999999999,46,51.600000000000001,51.399999999999999,57.200000000000003,50.100000000000001,49.5,49,50.5,50.799999999999997,69,67.599999999999994,74.5,68.599999999999994,68.5,67.400000000000006,68.900000000000006,66.799999999999997,79.700000000000003,79],"mode":"markers","type":"scatter3d","name":"Shannon","marker":{"color":"rgba(207,158,48,1)","line":{"color":"rgba(207,158,48,1)"}},"textfont":{"color":"rgba(207,158,48,1)"},"error_y":{"color":"rgba(207,158,48,1)"},"error_x":{"color":"rgba(207,158,48,1)"},"line":{"color":"rgba(207,158,48,1)"},"frame":null},{"x":[15,15,23,23,16,16,12,12,4,4,2,2,10.5,10.5,7,7,7,7,4,4],"y":[100,100,200,200,100,100,100,100,50,50,25,25,75,75,50,50,50,50,25,25],"z":[39.5,42.700000000000003,25.300000000000001,25.600000000000001,42.100000000000001,43.399999999999999,41.5,39.799999999999997,70.599999999999994,69.599999999999994,90.700000000000003,89.900000000000006,45.399999999999999,45.200000000000003,57.799999999999997,56.100000000000001,63.200000000000003,59.5,73.200000000000003,70.299999999999997],"mode":"markers","type":"scatter3d","name":"Tina","marker":{"color":"rgba(187,147,166,1)","line":{"color":"rgba(187,147,166,1)"}},"textfont":{"color":"rgba(187,147,166,1)"},"error_y":{"color":"rgba(187,147,166,1)"},"error_x":{"color":"rgba(187,147,166,1)"},"line":{"color":"rgba(187,147,166,1)"},"frame":null},{"x":[22,22,22,17.5,17.5,17.5,10,10,10,11,11,11],"y":[100,100,100,75,75,75,50,50,50,50,50,50],"z":[5.3399999999999999,5.5999999999999996,5.8600000000000003,5.4699999999999998,5.9900000000000002,6.3799999999999999,12,12,13.5,7.29,7.29,6.25],"mode":"markers","type":"scatter3d","name":"Yemko","marker":{"color":"rgba(153,153,153,1)","line":{"color":"rgba(153,153,153,1)"}},"textfont":{"color":"rgba(153,153,153,1)"},"error_y":{"color":"rgba(153,153,153,1)"},"error_x":{"color":"rgba(153,153,153,1)"},"line":{"color":"rgba(153,153,153,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 <p><img src="figure/Results3.Rmd/count,weight,binding-3.png" width="672" style="display: block; margin: auto;" /></p>
 <p>
 <button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-count,weight,binding-3">
@@ -1240,6 +1264,310 @@ Paloma
 </table>
 </div>
 </div>
+<div id="weight-by-strand---data-from-yemko" class="section level2">
+<h2>Weight by strand - data from Yemko</h2>
+</div>
+</div>
+<div id="new-plots" class="section level1">
+<h1>New plots</h1>
+<pre class="r"><code>table_df &lt;- data.frame(
+  Person = c(&quot;Paloma&quot;, &quot;Shannon&quot;, &quot;Tina&quot;, &quot;Yemko&quot;),
+  `1`   = c(0.27, 0.16, 0.13, 0.26),
+  `5`   = c(1.28, 0.91, 0.64, 1.10),
+  `10`  = c(2.00, 1.56, 1.25, 1.98),
+  `15`  = c(2.91, 2.28, 1.90, 2.81),
+  `20`  = c(3.80, 3.05, 2.74, 3.66),
+  `25`  = c(4.66, 3.87, 3.31, 4.71),
+  `30`  = c(5.65, 4.60, 3.90, 5.85),
+  `40`  = c(7.72, 6.04, 5.18, 7.68),
+  `50`  = c(9.42, 7.58, 6.53, 9.47),
+  `60`  = c(12.55, 8.94, 7.97, 11.61),
+  `70`  = c(14.61, 10.34, 9.14, 13.87),
+  `75`  = c(15.46, 11.15, 9.96, 15.00),
+  `80`  = c(16.41, 11.76, 10.69, 15.79),
+  `90`  = c(19.09, 13.24, 12.48, 17.87),
+  `100` = c(20.92, 15.02, 13.86, 20.12),
+  check.names = FALSE
+)</code></pre>
+<div id="base-plot" class="section level2">
+<h2>Base plot</h2>
+</div>
+<div id="all-plots" class="section level2">
+<h2>All plots</h2>
+<pre class="r"><code>#### -------------------
+#### Binding vs Weight by strand
+#### -------------------
+p_bind_weightbystrand8_10 &lt;- make_scatter_sem_plot(
+  data = data,
+  x_var = weight_by_strand,
+  y_var = Binding_perc,
+ # sem_var = sem_binding,
+  title = &quot;Binding % vs weight by strand&quot;,
+  subtitle = &quot;Plates 8 and 10. Removed outliers&quot;,
+  x_title = &quot;Weight by strand (mg)&quot;,
+  y_title = &quot;Binding %&quot;,
+  #y_limits = c(20, 108)
+  color_var = Category
+)
+
+p_bind_weightbystrand8_10 </code></pre>
+<p><img src="figure/Results3.Rmd/new%20figs-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#### -------------------
+#### Binding vs Weight by strand, 
+#### -------------------
+data_avg &lt;- data %&gt;%
+    group_by(Sample, Category) %&gt;%
+    summarise(
+      mean_conc_pg_ml = mean(Conc_pg_ml, na.rm = TRUE),
+      mean_binding = mean(Binding_perc, na.rm = TRUE),
+      sd_binding   = sd(Binding_perc, na.rm = TRUE),
+      n            = n(),
+      weight_by_strand = mean(weight_by_strand, na.rm = TRUE),
+      sem_binding  = sd_binding / sqrt(n),
+      mean_hair    = mean(Num_strands, na.rm = TRUE),   # averaged hair count
+      .groups = &quot;drop&quot;
+    )
+
+
+p_bind_weightbystrand_ave_8_10 &lt;- make_scatter_sem_plot(
+  data = data_avg,
+  x_var = weight_by_strand,
+  y_var = mean_binding,
+  #  title = &quot;Binding % vs weight by strand&quot;,
+  subtitle = &quot;Plates 8 and 10. Removed outliers. &quot;,
+  x_title = &quot;Weight by strand&quot;,
+  y_title = &quot;Binding percentage&quot;,
+ color_var = Category
+)
+
+p_bind_weightbystrand_ave_8_10</code></pre>
+<p><img src="figure/Results3.Rmd/new%20figs-2.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#### -------------------
+#### Plate 10. Binding vs Weight by strand, 
+#### -------------------
+data_avg_plate10 &lt;- data %&gt;%
+    filter(Plate_num == 10) %&gt;%
+    group_by(Sample, Category) %&gt;%
+    summarise(
+      mean_conc_pg_mg = mean(Final_pg_mg, na.rm = TRUE),
+      mean_binding = mean(Binding_perc, na.rm = TRUE),
+      sd_binding   = sd(Binding_perc, na.rm = TRUE),
+      n            = n(),
+      weight_by_strand = mean(weight_by_strand, na.rm = TRUE),
+      sem_binding  = sd_binding / sqrt(n),
+      mean_hair    = mean(Num_strands, na.rm = TRUE),   
+      mean_weight  = mean(Weight_mg, na.rm = TRUE),
+      .groups = &quot;drop&quot;
+    )
+
+p_bind_weightbystrand_ave_10 &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10,
+  x_var = weight_by_strand,
+  y_var = mean_binding,
+  title = &quot;Binding %&quot;,
+  subtitle = &quot;Plate10. Removed outliers&quot;,
+  x_title = &quot;Weight by strand&quot;,
+  y_title = &quot;Binding percentage&quot;,
+ color_var = Category,
+y_limits = c(0,80)
+)
+
+p_bind_weightbystrand_ave_10</code></pre>
+<p><img src="figure/Results3.Rmd/new%20figs-3.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>ggsave(&quot;./docs/figure3_binding.png&quot;,
+      width = fig_width_double,
+       height = fig_height,
+       dpi = fig_dpi)
+
+#### -------------------
+#### Plate 10. Binding vs Weight by strand, averaged, faceted
+#### -------------------
+p_bind_weightbystrand_ave_10_facet &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10,
+  x_var = weight_by_strand,
+  y_var = mean_binding,
+#  title = &quot;Binding % &quot;,
+#  subtitle = &quot;Plate10. Removed outliers.&quot;,
+  x_title = &quot;Weight by strand&quot;,
+  y_title = &quot;Binding percentage&quot;,
+ color_var = Category, 
+ facet = TRUE
+)
+p_bind_weightbystrand_ave_10_facet </code></pre>
+<p><img src="figure/Results3.Rmd/new%20figs-4.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#### -------------------
+#### Plate 10. Binding vs Hair count
+#### -------------------
+
+
+p_bind_numstrands &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10,
+  x_var = mean_hair,
+  y_var = mean_binding,
+#  title = &quot;Binding % vs Num strands&quot;,
+#  subtitle = &quot;Plate10. Removed outliers.&quot;,
+  x_title = &quot;Num strands&quot;,
+  y_title = &quot;Binding percentage&quot;,
+ color_var = Category, 
+ y_limits = c(0,80)
+)
+
+p_bind_numstrands</code></pre>
+<p><img src="figure/Results3.Rmd/new%20figs-5.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#### -------------------
+#### Plate 10. Binding vs Weight
+#### -------------------
+
+p_bind_weight &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10,
+  x_var = mean_weight,
+  y_var = mean_binding,
+#  title = &quot;Binding % vs weight&quot;,
+#  subtitle = &quot;Plate 10. Removed outliers. &quot;,
+  x_title = &quot;Mean weight (mg)&quot;,
+  y_title = &quot;Binding percentage&quot;,
+ color_var = Category,
+y_limits = c(0,80)
+)
+
+p_bind_weight</code></pre>
+<p><img src="figure/Results3.Rmd/new%20figs-6.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#### -------------------
+#### Plate 10. Final Cort vs Weight by strand
+#### -------------------
+
+p_cort_weightbystrand &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10,
+  x_var = weight_by_strand,
+  y_var = mean_conc_pg_mg,
+  title = &quot;Final cort conc.&quot;,
+  subtitle = &quot;Plate 10. Removed outliers.&quot;,
+  x_title = &quot;Weight by strand&quot;,
+  y_title = &quot;Final cortisol conc. (pg/mg)&quot;,
+ color_var = Category, 
+   y_limits = c(0,270)
+)
+
+p_cort_weightbystrand </code></pre>
+<p><img src="figure/Results3.Rmd/new%20figs-7.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#### -------------------
+#### Plate 10. Final Cort vs Weight by strand. Removed Yemko
+#### -------------------
+data_avg_plate10_rmY &lt;- data_avg_plate10 %&gt;%
+  filter(Category != &quot;Yemko&quot;)
+
+## Exclude Yemko
+p_cort_weightbystrand_rmY &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10_rmY,
+  x_var = weight_by_strand,
+  y_var = mean_conc_pg_mg,
+  title = &quot;Final cort conc&quot;,
+  subtitle = &quot;Plate 10. Removed outliers and Yemko&quot;,
+  x_title = &quot;Weight by strand&quot;,
+  y_title = &quot;Final cortisol conc. (pg/mg)&quot;,
+ color_var = Category,
+  y_limits = c(5,27)
+)
+
+p_cort_weightbystrand_rmY </code></pre>
+<p><img src="figure/Results3.Rmd/new%20figs-8.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>ggsave(&quot;./docs/figure3_finalcort.png&quot;,
+      width = fig_width_double,
+       height = fig_height,
+       dpi = fig_dpi )
+
+#### -------------------
+#### Plate 10. Final Cort vs Weight. Removed Yemko
+#### -------------------
+
+p_cort_weight &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10_rmY,
+  x_var = mean_weight,
+  y_var = mean_conc_pg_mg,
+  #  title = &quot;Mean cort conc. vs weight&quot;,
+ # subtitle = &quot;Plate10. Removed outliers. &quot;,
+  x_title = &quot;Weight&quot;,
+  y_title = &quot;Final cortisol conc. (pg/mg)&quot;,
+  color_var = Category,
+  y_limits = c(5,27)
+)
+
+p_cort_weight </code></pre>
+<p><img src="figure/Results3.Rmd/new%20figs-9.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#### -------------------
+#### Plate10. Final Cort vs Hair count. Removed Yemko
+#### -------------------
+
+p_cort_hair_count &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10_rmY,
+  x_var = mean_hair,
+  y_var = mean_conc_pg_mg,
+  #  title = &quot;Mean cort conc. vs weight&quot;,
+ # subtitle = &quot;Plate10. Removed outliers. &quot;,
+  x_title = &quot;Hair count&quot;,
+  y_title = &quot;Final cortisol conc. (pg/mg)&quot;,
+ color_var = Category,
+  y_limits = c(5,27)
+) +
+  theme(legend.position = &quot;none&quot;)
+
+p_cort_hair_count </code></pre>
+<p><img src="figure/Results3.Rmd/new%20figs-10.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>### -----
+### Final plots
+
+
+( p_bind_weightbystrand_ave_10 +
+  theme(legend.position = &quot;none&quot;) |
+p_bind_numstrands +
+  theme(legend.position = &quot;none&quot;,
+      axis.title.y = element_blank(),
+      axis.text.y  = element_blank(),
+      axis.ticks.y = element_blank(),
+      axis.line.y = element_blank(),
+      plot.margin = margin(0, 0, 0, 1)) |
+p_bind_weight + 
+  theme(axis.title.y = element_blank(),
+      axis.text.y  = element_blank(),
+      axis.ticks.y = element_blank(),
+      axis.line.y = element_blank(),
+      plot.margin = margin(0, 0, 0, 1)) ) </code></pre>
+<p><img src="figure/Results3.Rmd/new%20figs-11.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>(
+p_cort_weightbystrand_rmY +
+  theme(legend.position = &quot;none&quot;) |
+p_cort_weight +
+  theme(legend.position = &quot;none&quot;,
+      axis.title.y = element_blank(),
+      axis.text.y  = element_blank(),
+      axis.ticks.y = element_blank(),
+      axis.line.y = element_blank(),
+      plot.margin = margin(0, 0, 0, 1)) |
+p_cort_hair_count +
+  theme(axis.title.y = element_blank(),
+      axis.text.y  = element_blank(),
+      axis.ticks.y = element_blank(),
+      axis.line.y = element_blank(),
+      plot.margin = margin(0, 0, 0, 1)) 
+)</code></pre>
+<p><img src="figure/Results3.Rmd/new%20figs-12.png" width="672" style="display: block; margin: auto;" /></p>
+</div>
+</div>
+<div id="experiments" class="section level1">
+<h1>Experiments</h1>
+<pre class="r"><code>a&lt;-data %&gt;% 
+  select(Sample, Weight_mg, Num_strands, weight_by_strand, Category) %&gt;% 
+  arrange(Category, Num_strands) %&gt;%
+  mutate(
+    Sample = factor(Sample, levels = unique(Sample))
+  )
+
+ggplot(a, aes(x = Sample, 
+               y = weight_by_strand, fill = Category)) +
+  geom_bar(stat = &quot;identity&quot;) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))</code></pre>
+<p><img src="figure/Results3.Rmd/unnamed-chunk-2-1.png" width="672" style="display: block; margin: auto;" /></p>
 <pre class="r"><code>### Linear model: different slopes per Category
   # Linear model with interaction: different slopes per Category
   fit_avg &lt;- lm(mean_binding ~ mean_hair * Category, data = data_avg)
@@ -1386,10 +1714,10 @@ other attached packages:
  [1] plotly_4.10.4   reshape2_1.4.4  relaimpo_2.2-7  mitools_2.4    
  [5] survey_4.4-8    survival_3.8-3  Matrix_1.7-4    boot_1.3-32    
  [9] MASS_7.3-65     emmeans_2.0.0   gt_1.0.0        GGally_2.4.0   
-[13] gridExtra_2.3   lubridate_1.9.4 forcats_1.0.0   stringr_1.5.1  
-[17] dplyr_1.1.4     purrr_1.0.4     readr_2.1.5     tidyr_1.3.1    
-[21] tibble_3.2.1    ggplot2_4.0.0   tidyverse_2.0.0 knitr_1.50     
-[25] workflowr_1.7.1
+[13] patchwork_1.3.1 gridExtra_2.3   lubridate_1.9.4 forcats_1.0.0  
+[17] stringr_1.5.1   dplyr_1.1.4     purrr_1.0.4     readr_2.1.5    
+[21] tidyr_1.3.1     tibble_3.2.1    ggplot2_4.0.0   tidyverse_2.0.0
+[25] knitr_1.50      workflowr_1.7.1
 
 loaded via a namespace (and not attached):
  [1] tidyselect_1.2.1   viridisLite_0.4.2  farver_2.1.2       S7_0.2.0          
@@ -1400,17 +1728,18 @@ loaded via a namespace (and not attached):
 [21] data.table_1.17.0  labeling_0.4.3     htmlwidgets_1.6.4  plyr_1.8.9        
 [25] xml2_1.3.8         RColorBrewer_1.1-3 multcomp_1.4-28    withr_3.0.2       
 [29] git2r_0.36.2       xtable_1.8-4       scales_1.4.0       cli_3.6.4         
-[33] mvtnorm_1.3-3      rmarkdown_2.29     generics_0.1.3     rstudioapi_0.17.1 
-[37] httr_1.4.7         tzdb_0.5.0         DBI_1.2.3          cachem_1.1.0      
-[41] splines_4.5.2      vctrs_0.6.5        sandwich_3.1-1     jsonlite_2.0.0    
-[45] callr_3.7.6        hms_1.1.3          ggrepel_0.9.6      crosstalk_1.2.1   
-[49] jquerylib_0.1.4    glue_1.8.0         ggstats_0.11.0     codetools_0.2-20  
-[53] ps_1.9.1           stringi_1.8.7      gtable_0.3.6       later_1.4.2       
-[57] pillar_1.10.2      htmltools_0.5.8.1  R6_2.6.1           rprojroot_2.1.1   
-[61] evaluate_1.0.3     lattice_0.22-7     corpcor_1.6.10     httpuv_1.6.16     
-[65] bslib_0.9.0        Rcpp_1.0.14        nlme_3.1-168       coda_0.19-4.1     
-[69] mgcv_1.9-3         whisker_0.4.1      xfun_0.52          fs_1.6.6          
-[73] zoo_1.8-14         getPass_0.2-4      pkgconfig_2.0.3   </code></pre>
+[33] mvtnorm_1.3-3      rmarkdown_2.29     ragg_1.4.0         generics_0.1.3    
+[37] rstudioapi_0.17.1  httr_1.4.7         tzdb_0.5.0         DBI_1.2.3         
+[41] cachem_1.1.0       splines_4.5.2      vctrs_0.6.5        sandwich_3.1-1    
+[45] jsonlite_2.0.0     callr_3.7.6        hms_1.1.3          ggrepel_0.9.6     
+[49] systemfonts_1.2.3  crosstalk_1.2.1    jquerylib_0.1.4    glue_1.8.0        
+[53] ggstats_0.11.0     codetools_0.2-20   ps_1.9.1           stringi_1.8.7     
+[57] gtable_0.3.6       later_1.4.2        pillar_1.10.2      htmltools_0.5.8.1 
+[61] R6_2.6.1           textshaping_1.0.0  rprojroot_2.1.1    evaluate_1.0.3    
+[65] lattice_0.22-7     corpcor_1.6.10     httpuv_1.6.16      bslib_0.9.0       
+[69] Rcpp_1.0.14        nlme_3.1-168       coda_0.19-4.1      mgcv_1.9-3        
+[73] whisker_0.4.1      xfun_0.52          fs_1.6.6           zoo_1.8-14        
+[77] getPass_0.2-4      pkgconfig_2.0.3   </code></pre>
 </div>
 </div>
 </div>

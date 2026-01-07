@@ -152,7 +152,7 @@ make_left_plot <- function(dat, ref) {
     ) +
 
     # Main data
-    geom_point(size = point_size, alpha = 0.95) +
+    geom_point(size = point_size, alpha = 0.90) +
     geom_smooth(alpha = 0.7, linewidth = 0.4, method = "loess", 
                 span = 0.8, se = FALSE) +
     geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
@@ -161,10 +161,10 @@ make_left_plot <- function(dat, ref) {
     
     # Standard curve
     geom_point(data = ref, aes(x = Dilution, y = Ave_binding_perc), # non-spiked
-               inherit.aes = TRUE, size = point_size, color = "gray75") + 
+               inherit.aes = TRUE, size = point_size, color = "#e5e4e4") + 
     geom_smooth(data = ref, aes(x = Dilution, y = Ave_binding_perc),
                 alpha = 0.3, linewidth = 0.4, method = "loess", 
-                span = 0.8, se = FALSE,  color = "gray75") +
+                span = 0.8, se = FALSE,  color = "#e5e4e4") +
     scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) 
 }
 
@@ -180,7 +180,7 @@ make_left_plot <- function(dat, ref) {
     theme_classic() +
     theme(
       plot.title   = element_text(face = "bold"),
-      axis.text.x = element_text(angle = 45, hjust = 1, size = 10),  
+      axis.text.x = element_text(angle = 45, hjust = 1),  
       axis.title.y = element_blank(),
       axis.text.y  = element_blank(),
       axis.ticks.y = element_blank(),
@@ -199,10 +199,10 @@ make_left_plot <- function(dat, ref) {
      
     # Standard curve
     geom_point(data = ref, aes(x = Dilution, y = Ave_binding_perc),    # non-spiked
-               inherit.aes = TRUE, size = point_size, color = "gray75") + 
+               inherit.aes = TRUE, size = point_size, color = "#e5e4e4") + 
     geom_smooth(data = ref, aes(x = Dilution, y = Ave_binding_perc),
                 alpha = 0.3, linewidth = 0.4, method = "loess", 
-                span = 0.8, se = FALSE,  color = "gray75") +
+                span = 0.8, se = FALSE,  color = "#e5e4e4") +
     scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) 
 }
     
@@ -221,7 +221,7 @@ left_side_title <- function(label) {
 design <- "
 ABC
 DEF
-"
+" 
 
 wrap_plots(
   A = left_side_title("Subject 1 "),
