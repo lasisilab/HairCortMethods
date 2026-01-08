@@ -88,13 +88,14 @@ B) we plotted binding percentage as a function of each metric.
 ```{r fig3a_plate8and10, echo = FALSE, message = FALSE, warning = FALSE}
 
 ## Filter out
-data <- data %>% 
+data_hc <- data %>% 
       filter(Subcategory == "HairCount") %>%
       filter(Sample != "P400") %>%
       filter(Sample != "T100C") %>%
       filter(Sample != "T100D")
 
-data %>% 
+
+data_hc %>% 
     distinct(Sample, .keep_all = TRUE) %>%
     ggplot(aes(x = Num_strands, 
                y = Weight_mg,
@@ -178,6 +179,12 @@ These patterns suggest that, at least within individuals, strand count captures 
 ```{r fig3a_plate8a, echo = FALSE, message = FALSE, warning = FALSE}
 
 # Averaging replicates and adding SEM
+
+data <- data %>% 
+      filter(Sample != "P400") %>%
+      filter(Sample != "T100C") %>%
+      filter(Sample != "T100D")
+
 data_ave <- data %>%
   group_by(Sample, plate, Category) %>%
   summarise(
@@ -524,6 +531,9 @@ table_df <- data.frame(
 
 
 data$weight_by_strand <- data$Weight_mg/data$Num_strands 
+min_weightstr <- min(data$weight_by_strand[data$Category != "Std"], na.rm = TRUE)
+max_weightstr <- max(data$weight_by_strand[data$Category != "Std"], na.rm = TRUE)
+
 
 make_scatter_sem_plot <- function(data,
                                   x_var,
@@ -534,6 +544,7 @@ make_scatter_sem_plot <- function(data,
                                   title = NULL,
                                   subtitle = NULL,
                                   y_limits = NULL,
+                                  x_limits = NULL,
                                   label_var = Sample,
                                   color_var = Category,
                                   point_alpha = 0.7,
@@ -579,7 +590,12 @@ make_scatter_sem_plot <- function(data,
 
   # Optional x limits
   if (!is.null(y_limits)) {
-    p <- p + scale_y_continuous(limits = y_limits)
+    p <- p + 
+      scale_y_continuous(limits = y_limits) 
+  }
+  if (!is.null(x_limits)) {
+    p <- p + 
+      scale_x_continuous(limits = x_limits) 
   }
   
   # Optional facet
@@ -596,6 +612,7 @@ make_scatter_sem_plot <- function(data,
 #### -------------------
 #### Binding vs Weight by strand
 #### -------------------
+
 p_bind_weightbystrand8_10 <- make_scatter_sem_plot(
   data = data,
   x_var = weight_by_strand,
@@ -605,7 +622,7 @@ p_bind_weightbystrand8_10 <- make_scatter_sem_plot(
   subtitle = "Plates 8 and 10. Removed outliers",
   x_title = "Weight by strand (mg)",
   y_title = "Binding %",
-  #y_limits = c(20, 108)
+  x_limits = c(min_weightstr, max_weightstr),
   color_var = Category
 )
 
@@ -621,7 +638,7 @@ data_avg <- data %>%
       mean_binding = mean(Binding_perc, na.rm = TRUE),
       sd_binding   = sd(Binding_perc, na.rm = TRUE),
       n            = n(),
-      weight_by_strand = mean(weight_by_strand, na.rm = TRUE),
+      weight_by_strand = mean(weight_by_strand),
       sem_binding  = sd_binding / sqrt(n),
       mean_hair    = mean(Num_strands, na.rm = TRUE),   # averaged hair count
       .groups = "drop"
@@ -636,7 +653,8 @@ p_bind_weightbystrand_ave_8_10 <- make_scatter_sem_plot(
   subtitle = "Plates 8 and 10. Removed outliers. ",
   x_title = "Weight by strand",
   y_title = "Binding percentage",
- color_var = Category
+  color_var = Category, 
+  x_limits = c(min_weightstr, max_weightstr)
 )
 
 p_bind_weightbystrand_ave_8_10
@@ -659,6 +677,15 @@ data_avg_plate10 <- data %>%
       .groups = "drop"
     )
 
+data_avg_plate10 <- data_avg_plate10 %>%
+  mutate(
+    weight_by_strand = if_else(
+      Category == "Std",
+      min(weight_by_strand[Category != "Std"], na.rm = TRUE) - (min(weight_by_strand, na.rm = TRUE)/10),
+      weight_by_strand
+    )
+  )
+
 p_bind_weightbystrand_ave_10 <- make_scatter_sem_plot(
   data = data_avg_plate10,
   x_var = weight_by_strand,
@@ -668,7 +695,7 @@ p_bind_weightbystrand_ave_10 <- make_scatter_sem_plot(
   x_title = "Weight by strand",
   y_title = "Binding percentage",
  color_var = Category,
-y_limits = c(0,80)
+ y_limits = c(0,80),
 )
 
 p_bind_weightbystrand_ave_10
@@ -681,16 +708,21 @@ ggsave("./docs/figure3_binding.png",
 #### -------------------
 #### Plate 10. Binding vs Weight by strand, averaged, faceted
 #### -------------------
+
+data_avg_plate10_no_std <- data_avg_plate10 %>% 
+  filter(Category != "Std")
+  
 p_bind_weightbystrand_ave_10_facet <- make_scatter_sem_plot(
-  data = data_avg_plate10,
+  data = data_avg_plate10_no_std,
   x_var = weight_by_strand,
   y_var = mean_binding,
 #  title = "Binding % ",
 #  subtitle = "Plate10. Removed outliers.",
   x_title = "Weight by strand",
   y_title = "Binding percentage",
- color_var = Category, 
- facet = TRUE
+  color_var = Category, 
+  facet = TRUE,
+  x_limits = c(min_weightstr, max_weightstr)
 )
 p_bind_weightbystrand_ave_10_facet 
 
@@ -726,7 +758,8 @@ p_bind_weight <- make_scatter_sem_plot(
   x_title = "Mean weight (mg)",
   y_title = "Binding percentage",
  color_var = Category,
-y_limits = c(0,80)
+ y_limits = c(0,80),
+x_limits = c(min(data_avg_plate10$mean_weight), 24)
 )
 
 p_bind_weight
@@ -788,7 +821,8 @@ p_cort_weight <- make_scatter_sem_plot(
   x_title = "Weight",
   y_title = "Final cortisol conc. (pg/mg)",
   color_var = Category,
-  y_limits = c(5,27)
+  y_limits = c(5,27),
+ x_limits = c(min(data_avg_plate10_rmY$mean_weight), max(data_avg_plate10_no_std$mean_weight))
 )
 
 p_cort_weight 
@@ -807,7 +841,9 @@ p_cort_hair_count <- make_scatter_sem_plot(
   x_title = "Hair count",
   y_title = "Final cortisol conc. (pg/mg)",
  color_var = Category,
-  y_limits = c(5,27)
+  y_limits = c(5,27),
+ x_limits = c(min(data_avg_plate10_no_std$mean_hair),
+              max(data_avg_plate10_no_std$mean_hair))
 ) +
   theme(legend.position = "none")
 
@@ -860,6 +896,7 @@ p_cort_hair_count +
 
 ```{r}
 a<-data %>% 
+  filter(Category != "Std") %>% 
   select(Sample, Weight_mg, Num_strands, weight_by_strand, Category) %>% 
   arrange(Category, Num_strands) %>%
   mutate(
