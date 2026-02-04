@@ -174,7 +174,7 @@ p1 <- data_hc %>%
        y = "Weight (mg)") +
   theme_minimal(base_size = 11) +
   scale_color_manual(values = group_colors) +  
-  scale_fill_manual(values = group_colors)
+  scale_fill_manual(values = group_colors) 
 
 
 # Individual plates
@@ -192,7 +192,8 @@ p2 <- data_hc %>%
   labs(title = "Plate 8", x = "Hair count", y = "Weight (mg)") +
   theme_minimal(base_size = 11) +
   scale_color_manual(values = group_colors) +  
-  scale_fill_manual(values = group_colors)
+  scale_fill_manual(values = group_colors) +
+   theme(legend.position = "none")
 
 p3 <- data_hc %>% 
   filter(Plate_num == 10) %>%
@@ -323,7 +324,8 @@ p_bind_weight <- make_scatter_sem_plot(
   y_title = "Binding percentage",
   color_var = Category,
   y_limits = c(0, 85),
-  method = "lm"
+  method = "lm",
+  subtitle = "Shaded regions indicate limits of detection (>80% and <20%)"
 )
 
 p_bind_numstrands <- make_scatter_sem_plot(
@@ -336,7 +338,8 @@ p_bind_numstrands <- make_scatter_sem_plot(
   y_limits = c(0, 85),
   method = "lm",
   x_limits = c(min(data_avg_plate10_no_std$mean_hair),
-              max(data_avg_plate10_no_std$mean_hair) + 8)
+              max(data_avg_plate10_no_std$mean_hair) + 8),
+  subtitle = "Shaded regions indicate limits of detection (>80% and <20%)"
 )
 
 # Combined plot
@@ -415,11 +418,8 @@ p_cort_hair_count <- make_scatter_sem_plot(
          axis.ticks.y = element_blank(),
          axis.line.y = element_blank(),
          plot.margin = margin(0, 0, 0, 0))) +
-  plot_annotation(title = "Cortisol Concentration vs Sample Metrics",
-                  subtitle = "Strand count shows more consistent relationships")
+  plot_annotation(title = "Cortisol Concentration vs Sample Metrics",                  subtitle = "Removed Subject4")
 ```
-
-
 
 ## LOESS Fit (Exploring Non-linearity)
 
@@ -523,5 +523,284 @@ These results indicate that **hair strand count carries critical information** a
 These findings support the use of **strand count as a more informative within-individual standardization metric**??, 
 and need for additional adjustments when comparing across individuals with markedly different hair morphologies.
 
----
+
+
+
+# Extra: Comparing slopes between subjects
+
+## Statistical Analysis: Do Different Subjects Show Different Dose-Response Relationships?
+
+We want to test whether the relationship between input material (weight or strand count) and binding percentage differs between subjects. A significant difference in slopes would indicate that subjects have different hair cortisol densities or extraction efficiencies.
+
+## Test 1: Do slopes differ between subjects using strand count?
+```{r test-slopes-hair-count, echo=TRUE}
+# Fit model with interaction term
+# Interaction tests if slope differs by Category
+fit_hair <- lm(mean_binding ~ mean_hair * Category, data = data_avg_plate10_no_std)
+
+# ANOVA to test if interaction is significant
+cat("\n=== Testing if slopes differ between subjects ===\n")
+anova(fit_hair)
+
+# If interaction is significant (p < 0.05), slopes ARE different between subjects
+# Extract slopes for each subject
+slopes_hair <- emtrends(fit_hair, ~ Category, var = "mean_hair")
+print("\nSlope estimates (binding % per strand):")
+print(slopes_hair)
+
+# Pairwise comparisons: which subjects differ from each other?
+cat("\n=== Pairwise slope comparisons ===\n")
+print(pairs(slopes_hair))
+```
+
+## Test 2: Do slopes differ between subjects using weight?
+```{r test-slopes-weight, echo=TRUE}
+# Same analysis but with weight
+fit_weight <- lm(mean_binding ~ mean_weight * Category, data = data_avg_plate10_no_std)
+
+cat("\n=== Testing if slopes differ between subjects ===\n")
+anova(fit_weight)
+
+slopes_weight <- emtrends(fit_weight, ~ Category, var = "mean_weight")
+print("\nSlope estimates (binding % per mg):")
+print(slopes_weight)
+
+cat("\n=== Pairwise slope comparisons ===\n")
+print(pairs(slopes_weight))
+```
+
+## Visualize Slope Differences
+```{r visualize-slope-differences, echo=FALSE, fig.width=12, fig.height=6}
+# Extract slope estimates
+slopes_hair_df <- as.data.frame(slopes_hair) %>%
+  mutate(Metric = "Hair Count (strands)")
+
+slopes_weight_df <- as.data.frame(slopes_weight) %>%
+  mutate(Metric = "Weight (mg)")
+
+# Rename columns for consistency
+slopes_hair_df <- slopes_hair_df %>%
+  rename(slope = mean_hair.trend)
+
+slopes_weight_df <- slopes_weight_df %>%
+  rename(slope = mean_weight.trend)
+
+# Combine
+all_slopes <- bind_rows(slopes_hair_df, slopes_weight_df)
+
+# Plot slopes with confidence intervals
+ggplot(all_slopes, aes(x = Category, y = slope, color = Category)) +
+  geom_point(size = 4) +
+  geom_errorbar(aes(ymin = lower.CL, ymax = upper.CL), width = 0.2, linewidth = 1) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
+  facet_wrap(~ Metric, scales = "free_y") +
+  scale_color_manual(values = group_colors) +
+  labs(title = "Comparison of Slopes Between Subjects",
+       subtitle = "Error bars show 95% confidence intervals. Non-overlapping bars indicate significant differences.",
+       x = "Subject",
+       y = "Slope estimate\n(change in binding % per unit input)") +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom")
+```
+
+## Visual Check: Raw Data with Fitted Lines
+```{r fitted-lines-comparison, echo=FALSE, fig.width=12, fig.height=5}
+# Plot raw data with individual regression lines for each subject
+
+p1 <- ggplot(data_avg_plate10_no_std, 
+             aes(x = mean_hair, y = mean_binding, color = Category)) +
+  geom_point(size = 3, alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE, alpha = 0.15) +
+  scale_color_manual(values = group_colors) +
+  labs(title = "Binding % vs Hair Count",
+       subtitle = "Different slopes = different cortisol per strand",
+       x = "Hair count (strands)",
+       y = "Binding %") +
+  theme_minimal(base_size = 11)
+
+p2 <- ggplot(data_avg_plate10_no_std, 
+             aes(x = mean_weight, y = mean_binding, color = Category)) +
+  geom_point(size = 3, alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE, alpha = 0.15) +
+  scale_color_manual(values = group_colors) +
+  labs(title = "Binding % vs Weight",
+       subtitle = "Different slopes = different cortisol per mg",
+       x = "Weight (mg)",
+       y = "Binding %") +
+  theme_minimal(base_size = 11)
+
+p1 + p2 + plot_layout(guides = "collect") & theme(legend.position = "bottom")
+```
+
+## Summary Table: Slope Comparisons
+```{r slope-summary-table, echo=FALSE}
+# Create comprehensive comparison table
+slope_comparison <- data.frame(
+  Subject = slopes_hair_df$Category,
+  Slope_Strands = slopes_hair_df$slope,
+  SE_Strands = slopes_hair_df$SE,
+  Slope_Weight = slopes_weight_df$slope,
+  SE_Weight = slopes_weight_df$SE
+)
+
+slope_comparison %>%
+  gt() %>%
+  tab_header(
+    title = "Slope Estimates by Subject",
+    subtitle = "Comparing strand count vs weight as predictors"
+  ) %>%
+  fmt_number(
+    columns = c(Slope_Strands, SE_Strands, Slope_Weight, SE_Weight),
+    decimals = 3
+  ) %>%
+  cols_label(
+    Subject = "Subject",
+    Slope_Strands = "Slope (per strand)",
+    SE_Strands = "SE",
+    Slope_Weight = "Slope (per mg)",
+    SE_Weight = "SE"
+  ) %>%
+  tab_spanner(
+    label = "Hair Strand Count Model",
+    columns = c(Slope_Strands, SE_Strands)
+  ) %>%
+  tab_spanner(
+    label = "Hair Weight Model",
+    columns = c(Slope_Weight, SE_Weight)
+  )
+```
+
+
+Question: Which standardization method gives you the most reliable estimate of cortisol concentration per unit of hair?
+
+
+```{r}
+# Calculate cortisol per unit for each method
+
+# Method 1: Cortisol per mg
+data_comparison <- data_avg_plate10_no_std %>%
+  mutate(
+    cortisol_per_mg = mean_conc / mean_weight,
+    cortisol_per_strand = mean_conc / mean_hair
+  )
+
+# Now compare: which metric shows:
+# 1. Less technical noise (more consistent within replicates)?
+# 2. More biological signal (differences between P and T)?
+
+# Within-subject consistency (technical precision)
+cv_within <- data_comparison %>%
+  group_by(Category) %>%
+  summarise(
+    CV_per_mg = sd(cortisol_per_mg) / mean(cortisol_per_mg) * 100,
+    CV_per_strand = sd(cortisol_per_strand) / mean(cortisol_per_strand) * 100
+  )
+
+# Between-subject separation (biological signal)
+# Effect size: how many SDs apart are P and T?
+effect_size <- data_comparison %>%
+  group_by(Category) %>%
+  summarise(
+    mean_per_mg = mean(cortisol_per_mg),
+    mean_per_strand = mean(cortisol_per_strand)
+  )
+
+
+```
+
+# Which method shows bigger difference between P and T?
+
+Similar slopes in the dose-response = GOOD (technical validity)
+This means your assay is linear - you can trust it
+Different final cortisol concentrations = GOOD (biological signal)
+This is what you're trying to measure!
+
+```{r}
+
+
+# Analysis Framework: Which standardization method is better?
+
+## Metric 1: Within-subject precision (repeatability)
+# If you measure the same person multiple times, how variable are the results?
+# Lower CV = better
+
+precision_comparison <- data_avg_plate10_no_std %>%
+  group_by(Category) %>%
+  summarise(
+    # Cortisol per unit calculations
+    mean_cort_per_mg = mean(mean_conc / mean_weight),
+    sd_cort_per_mg = sd(mean_conc / mean_weight),
+    cv_per_mg = (sd_cort_per_mg / mean_cort_per_mg) * 100,
+    
+    mean_cort_per_strand = mean(mean_conc / mean_hair),
+    sd_cort_per_strand = sd(mean_conc / mean_hair),
+    cv_per_strand = (sd_cort_per_strand / mean_cort_per_strand) * 100
+  )
+
+print("Which method has lower within-subject CV? (Lower = better precision)")
+print(precision_comparison)
+
+
+## Metric 2: Between-subject discrimination
+# Can you tell P and T apart? How well?
+# Larger effect size = better
+
+# Calculate effect size (Cohen's d)
+calc_cohens_d <- function(group1, group2) {
+  pooled_sd <- sqrt((var(group1) + var(group2)) / 2)
+  d <- (mean(group1) - mean(group2)) / pooled_sd
+  return(d)
+}
+
+# Compare P vs T using both methods
+P_data <- data_comparison %>% filter(Category == "P")
+T_data <- data_comparison %>% filter(Category == "T")
+
+d_per_mg <- calc_cohens_d(P_data$cortisol_per_mg, T_data$cortisol_per_mg)
+d_per_strand <- calc_cohens_d(P_data$cortisol_per_strand, T_data$cortisol_per_strand)
+
+cat("\nEffect size (Cohen's d) for P vs T:\n")
+cat("Using mg:      ", round(d_per_mg, 2), "\n")
+cat("Using strands: ", round(d_per_strand, 2), "\n")
+cat("\nLarger |d| = better separation between individuals\n")
+cat("d > 0.8 = large effect, d > 0.5 = medium, d > 0.2 = small\n")
+
+
+## Metric 3: Signal-to-Noise Ratio
+# Biological variation (between subjects) / Technical variation (within subjects)
+# Higher = better
+
+snr_per_mg <- sd(effect_size$mean_per_mg) / mean(precision_comparison$sd_cort_per_mg)
+snr_per_strand <- sd(effect_size$mean_per_strand) / mean(precision_comparison$sd_cort_per_strand)
+
+cat("\nSignal-to-Noise Ratio:\n")
+cat("Using mg:      ", round(snr_per_mg, 2), "\n")
+cat("Using strands: ", round(snr_per_strand, 2), "\n")
+cat("\nHigher = better ability to detect biological differences\n")
+```
+
+
+```{r}
+# Plot final cortisol concentrations (what you actually report)
+
+data_comparison %>%
+  select(Category, Sample, cortisol_per_mg, cortisol_per_strand) %>%
+  pivot_longer(cols = c(cortisol_per_mg, cortisol_per_strand),
+               names_to = "Method",
+               values_to = "Cortisol_concentration") %>%
+  mutate(Method = ifelse(Method == "cortisol_per_mg", 
+                         "Cortisol per mg", 
+                         "Cortisol per strand")) %>%
+  ggplot(aes(x = Category, y = Cortisol_concentration, color = Category)) +
+  geom_jitter(width = 0.2, size = 3, alpha = 0.7) +
+  stat_summary(fun = mean, geom = "crossbar", width = 0.5, color = "black") +
+  stat_summary(fun.data = mean_se, geom = "errorbar", width = 0.3, color = "black") +
+  facet_wrap(~ Method, scales = "free_y") +
+  scale_color_manual(values = group_colors) +
+  labs(title = "Final Cortisol Concentrations: Which Method Better Distinguishes Individuals?",
+       subtitle = "Error bars = SE. Better method shows clearer separation + tighter error bars",
+       x = "Subject",
+       y = "Cortisol concentration (per unit hair)") +
+  theme_minimal(base_size = 12)
+```
 

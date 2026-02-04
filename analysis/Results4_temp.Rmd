@@ -636,69 +636,307 @@ p_cort_hair_count +
 
 ```
 
-# Experiments
+
+
+# EDIT: Calculating final cortisol concentration
 
 ```{r}
-a<-data %>% 
-  filter(Category != "Std") %>% 
-  select(Sample, Weight_mg, Num_strands, weight_by_strand, Category, Conc_pg_hair) %>% 
-  arrange(Category, Num_strands) %>%
+# Step 1: Plate reader output
+# Conc_pg_ml = 15.5  # pg/ml in the ELISA well (from standard curve)
+
+# Step 2: Account for any dilution before plating (if applicable)
+# dilution_factor = 1  # Change if you diluted your reconstituted extract
+# Conc_in_reconstituted_extract = Conc_pg_ml × dilution_factor
+
+# Step 3: Calculate total cortisol in the reconstituted extract
+# reconst_volume = 0.22  # ml (220 µL)
+# Total_in_reconstituted_extract = Conc_in_reconstituted_extract × reconst_volume  # total pg
+
+# Step 4: Correct for methanol recovery (only got 1 ml out of 1.4 ml)
+# Total_cortisol_extracted = Total_in_reconstituted_extract × 1.4  # total pg extracted
+
+# Step 5: Normalize to hair amount - TWO OPTIONS:
+
+## Option A: Per mg of hair (current method)
+# Final_cortisol_per_mg = Total_cortisol_extracted / Weight_mg
+
+## Option B: Per strand of hair (alternative method)  
+# Final_cortisol_per_strand = Total_cortisol_extracted / Num_strands
+
+
+data <- data %>%
   mutate(
-    Sample = factor(Sample, levels = unique(Sample))
+    # Total cortisol extracted (same for both methods)
+    Total_cortisol_pg = Ave_conc_pg_ml * Reconst_buffer_ml * Extraction_ratio,
+    
+    # Method 1: Standardize by weight (what you currently do)
+    Cortisol_per_mg = Total_cortisol_pg / Weight_mg,
+    
+    # Method 2: Standardize by strand count (alternative)
+    Cortisol_per_strand = Total_cortisol_pg / Num_strands
   )
 
-ggplot(a, aes(x = Sample, 
-               y = Conc_pg_hair, fill = Category)) +
-  geom_bar(stat = "identity") +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
 
+## Comparing precision
+```{r}
+
+# 2. WITHIN-SUBJECT PRECISION (Which method is more repeatable?)
+# ============================================================================
+
+precision_comparison <- data %>%
+  group_by(Category) %>%
+  summarise(
+    # Weight-based standardization
+    Mean_per_mg = mean(Cortisol_per_mg),
+    SD_per_mg = sd(Cortisol_per_mg),
+    CV_per_mg = (SD_per_mg / Mean_per_mg) * 100,
+    
+    # Strand-based standardization
+    Mean_per_strand = mean(Cortisol_per_strand),
+    SD_per_strand = sd(Cortisol_per_strand),
+    CV_per_strand = (SD_per_strand / Mean_per_strand) * 100,
+    
+    # Which is better?
+    Better_precision = ifelse(CV_per_strand < CV_per_mg, 
+                              "Strand Count", "Weight")
+  ) %>%
+  arrange(Category)
+
+print("=== WITHIN-SUBJECT PRECISION ===")
+print("Lower CV = better precision (less technical noise)")
+print(precision_comparison)
 
 ```
 
-```{r slopes-count-model-plate10, echo=TRUE}
+## Between-subject discrimination
 
-### Linear model: different slopes per Category
-  # Linear model with interaction: different slopes per Category
-  fit_avg <- lm(mean_binding ~ mean_hair * Category, data = data_avg)
-  print(summary(fit_avg))
+```{r}
 
-```
+# 3. BETWEEN-SUBJECT DISCRIMINATION (Which method shows clearer differences?)
+# ============================================================================
 
-```{r slopes-count-emtrends-plate10, echo=TRUE}
-### Slopes per Category + pairwise comparisons
+# Calculate effect sizes (Cohen's d) for pairwise comparisons
+calc_cohens_d <- function(group1, group2) {
+  pooled_sd <- sqrt((var(group1) + var(group2)) / 2)
+  d <- (mean(group1) - mean(group2)) / pooled_sd
+  return(abs(d))  # Use absolute value for comparison
+}
 
-  # Estimate slope (trend) of Binding_perc vs Num_strands for each Category
-  slopes_avg <- emtrends(fit_avg, ~ Category, var = "mean_hair")
-  print(slopes_avg)
+# Example: Compare P vs T (adjust categories as needed)
+if("P" %in% data$Category && "T" %in% data$Category) {
+  P_data <- data %>% filter(Category == "P")
+  T_data <- data %>% filter(Category == "T")
   
-  # Pairwise comparisons of slopes
-  print(pairs(slopes_avg))
-```
-
-```{r slopes-count-plot-slopes-plate10, echo=FALSE}
- 
-### Plot: slope estimates with CIs
-
-  slopes_df <- as.data.frame(slopes_avg)
+  d_per_mg <- calc_cohens_d(P_data$Cortisol_per_mg, T_data$Cortisol_per_mg)
+  d_per_strand <- calc_cohens_d(P_data$Cortisol_per_strand, T_data$Cortisol_per_strand)
   
-  p2 <- ggplot(slopes_df, aes(x = Category,
-                              y = mean_hair.trend,
-                              color = Category)) +
-    geom_point(size = 3) +
-    geom_errorbar(aes(ymin = lower.CL, ymax = upper.CL),
-                  width = 0.15) +
-    labs(
-      title = "Slope of Binding % vs Hair Count (averaged duplicates)",
-      subtitle = "One slope per individual (Plate10)",
-      x = "Category",
-      y = "Slope estimate\n(Binding % change per hair strand)"
-    ) +
-    theme_minimal(base_size = 12)
-  
-  print(p2 )
+  cat("\n=== BETWEEN-SUBJECT DISCRIMINATION (P vs T) ===\n")
+  cat("Cohen's d using weight:       ", round(d_per_mg, 2), "\n")
+  cat("Cohen's d using strand count: ", round(d_per_strand, 2), "\n")
+  cat("\nLarger d = better separation\n")
+  cat("d > 0.8 = large effect, d > 0.5 = medium, d > 0.2 = small\n")
+  cat("\nBetter method for P vs T: ", 
+      ifelse(d_per_strand > d_per_mg, "Strand Count", "Weight"), "\n")
+}
 
 
+# 4. SIGNAL-TO-NOISE RATIO
+# ============================================================================
+
+# Between-subject variation / Within-subject variation
+# Higher = better ability to detect biological differences
+
+between_subject_var_mg <- var(precision_comparison$Mean_per_mg)
+within_subject_var_mg <- mean(precision_comparison$SD_per_mg^2)
+snr_mg <- between_subject_var_mg / within_subject_var_mg
+
+between_subject_var_strand <- var(precision_comparison$Mean_per_strand)
+within_subject_var_strand <- mean(precision_comparison$SD_per_strand^2)
+snr_strand <- between_subject_var_strand / within_subject_var_strand
+
+cat("\n=== SIGNAL-TO-NOISE RATIO ===\n")
+cat("SNR using weight:       ", round(snr_mg, 2), "\n")
+cat("SNR using strand count: ", round(snr_strand, 2), "\n")
+cat("Higher = better\n")
+cat("\nBetter method: ", 
+    ifelse(snr_strand > snr_mg, "Strand Count", "Weight"), "\n")
+
+
+# 5. VISUALIZATION: FINAL CORTISOL CONCENTRATIONS
+# ============================================================================
+
+# Reshape data for plotting
+plot_data <- data %>%
+  select(Category, Sample, Cortisol_per_mg, Cortisol_per_strand) %>%
+  pivot_longer(cols = c(Cortisol_per_mg, Cortisol_per_strand),
+               names_to = "Method",
+               values_to = "Cortisol_concentration") %>%
+  mutate(Method = case_when(
+    Method == "Cortisol_per_mg" ~ "Cortisol per mg",
+    Method == "Cortisol_per_strand" ~ "Cortisol per strand"
+  ))
+
+# Main comparison plot
+p_comparison <- ggplot(plot_data, 
+                       aes(x = Category, y = Cortisol_concentration, 
+                           color = Category)) +
+  geom_jitter(width = 0.2, size = 3, alpha = 0.6) +
+  stat_summary(fun = mean, geom = "crossbar", 
+               width = 0.5, color = "black", linewidth = 0.8) +
+  stat_summary(fun.data = mean_se, geom = "errorbar", 
+               width = 0.3, color = "black", linewidth = 0.8) +
+  facet_wrap(~ Method, scales = "free_y") +
+  scale_color_manual(values = group_colors) +
+  labs(title = "Final Cortisol Concentrations: Weight vs Strand Count Standardization",
+       subtitle = "Crossbars = mean, error bars = SE. Better method shows clearer separation + tighter error bars",
+       x = "Subject",
+       y = "Cortisol concentration (pg per unit)") +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom",
+        panel.grid.minor = element_blank())
+
+print(p_comparison)
+
+
+# 6. SIDE-BY-SIDE COMPARISON: PRECISION (CV) BY SUBJECT
+# ============================================================================
+
+cv_plot_data <- precision_comparison %>%
+  select(Category, CV_per_mg, CV_per_strand) %>%
+  pivot_longer(cols = c(CV_per_mg, CV_per_strand),
+               names_to = "Method",
+               values_to = "CV") %>%
+  mutate(Method = case_when(
+    Method == "CV_per_mg" ~ "Weight",
+    Method == "CV_per_strand" ~ "Strand Count"
+  ))
+
+p_precision <- ggplot(cv_plot_data, aes(x = Category, y = CV, fill = Method)) +
+  geom_bar(stat = "identity", position = "dodge", alpha = 0.8) +
+  geom_text(aes(label = round(CV, 1)), 
+            position = position_dodge(width = 0.9), 
+            vjust = -0.5, size = 3) +
+  scale_fill_manual(values = c("Weight" = "#FF9800", "Strand Count" = "#4CAF50")) +
+  labs(title = "Within-Subject Precision Comparison",
+       subtitle = "Coefficient of Variation (CV %) - Lower is better",
+       x = "Subject",
+       y = "CV (%)") +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom")
+
+print(p_precision)
+
+
+# 7. CORRELATION PLOT: HOW DO THE TWO METHODS RELATE?
+# ============================================================================
+
+p_correlation <- ggplot(data, 
+                        aes(x = Cortisol_per_mg, y = Cortisol_per_strand, 
+                            color = Category)) +
+  geom_point(size = 3, alpha = 0.7) +
+  geom_smooth(method = "lm", se = FALSE, linewidth = 0.5) +
+  scale_color_manual(values = group_colors) +
+  labs(title = "Correlation Between Standardization Methods",
+       subtitle = "Do weight and strand count give similar rankings?",
+       x = "Cortisol per mg",
+       y = "Cortisol per strand") +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "bottom")
+
+print(p_correlation)
+
+# Calculate correlation
+cat("\n=== CORRELATION BETWEEN METHODS ===\n")
+cat("Pearson correlation: ", 
+    round(cor(data$Cortisol_per_mg, 
+              data$Cortisol_per_strand), 3), "\n")
+
+
+# 8. SUMMARY TABLE
+# ============================================================================
+
+summary_table <- precision_comparison %>%
+  select(Category, Mean_per_mg, CV_per_mg, Mean_per_strand, CV_per_strand) %>%
+  gt() %>%
+  tab_header(
+    title = "Standardization Method Comparison",
+    subtitle = "Final cortisol concentrations by subject"
+  ) %>%
+  fmt_number(
+    columns = c(Mean_per_mg, Mean_per_strand),
+    decimals = 2
+  ) %>%
+  fmt_number(
+    columns = c(CV_per_mg, CV_per_strand),
+    decimals = 1
+  ) %>%
+  cols_label(
+    Category = "Subject",
+    Mean_per_mg = "Mean",
+    CV_per_mg = "CV (%)",
+    Mean_per_strand = "Mean",
+    CV_per_strand = "CV (%)"
+  ) %>%
+  tab_spanner(
+    label = "Weight Standardization (pg/mg)",
+    columns = c(Mean_per_mg, CV_per_mg)
+  ) %>%
+  tab_spanner(
+    label = "Strand Count Standardization (pg/strand)",
+    columns = c(Mean_per_strand, CV_per_strand)
+  ) %>%
+  tab_style(
+    style = cell_fill(color = "#E8F5E9"),
+    locations = cells_body(
+      columns = c(CV_per_strand),
+      rows = CV_per_strand < CV_per_mg
+    )
+  ) %>%
+  tab_style(
+    style = cell_fill(color = "#FFF3E0"),
+    locations = cells_body(
+      columns = c(CV_per_mg),
+      rows = CV_per_mg < CV_per_strand
+    )
+  )
+
+print(summary_table)
+
+
+# 9. COMBINED FIGURE FOR PUBLICATION
+# ============================================================================
+
+
+combined_figure <- (p_comparison / p_precision) +
+  plot_annotation(
+    title = "Comparison of Hair Cortisol Standardization Methods",
+    subtitle = "Weight (mg) vs Strand Count",
+    tag_levels = 'A'
+  ) +
+  plot_layout(heights = c(2, 1))
+
+print(combined_figure)
+
+
+# 10. EXPORT RESULTS
+# ============================================================================
+
+# Save comparison data
+write.csv(data, 
+          file = p("cortisol_standardization_comparison.csv"),
+          row.names = FALSE)
+
+# Save summary statistics
+write.csv(precision_comparison, 
+          file = p("standardization_precision_summary.csv"),
+          row.names = FALSE)
+
+cat("\n=== Analysis complete! ===\n")
+cat("Check the plots and tables above to determine which standardization method is better.\n")
+cat("Results saved to:\n")
+cat("  - cortisol_standardization_comparison.csv\n")
+cat("  - standardization_precision_summary.csv\n") 
 
 ```
 
@@ -713,4 +951,29 @@ ggplot(a, aes(x = Sample,
 
 
 
+```{r}
+# Key principle: If your method is correct, cortisol concentration 
+# should be THE SAME regardless of how much hair you use
+
+# For each subject, calculate cortisol at each dilution point
+consistency_check <- data %>%
+  group_by(Category) %>%
+  mutate(
+    # Using strand count
+    conc_per_strand = Cortisol_per_strand,
+    
+    # Using weight
+    conc_per_mg = Cortisol_per_mg,
+    
+    # Calculate CV across dilutions within each person
+    CV_strands = sd(conc_per_strand) / mean(conc_per_strand) * 100,
+    CV_weight = sd(conc_per_mg) / mean(conc_per_mg) * 100
+  ) %>%
+  distinct(Category, CV_strands, CV_weight)
+
+print("Lower CV = more consistent = closer to 'true' value")
+print(consistency_check)
+
+
+```
 
