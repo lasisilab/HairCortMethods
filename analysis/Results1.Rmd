@@ -63,27 +63,7 @@ results$Sample <- factor(results$Sample, levels = unique(results$Sample))
 
 ```
 
-# A. Spike-and-subtraction: the spike dominates the signal
-
-The spike-and-substraction method is an strategy for dealing with low hair mass or low endogenous cortisol concentrations. It consists in adding a known cortisol spike to the sample, and then subtracting the expected contribution of the spike from the total signal. Implicit in this approach is the assumption that the spike shifts the sample along the assay curve in a predictable way, without fundamentally altering the relationship between binding percentage and endogenous cortisol.
-
-*Experiment A:* 
-
-To evaluate this assumption, we generated **two cortisol extracts from low mass (10 mg) samples, expecting them to have low cortisol concentration**. 
-
-- From one extract we produced "a true value" by adding sample and buffer to the wells in a 1:1 ratio, mimicking the addition of the spike suggested in Nist et al. We produced 6 replicates for this extract. 
-
-- The second extract was serially diluted by a factor of two a total of 5 times. This dilution series was expected to span a range of endogenous cortisol concentrations and therefore occupy different regions along the standard curve. These extracts were loaded to the wells and then spiked with standard 1 (concentration 3,200 pg/mL), ending with a 1:1 ratio. We measured the resulting binding percentages on **Plate 8**.
-
-**Expected results**: If spike-and-subtraction worked as intended, the post-spike binding percentages for each dilution should reflect the combination of: (i) a constant spike contribution and (ii) a diminishing contribution from the original sample as the dilution increases. In other words, the curve for the spiked dilution should track the underlying differences among the original samples.
-
-Figure 1 shows that this does not occur. Instead, all spiked dilutions cluster within the same narrow range of binding, overlapping with the spike-alone control. **Despite starting with different endogenous cortisol concentrations, the serial dilution becomes indistinguishable once the spike is added**.
-
-This pattern indicates that the spike, rather than the endogenous cortisol, is driving the observed signal. Under these conditions, subtracting the nominal spike concentration from the total would not recover meaningful information about the original sample; it would simply re-scale a spike-dominated measurement. These results suggest that, at least for low-concentration samples, spike-and-subtraction is not a valid approach for estimating endogenous hair cortisol.
-
-# FIGURE 1
-```{r six-panels, echo = FALSE}
-
+```{r filter data, echo = FALSE}
 #---------------------------
 # 1) filtered data
 #---------------------------
@@ -117,6 +97,11 @@ data_ave <- data %>%
    N = n(),
    Sem_binding = Sd_binding / sqrt(N),
   .groups = "drop")
+
+```
+
+# FIGURE 1
+```{r six-panels, echo = FALSE}
 
 #---------------------------
 # 2) Standards for the LEFT plots (standard curve)
@@ -184,8 +169,8 @@ dat_expected <- data_ave %>%
        TRUE ~ Dilution
     ),
     Dilution = factor(Dilution, levels = dilution_levels)
-  ) %>%
-  mutate(Ave_binding_perc = c(30, 42, 50, 58, 68, 72))
+  )
+dat_expected$Ave_binding_perc <- c(30, 42, 50, 58, 68, 72)
 
 dat_expected$Category <- "P10-SP-expect"
 
@@ -193,7 +178,6 @@ fake_spike <- data.frame(
   Sample = "Spike",
   Ave_binding_perc = 60
 )
-
 
 # Row 2: spiked with Std 1
 dat_std1 <- data_ave %>%
@@ -253,9 +237,9 @@ make_right_serialplot <- function(dat) {
     geom_point(size = point_size, alpha = 0.95) +
     geom_smooth(alpha = 0.6, linewidth = 0.4, 
                 method = "loess", se = FALSE) +
-    geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
-                    ymax = Ave_binding_perc + Sem_binding),
-                width = 0.2, linewidth = 0.5, color = "gray45", alpha = 0.5) +
+#    geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
+ #                   ymax = Ave_binding_perc + Sem_binding),
+  #              width = 0.2, linewidth = 0.5, color = "gray45", alpha = 0.5) +
     scale_color_manual(values = group_colors) +
     labs(title = NULL, x = NULL, y = NULL) +
      theme_classic(base_size = 12) +
@@ -327,106 +311,28 @@ ggsave("./docs/figure1.png",
 
 ```
 
-```{r fig1_plate8.a, echo = FALSE, message = FALSE, warning = FALSE,  eval = FALSE}
-## All replicates
+# Results
+
+## A. Spike-and-subtraction: the spike dominates the signal
+
+The spike-and-substraction method is an strategy for dealing with low hair mass or low endogenous cortisol concentrations. It consists in adding a known cortisol spike to the sample, and then subtracting the expected contribution of the spike from the total signal. Implicit in this approach is the assumption that the spike shifts the sample along the assay curve in a predictable way, without fundamentally altering the relationship between binding percentage and endogenous cortisol.
+
+*Experiment A:* 
+
+To evaluate this assumption, we generated **two cortisol extracts from low mass (10 mg) samples, expecting them to have low cortisol concentration**. 
+
+- From one extract we produced "a true value" by adding sample and buffer to the wells in a 1:1 ratio, mimicking the addition of the spike suggested in Nist et al. We produced 6 replicates for this extract. 
+
+- The second extract was serially diluted by a factor of two a total of 5 times. This dilution series was expected to span a range of endogenous cortisol concentrations and therefore occupy different regions along the standard curve. These extracts were loaded to the wells and then spiked with standard 1 (concentration 3,200 pg/mL), ending with a 1:1 ratio. We measured the resulting binding percentages on **Plate 8**.
+
+**Expected results**: If spike-and-subtraction worked as intended, the post-spike binding percentages for each dilution should reflect the combination of: (i) a constant spike contribution and (ii) a diminishing contribution from the original sample as the dilution increases. In other words, the curve for the spiked dilution should track the underlying differences among the original samples.
+
+Figure 1 shows that this does not occur. Instead, all spiked dilutions cluster within the same narrow range of binding, overlapping with the spike-alone control. **Despite starting with different endogenous cortisol concentrations, the serial dilution becomes indistinguishable once the spike is added**.
+
+This pattern indicates that the spike, rather than the endogenous cortisol, is driving the observed signal. Under these conditions, subtracting the nominal spike concentration from the total would not recover meaningful information about the original sample; it would simply re-scale a spike-dominated measurement. These results suggest that, at least for low-concentration samples, spike-and-subtraction is not a valid approach for estimating endogenous hair cortisol.
 
 
-ggplot(data, aes(x = log(Conc_pg_ml), 
-                 y = Binding_perc, 
-                 color = Category,
-                 shape = factor(Spike))) +
-  
-  # Background aesthetics
-        block_out_low + line_low +
-        block_out_high + line_high +
-        scale_color_manual(values = group_colors) +
-        scale_shape_manual(values = group_shapes) +
-        pub_theme +
-          
-  geom_point(size = 2) +
-  labs(title = "Binding % by Sample",
-       subtitle = "Non-corrected values (for weight, dilution)",
-       x = "log(Concentration)", y = "Binding Percentage") +
-   scale_y_continuous(n.breaks = 10) 
-
-```
-
-## Average value per replicate
-```{r fig1_plate8.b, echo = FALSE, message = FALSE, warning = FALSE}
-
-# Averaging replicates and adding SEM
-data_ave <- data %>%
-  group_by(Sample, Category) %>%
- summarise(
-   Ave_conc_pg_ml = mean(Conc_pg_ml, na.rm = TRUE),
-   Ave_binding_perc = mean(Binding_perc, na.rm = TRUE),
-## ADD SEM (Standard error of the mean)
-   Sd_binding = sd(Binding_perc, na.rm = TRUE),
-   N = n(),
-   Sem_binding = Sd_binding / sqrt(N)
-  )
-
-
-
-ggplot(data_ave, aes(x = log(Ave_conc_pg_ml), 
-                 y = Ave_binding_perc, 
-                 color = Category)) +
-  
-    # Background aesthetics
-        block_out_low + line_low +
-        block_out_high + line_high +
-  #      geom_line(data = std, 
-   #         aes(x = log(Conc_pg_ml), y = mean_bind), 
-    #                 color = "gray") +
-  #      geom_point(data = std, 
-   #         aes(x = log(Conc_pg_ml), y = mean_bind), 
-    #                 color = "gray") + 
-        pub_theme +
-  
-  geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
-                    ymax = Ave_binding_perc + Sem_binding),
-                width = 0.1, linewidth = 0.5, color = "gray40") +
-  geom_point(size = 2.5) +
-       labs(title = "Averaged Binding %",
-       subtitle = "Non-corrected values (for weight, dilution), 
-       good quality samples only. Bars show SEM",
-       x = "Concentration (pg/ml)", y = "Binding Percentage") +
-  scale_y_continuous(n.breaks = 10)  
- 
-```
-
-```{r}
- 
-ggplot(data_ave, aes(x = Sample, 
-                 y = Ave_binding_perc)) +
-  geom_point() +
-  facet_grid(rows = vars()) +
-  
-    # Background aesthetics
-        block_out_low + line_low +
-        block_out_high + line_high +
-    #    geom_line(data = std, 
-     #       aes(x =  Sample, y = mean_bind), 
-      #               color = "gray") +
-  #      geom_point(data = std, 
-   #         aes(x =  Sample, y = mean_bind), 
-    #                 color = "gray") + 
-        pub_theme +
-  
-  geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
-                    ymax = Ave_binding_perc + Sem_binding),
-                width = 0.1, linewidth = 0.5, color = "gray40") +
-  geom_point(size = 2.5) +
-       labs(title = "Averaged Binding %",
-       subtitle = "Non-corrected values (for weight, dilution), good quality samples only. Bars show SEM",
-       x = "SampleID", y = "Binding Percentage") +
-  scale_y_continuous(n.breaks = 10 )  
- 
-
-```
-
-
-# B. Spike-and-substraction that works (?)
+## B. Spike-and-substraction that works (?)
 ```{r filter-samples2, echo = FALSE}
 data <- results %>% 
   filter(Plate_num == 9) %>%
@@ -438,16 +344,16 @@ data <- data[order(data$Order), ]
 data$Sample <- factor(data$Sample, levels = unique(data$Sample))
 ```
 
-
-
 *Experiment B*:
 
 Since the previous results suggest that spiking the samples using standard1 suppresses the signal of the low-concentration sample, we tested if a more diluted spike (standard 4, 400 pg/mL) could produce reliable results. To do this, we generated four cortisol extracts: two of 10 mg and two of 20 mg. We again produced an unspiked, “true value” for each mass (P10-No-Spike and P20-No-Spike) to use as a reference. We produced 6 replicates for the 10 and 20 mg samples. Then, we serially diluted the remaining extracts by a factor of two a total of 5 times. These dilutions were loaded to the wells and then spiked with standard 4, ending with a 1:1 ratio. We measured the resulting binding percentages on Plate 9.
 
+## Notes
+Additional plots included in Rmarkdown file.
 
-## All replicates
-```{r fig2_plate9.a, echo = FALSE, message = FALSE, warning = FALSE, eval = FALSE}
+```{r fig2_plate9.a, echo = FALSE, message = FALSE, warning = FALSE, include=FALSE}
 
+## All data points
 ggplot(data, aes(x = Sample, 
                  y = Binding_perc, 
                  color = Category)) +
@@ -460,7 +366,7 @@ ggplot(data, aes(x = Sample,
             size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
   geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
   geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
-  labs(title = "Averaged Binding % by Sample",
+  labs(title = "Spike using Std4. Plate 9. Averaged Binding % by Sample",
        subtitle = "Non-corrected values (for weight, dilution)",
        x = "Sample ID", y = "Binding Percentage") +
   theme_minimal() +
@@ -469,8 +375,8 @@ ggplot(data, aes(x = Sample,
 
 ```
 
-## Average value per replicate
-```{r fig2_plate9.b, echo = FALSE, message = FALSE, warning = FALSE}
+
+```{r fig2_plate9.b, echo = FALSE, message = FALSE, warning = FALSE, include=FALSE}
 
 # Averaging replicates and adding SEM
 data_ave <- data %>%
@@ -508,8 +414,8 @@ ggplot(data_ave, aes(x = Sample,
  
 ```
 
-## No outliers - Average value per replicate
-```{r fig2_plate9.c, echo = FALSE, message = FALSE, warning = FALSE}
+
+```{r fig2_plate9.c, echo = FALSE, message = FALSE, warning = FALSE, include=FALSE}
 
 # Averaging replicates and adding SEM
 data_ave <- data %>%
@@ -549,21 +455,52 @@ ggplot(data_ave, aes(x = Sample,
  
 ```
 
-# Notes:
-
-From transcription of last meeting: 
-
-1. The narrative should first present a justification of why did I try to use the spike and subtraction method in the first place --> this justification could also go at the beginning of rmarkdown 2. 
-
-**Justification**: I tested the traditional method for small samples described by Meyer et al. 2014 and noth 10 and 20 mg of my own hair and it worked. However, I wanted to be able to use very small sample masses, to hopefully not having to destroy a 100% of the sample. I tested the samples I had access to (less than 20 mg) and the readings were not producing values that fell within the curve. It seemed that using the same protocol for samples of mass around 10-15 mg was not working properly for all the samples. 
 
 
-2. "Here is what the process is in the laboratory for doing the spike and subtract. Here is what the mathematical process is for calculating the cortisol" --> I figured this could complicate things and did not add it here, but I have it written in a different rmarkdown! (Data_analysisALLPLATES.Rmd) 
+```{r fig1_plate8.b, echo = FALSE, message = FALSE, warning = FALSE, include=FALSE}
 
+# Averaging replicates and adding SEM
+data_ave <- data %>%
+  group_by(Sample, Category, Plate_num) %>%
+ summarise(
+   Ave_conc_pg_ml = mean(Conc_pg_ml, na.rm = TRUE),
+   Ave_binding_perc = mean(Binding_perc, na.rm = TRUE),
+## ADD SEM (Standard error of the mean)
+   Sd_binding = sd(Binding_perc, na.rm = TRUE),
+   N = n(),
+   Sem_binding = Sd_binding / sqrt(N)
+  )
 
+ggplot(data_ave, aes(x = log(Ave_conc_pg_ml), 
+                 y = Ave_binding_perc, 
+                 color = Category)) +
+  
+    # Background aesthetics
+        block_out_low + line_low +
+        block_out_high + line_high +
+  #      geom_line(data = std, 
+   #         aes(x = log(Conc_pg_ml), y = mean_bind), 
+    #                 color = "gray") +
+  #      geom_point(data = std, 
+   #         aes(x = log(Conc_pg_ml), y = mean_bind), 
+    #                 color = "gray") + 
+        pub_theme +
+  
+  geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
+                    ymax = Ave_binding_perc + Sem_binding),
+                width = 0.1, linewidth = 0.5, color = "gray40") +
+  geom_point(size = 2.5) +
+       labs(title = "Averaged Binding %",
+       subtitle = "Plate 8. Non-corrected values (for weight, dilution), 
+       good quality samples only. Bars show SEM",
+       x = "Concentration (pg/ml)", y = "Binding Percentage") +
+  scale_y_continuous(n.breaks = 10)  
+ 
+```
+
+Lab protocol and explanation of calculations were included in a different file: (Data_analysisALLPLATES.Rmd) 
 
 PENDING: Estimating recovery 
-
 
 ```{r echo = FALSE}
 
