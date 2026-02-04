@@ -373,7 +373,7 @@ div.tocify {
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
 <span class="glyphicon glyphicon-list" aria-hidden="true"></span>
-workflowr <span class="glyphicon glyphicon-ok text-success"
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
 aria-hidden="true"></span>
 </button>
 </p>
@@ -384,8 +384,8 @@ aria-hidden="true"></span>
 </li>
 <li>
 <a data-toggle="tab" href="#checks"> Checks <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
-</a>
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
 </li>
 <li>
 <a data-toggle="tab" href="#versions">Past versions</a>
@@ -394,13 +394,13 @@ class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-01-07
+<strong>Last updated:</strong> 2026-02-04
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 7
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 0
+aria-hidden="true"></span> 1
 </p>
 <p>
 <strong>Knit directory:</strong> <code>HairCortMethods/</code> <span
@@ -423,18 +423,21 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
-<span class="glyphicon glyphicon-ok text-success"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
-</a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguptodate"
+<div id="strongRMarkdownfilestronguncommittedchanges"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>Great! Since the R Markdown file has been committed to the Git
-repository, you know the exact version of the code that produced these
-results.</p>
+<p>The R Markdown file has unstaged changes. To know which version of
+the R Markdown file created these results, you’ll want to first commit
+it to the Git repo. If you’re still working on the analysis, you can
+ignore this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
 </div>
 </div>
 </div>
@@ -525,15 +528,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree86d9aefd2d46419ee271ebe46b725b4fc0974211targetblank86d9aefa">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree5244677b1606b72c819872e74e257c2f065b5c34targetblank5244677a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/lasisilab/HairCortMethods/tree/86d9aefd2d46419ee271ebe46b725b4fc0974211" target="_blank">86d9aef</a>
+<a href="https://github.com/lasisilab/HairCortMethods/tree/5244677b1606b72c819872e74e257c2f065b5c34" target="_blank">5244677</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree86d9aefd2d46419ee271ebe46b725b4fc0974211targetblank86d9aefa"
+id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree5244677b1606b72c819872e74e257c2f065b5c34targetblank5244677a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -543,7 +546,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/lasisilab/HairCortMethods/tree/86d9aefd2d46419ee271ebe46b725b4fc0974211" target="_blank">86d9aef</a>.
+<a href="https://github.com/lasisilab/HairCortMethods/tree/5244677b1606b72c819872e74e257c2f065b5c34" target="_blank">5244677</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -562,6 +565,14 @@ Ignored files:
     Ignored:    .Rhistory
     Ignored:    .Rproj.user/
     Ignored:    analysis/.DS_Store
+
+Untracked files:
+    Untracked:  analysis/Results3_reorganized.Rmd
+
+Unstaged changes:
+    Modified:   analysis/Results3.Rmd
+    Modified:   analysis/Results4_temp.Rmd
+    Modified:   code/plot_config.R
 
 </code></pre>
 <p>
@@ -606,6 +617,23 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/lasisilab/HairCortMethods/44cbbd74e765946e3cab5e2f6307b69574819c94/docs/Results4_temp.html" target="_blank">44cbbd7</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-01-07
+</td>
+<td>
+Build site.
+</td>
+</tr>
 <tr>
 <td>
 html
@@ -715,224 +743,384 @@ publishing website
 </div>
 </div>
 </div>
-<div id="final-cortisol-concentrations" class="section level1">
-<h1>Final cortisol concentrations</h1>
-<p><img src="figure/Results4_temp.Rmd/fig3a_plate8and10-1.png" width="672" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-fig3a_plate8and10-1">
-Past versions of fig3a_plate8and10-1.png
-</button>
-</p>
-<div id="fig-fig3a_plate8and10-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/lasisilab/HairCortMethods/blob/e5648408abffea25f8000cb7b7c8ea12f910f368/docs/figure/Results4_temp.Rmd/fig3a_plate8and10-1.png" target="_blank">e564840</a>
-</td>
-<td>
-Paloma
-</td>
-<td>
-2025-12-04
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p><img src="figure/Results4_temp.Rmd/fig3a_plate8and10-2.png" width="672" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-fig3a_plate8and10-2">
-Past versions of fig3a_plate8and10-2.png
-</button>
-</p>
-<div id="fig-fig3a_plate8and10-2" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/lasisilab/HairCortMethods/blob/e5648408abffea25f8000cb7b7c8ea12f910f368/docs/figure/Results4_temp.Rmd/fig3a_plate8and10-2.png" target="_blank">e564840</a>
-</td>
-<td>
-Paloma
-</td>
-<td>
-2025-12-04
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div id="remove-yemko" class="section level2">
-<h2>Remove Yemko</h2>
-<pre class="r"><code>## Combined plate 8 and 10
-data &lt;- data %&gt;% 
-      filter(Subcategory == &quot;HairCount&quot;) %&gt;%
-      filter(Sample != &quot;P400&quot;) %&gt;%
-      filter(Sample != &quot;T100C&quot;) %&gt;%
-      filter(Sample != &quot;T100D&quot;) %&gt;%
-      filter(Category != &quot;Yemko&quot;)
+<div id="cortisol-per-hair-strand" class="section level1">
+<h1>Cortisol per hair strand</h1>
+<p>Our goal is to calculate the amount of cortisol per hair strand, for
+each person.</p>
+<p>By default, the plate reader gives us results as picograms per
+mililiter (pg/mL). We use 220 uL to reconstitute the sample after the
+methanol extraction. With this information we can calculate how many
+hair strands are in 1 mL. So if our sample has 100 strands, and we
+reconstituted it in 220uL. How many strands would be in 1 mL?</p>
+<p>If this sample with 100 strands gets a reading of 700 pg/mL, then we
+can calculate how much cortisol is there per strand, assuming a
+reconstitution volume of 220 uL</p>
+<pre class="r"><code># 1000 uL / 220 uL = 4.54 
 
-data %&gt;% 
-    distinct(Sample, .keep_all = TRUE) %&gt;%
-    ggplot(aes(x = Num_strands, 
-               y = Final_pg_mg,
-                   fill = Category, 
-                   group = Category 
-               )) +
-      geom_smooth(method = &quot;lm&quot;, se = TRUE, 
-                  linewidth = 0.4, alpha = 0.09,
-                  aes(color = Category)) +
-      geom_text(aes(label = Sample), 
-            size = 2.5, vjust = 0, 
-            hjust = -0.2, color = &quot;gray40&quot;) +
-      geom_jitter(shape = 23, size = 3, 
-                  alpha = 0.7, width = 0.3) +
-      labs(title = &quot;Plate 8 and 10. Hair count and Final cort concentration &quot;,
-                 x = &quot;Hair count&quot;, 
-                 y = &quot;Final Cort Concentration (pg/mg)&quot;) +
-      theme_minimal(base_size = 11) </code></pre>
-<p><img src="figure/Results4_temp.Rmd/unnamed-chunk-1-1.png" width="672" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-1-1">
-Past versions of unnamed-chunk-1-1.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-1-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/lasisilab/HairCortMethods/blob/e5648408abffea25f8000cb7b7c8ea12f910f368/docs/figure/Results4_temp.Rmd/unnamed-chunk-1-1.png" target="_blank">e564840</a>
-</td>
-<td>
-Paloma
-</td>
-<td>
-2025-12-04
-</td>
-</tr>
-</tbody>
-</table>
+# Then
+# DOSE (plate output) / (4.54 * num of strands)
+# 700 pg/mL / 4.54 * 100
+# 
+# 
+# Result: 1.54 pg/hair strand
+# </code></pre>
+<p>and with that, we can calculate the picograms per hair strand.</p>
+<p>Below the new formula:</p>
+<pre class="r"><code>data &lt;- data %&gt;%
+  mutate(Conc_pg_hair = Ave_conc_pg_ml/(4.54 * Num_strands))</code></pre>
+<p>Below is the original formula. It includes the extraction volume and
+reconstitution volume.</p>
+<pre class="r"><code>##################################################
+##### Calculate final values 
+##################################################
+
+data$Final_pg_mg_per_hair &lt;- 
+     (data$Conc_pg_hair / data$Weight_mg) *            # A / B *
+     data$Extraction_ratio *         # C / D *
+     data$Reconst_buffer_ml          # E </code></pre>
+<p><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair-1.png" width="672" style="display: block; margin: auto;" /><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair-2.png" width="672" style="display: block; margin: auto;" /><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair-3.png" width="672" style="display: block; margin: auto;" /><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair-4.png" width="672" style="display: block; margin: auto;" />
+## by weight</p>
+<p><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair2-1.png" width="672" style="display: block; margin: auto;" /><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair2-2.png" width="672" style="display: block; margin: auto;" /></p>
+<div id="all-plots" class="section level2">
+<h2>All plots</h2>
+<pre class="r"><code>#### -------------------
+#### Cort by strand
+#### -------------------
+
+p_cort_by_100strands &lt;- make_scatter_sem_plot(
+  data = data,
+  x_var = Num_strands,
+  y_var = Final_pg_mg_per_hair * 100,
+ # sem_var = sem_binding,
+  title = &quot;Binding % vs weight by strand&quot;,
+  subtitle = &quot;Picograms of cortisol per 100 strands vs num of strands&quot;,
+  x_title = &quot;Num_strands&quot;,
+  y_title = &quot;Final_pg_per_hair * 100&quot;,
+#  x_limits = c(min_weightstr, max_weightstr),
+  color_var = Category
+)
+
+p_cort_by_100strands </code></pre>
+<p><img src="figure/Results4_temp.Rmd/new%20figs-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#### -------------------
+#### Binding vs Weight by strand, 
+#### -------------------
+data_avg &lt;- data %&gt;%
+    group_by(Sample, Category) %&gt;%
+    summarise(
+      mean_binding = mean(Binding_perc, na.rm = TRUE),
+      sd_binding   = sd(Binding_perc, na.rm = TRUE),
+      n            = n(),
+      weight_by_strand = mean(weight_by_strand),
+      sem_binding  = sd_binding / sqrt(n),
+      mean_hair    = mean(Num_strands, na.rm = TRUE),   # averaged hair count
+      .groups = &quot;drop&quot;
+    )
+
+
+p_bind_weightbystrand_ave_8_10 &lt;- make_scatter_sem_plot(
+  data = data_avg,
+  x_var = weight_by_strand,
+  y_var = mean_binding,
+  #  title = &quot;Binding % vs weight by strand&quot;,
+  subtitle = &quot;Plates 8 and 10. Removed outliers. &quot;,
+  x_title = &quot;Weight by strand&quot;,
+  y_title = &quot;Binding percentage&quot;,
+  color_var = Category, 
+  x_limits = c(min_weightstr, max_weightstr)
+)
+
+p_bind_weightbystrand_ave_8_10</code></pre>
+<p><img src="figure/Results4_temp.Rmd/new%20figs-2.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#### -------------------
+#### Plate 10. Binding vs Weight by strand, 
+#### -------------------
+data_avg_plate10 &lt;- data %&gt;%
+    filter(Plate_num == 10) %&gt;%
+    group_by(Sample, Category) %&gt;%
+    summarise(
+      mean_conc_pg_mg = mean(Final_pg_mg, na.rm = TRUE),
+      mean_binding = mean(Binding_perc, na.rm = TRUE),
+      sd_binding   = sd(Binding_perc, na.rm = TRUE),
+      n            = n(),
+      weight_by_strand = mean(weight_by_strand, na.rm = TRUE),
+      sem_binding  = sd_binding / sqrt(n),
+      mean_hair    = mean(Num_strands, na.rm = TRUE),   
+      mean_weight  = mean(Weight_mg, na.rm = TRUE),
+      .groups = &quot;drop&quot;
+    )
+
+data_avg_plate10 &lt;- data_avg_plate10 %&gt;%
+  mutate(
+    weight_by_strand = if_else(
+      Category == &quot;Std&quot;,
+      min(weight_by_strand[Category != &quot;Std&quot;], na.rm = TRUE) - (min(weight_by_strand, na.rm = TRUE)/10),
+      weight_by_strand
+    )
+  )
+
+p_bind_weightbystrand_ave_10 &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10,
+  x_var = weight_by_strand,
+  y_var = mean_binding,
+  title = &quot;Binding %&quot;,
+  subtitle = &quot;Plate10. Removed outliers&quot;,
+  x_title = &quot;Weight by strand&quot;,
+  y_title = &quot;Binding percentage&quot;,
+ color_var = Category,
+ y_limits = c(0,80),
+)
+
+p_bind_weightbystrand_ave_10</code></pre>
+<p><img src="figure/Results4_temp.Rmd/new%20figs-3.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>ggsave(&quot;./docs/figure3_binding.png&quot;,
+      width = fig_width_double,
+       height = fig_height,
+       dpi = fig_dpi)</code></pre>
+<pre class="r"><code>#### -------------------
+#### Plate 10. Binding vs Weight by strand, averaged, faceted
+#### -------------------
+
+data_avg_plate10_no_std &lt;- data_avg_plate10 %&gt;% 
+  filter(Category != &quot;Std&quot;)
+  
+p_bind_weightbystrand_ave_10_facet &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10_no_std,
+  x_var = weight_by_strand,
+  y_var = mean_binding,
+#  title = &quot;Binding % &quot;,
+#  subtitle = &quot;Plate10. Removed outliers.&quot;,
+  x_title = &quot;Weight by strand&quot;,
+  y_title = &quot;Binding percentage&quot;,
+  color_var = Category, 
+  facet = TRUE,
+  x_limits = c(min_weightstr, max_weightstr)
+)
+p_bind_weightbystrand_ave_10_facet </code></pre>
+<p><img src="figure/Results4_temp.Rmd/new2-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#### -------------------
+#### Plate 10. Binding vs Hair count
+#### -------------------
+
+
+p_bind_numstrands &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10,
+  x_var = mean_hair,
+  y_var = mean_binding,
+  title = &quot;Binding %&quot;,
+  subtitle = &quot;Plate10. Removed outliers.&quot;,
+  x_title = &quot;Num strands&quot;,
+  y_title = &quot;Binding percentage&quot;,
+ color_var = Category, 
+ y_limits = c(0,80)
+)
+
+
+
+p_bind_numstrands</code></pre>
+<p><img src="figure/Results4_temp.Rmd/new2-2.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#### -------------------
+#### Plate 10. Binding vs Weight
+#### -------------------
+
+p_bind_weight &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10,
+  x_var = mean_weight,
+  y_var = mean_binding,
+#  title = &quot;Binding % vs weight&quot;,
+#  subtitle = &quot;Plate 10. Removed outliers. &quot;,
+  x_title = &quot;Mean weight (mg)&quot;,
+  y_title = &quot;Binding percentage&quot;,
+ color_var = Category,
+ y_limits = c(0,80),
+x_limits = c(min(data_avg_plate10$mean_weight), 24)
+)
+
+p_bind_weight</code></pre>
+<p><img src="figure/Results4_temp.Rmd/new2-3.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#### -------------------
+#### Plate 10. Final Cort vs Weight by strand
+#### -------------------
+
+p_cort_weightbystrand &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10,
+  x_var = weight_by_strand,
+  y_var = mean_conc_pg_mg,
+  title = &quot;Final cort conc.&quot;,
+  subtitle = &quot;Plate 10. Removed outliers.&quot;,
+  x_title = &quot;Weight by strand&quot;,
+  y_title = &quot;Final cortisol conc. (pg/mg)&quot;,
+ color_var = Category, 
+   y_limits = c(0,270)
+)
+
+p_cort_weightbystrand </code></pre>
+<p><img src="figure/Results4_temp.Rmd/new2-4.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#### -------------------
+#### Plate 10. Final Cort vs Weight by strand. Removed Yemko
+#### -------------------
+data_avg_plate10_rmY &lt;- data_avg_plate10 %&gt;%
+  filter(Category != &quot;Yemko&quot;)
+
+## Exclude Yemko
+p_cort_weightbystrand_rmY &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10_rmY,
+  x_var = weight_by_strand,
+  y_var = mean_conc_pg_mg,
+  title = &quot;Final cort conc&quot;,
+  subtitle = &quot;Plate 10. Removed outliers and Yemko&quot;,
+  x_title = &quot;Weight by strand&quot;,
+  y_title = &quot;Final cortisol conc. (pg/mg)&quot;,
+ color_var = Category
+#  y_limits = c(5,27)
+)
+
+p_cort_weightbystrand_rmY </code></pre>
+<p><img src="figure/Results4_temp.Rmd/new2-5.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>ggsave(&quot;./docs/figure3_finalcort.png&quot;,
+      width = fig_width_double,
+       height = fig_height,
+       dpi = fig_dpi )
+
+#### -------------------
+#### Plate 10. Final Cort vs Weight. Removed Yemko
+#### -------------------
+
+p_cort_weight &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10_rmY,
+  x_var = mean_weight,
+  y_var = mean_conc_pg_mg,
+  #  title = &quot;Mean cort conc. vs weight&quot;,
+ # subtitle = &quot;Plate10. Removed outliers. &quot;,
+  x_title = &quot;Weight&quot;,
+  y_title = &quot;Final cortisol conc. (pg/mg)&quot;,
+  color_var = Category,
+  y_limits = c(5,27),
+ x_limits = c(min(data_avg_plate10_rmY$mean_weight), max(data_avg_plate10_no_std$mean_weight))
+)
+
+p_cort_weight </code></pre>
+<p><img src="figure/Results4_temp.Rmd/new2-6.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>#### -------------------
+#### Plate10. Final Cort vs Hair count. Removed Yemko
+#### -------------------
+
+p_cort_hair_count &lt;- make_scatter_sem_plot(
+  data = data_avg_plate10_rmY,
+  x_var = mean_hair,
+  y_var = mean_conc_pg_mg,
+  #  title = &quot;Mean cort conc. vs weight&quot;,
+ # subtitle = &quot;Plate10. Removed outliers. &quot;,
+  x_title = &quot;Hair count&quot;,
+  y_title = &quot;Final cortisol conc. (pg/mg)&quot;,
+ color_var = Category,
+  y_limits = c(5,27),
+ x_limits = c(min(data_avg_plate10_no_std$mean_hair),
+              max(data_avg_plate10_no_std$mean_hair))
+) +
+  theme(legend.position = &quot;none&quot;)
+
+p_cort_hair_count </code></pre>
+<p><img src="figure/Results4_temp.Rmd/new2-7.png" width="672" style="display: block; margin: auto;" />
+# Final plots</p>
+<pre class="r"><code>### -----
+### Final plots
+
+par(mar = c(5, 6, 4, 2) + 0.1)
+( p_bind_numstrands +
+  theme(legend.position = &quot;none&quot;,
+      plot.margin = margin(0, 10, 0, 1)) |
+p_bind_weight + 
+  theme(axis.title.y = element_blank(),
+      axis.text.y  = element_blank(),
+      axis.ticks.y = element_blank(),
+      axis.line.y = element_blank(),
+      plot.margin = margin(0, 0, 0, 1)) ) </code></pre>
+<p><img src="figure/Results4_temp.Rmd/new3-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>( p_cort_weight +
+  theme(legend.position = &quot;none&quot;,
+      plot.margin = margin(0, 0, 0, 1)) |
+p_cort_hair_count +
+  theme(axis.title.y = element_blank(),
+      axis.text.y  = element_blank(),
+      axis.ticks.y = element_blank(),
+      axis.line.y = element_blank(),
+      plot.margin = margin(0, 0, 0, 1)) 
+)</code></pre>
+<p><img src="figure/Results4_temp.Rmd/new3-2.png" width="672" style="display: block; margin: auto;" /></p>
 </div>
 </div>
-<pre class="r"><code>data %&gt;% 
-    distinct(Sample, .keep_all = TRUE) %&gt;%
-    ggplot(aes(x = Weight_mg, 
-               y = Final_pg_mg,
-                   fill = Category, 
-                   group = Category 
-               )) +
-      geom_smooth(method = &quot;lm&quot;, se = TRUE, 
-                  linewidth = 0.4, alpha = 0.09,
-                  aes(color = Category)) +
-      geom_text(aes(label = Sample), 
-            size = 2.5, vjust = 0, 
-            hjust = -0.2, color = &quot;gray40&quot;) +
-      geom_jitter(shape = 23, size = 3, 
-                  alpha = 0.7, width = 0.3) +
-      labs(title = &quot;Plate 8 and 10. Weight and Final cortisol concentration&quot;,
-                 x = &quot;Weight_mg&quot;, 
-                 y = &quot;Final Cort Concentration (pg/mg)&quot;) +
-      theme_minimal(base_size = 11) </code></pre>
-<p><img src="figure/Results4_temp.Rmd/unnamed-chunk-1-2.png" width="672" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-1-2">
-Past versions of unnamed-chunk-1-2.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-1-2" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/lasisilab/HairCortMethods/blob/e5648408abffea25f8000cb7b7c8ea12f910f368/docs/figure/Results4_temp.Rmd/unnamed-chunk-1-2.png" target="_blank">e564840</a>
-</td>
-<td>
-Paloma
-</td>
-<td>
-2025-12-04
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<div id="experiments" class="section level1">
+<h1>Experiments</h1>
+<pre class="r"><code>a&lt;-data %&gt;% 
+  filter(Category != &quot;Std&quot;) %&gt;% 
+  select(Sample, Weight_mg, Num_strands, weight_by_strand, Category, Conc_pg_hair) %&gt;% 
+  arrange(Category, Num_strands) %&gt;%
+  mutate(
+    Sample = factor(Sample, levels = unique(Sample))
+  )
+
+ggplot(a, aes(x = Sample, 
+               y = Conc_pg_hair, fill = Category)) +
+  geom_bar(stat = &quot;identity&quot;) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))</code></pre>
+<p><img src="figure/Results4_temp.Rmd/unnamed-chunk-5-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>### Linear model: different slopes per Category
+  # Linear model with interaction: different slopes per Category
+  fit_avg &lt;- lm(mean_binding ~ mean_hair * Category, data = data_avg)
+  print(summary(fit_avg))</code></pre>
 <pre><code>
+Call:
+lm(formula = mean_binding ~ mean_hair * Category, data = data_avg)
 
-&lt;br&gt;
-&lt;p&gt;
-&lt;button type=&quot;button&quot; class=&quot;btn btn-default btn-workflowr btn-workflowr-sessioninfo&quot;
-  data-toggle=&quot;collapse&quot; data-target=&quot;#workflowr-sessioninfo&quot;
-  style = &quot;display: block;&quot;&gt;
-  &lt;span class=&quot;glyphicon glyphicon-wrench&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
-  Session information
-&lt;/button&gt;
-&lt;/p&gt;
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-10.5633  -5.4186  -0.4046   4.3746  18.4402 
 
-&lt;div id=&quot;workflowr-sessioninfo&quot; class=&quot;collapse&quot;&gt;
+Coefficients:
+                          Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)               84.11508    4.73616  17.760 1.57e-14 ***
+mean_hair                 -0.24552    0.05063  -4.849 7.60e-05 ***
+CategoryShannon            4.79492    9.04721   0.530    0.601    
+CategoryTina              -3.55821    6.91501  -0.515    0.612    
+mean_hair:CategoryShannon -0.13928    0.10881  -1.280    0.214    
+mean_hair:CategoryTina    -0.08636    0.07274  -1.187    0.248    
+---
+Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
 
-``` r
-sessionInfo()</code></pre>
+Residual standard error: 7.614 on 22 degrees of freedom
+Multiple R-squared:  0.8045,    Adjusted R-squared:  0.7601 
+F-statistic: 18.11 on 5 and 22 DF,  p-value: 3.824e-07</code></pre>
+<pre class="r"><code>### Slopes per Category + pairwise comparisons
+
+  # Estimate slope (trend) of Binding_perc vs Num_strands for each Category
+  slopes_avg &lt;- emtrends(fit_avg, ~ Category, var = &quot;mean_hair&quot;)
+  print(slopes_avg)</code></pre>
+<pre><code> Category mean_hair.trend     SE df lower.CL upper.CL
+ Paloma            -0.246 0.0506 22   -0.351   -0.141
+ Shannon           -0.385 0.0963 22   -0.585   -0.185
+ Tina              -0.332 0.0522 22   -0.440   -0.224
+
+Confidence level used: 0.95 </code></pre>
+<pre class="r"><code>  # Pairwise comparisons of slopes
+  print(pairs(slopes_avg))</code></pre>
+<pre><code> contrast         estimate     SE df t.ratio p.value
+ Paloma - Shannon   0.1393 0.1090 22   1.280  0.4209
+ Paloma - Tina      0.0864 0.0727 22   1.187  0.4730
+ Shannon - Tina    -0.0529 0.1100 22  -0.483  0.8800
+
+P value adjustment: tukey method for comparing a family of 3 estimates </code></pre>
+<p><img src="figure/Results4_temp.Rmd/slopes-count-plot-slopes-plate10-1.png" width="672" style="display: block; margin: auto;" /></p>
+<br>
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
+<span class="glyphicon glyphicon-wrench" aria-hidden="true"></span>
+Session information
+</button>
+</p>
+<div id="workflowr-sessioninfo" class="collapse">
+<pre class="r"><code>sessionInfo()</code></pre>
 <pre><code>R version 4.5.2 (2025-10-31)
 Platform: aarch64-apple-darwin20
 Running under: macOS Tahoe 26.2
@@ -955,10 +1143,10 @@ other attached packages:
  [1] plotly_4.10.4   reshape2_1.4.4  relaimpo_2.2-7  mitools_2.4    
  [5] survey_4.4-8    survival_3.8-3  Matrix_1.7-4    boot_1.3-32    
  [9] MASS_7.3-65     emmeans_2.0.0   gt_1.0.0        GGally_2.4.0   
-[13] gridExtra_2.3   lubridate_1.9.4 forcats_1.0.0   stringr_1.5.1  
-[17] dplyr_1.1.4     purrr_1.0.4     readr_2.1.5     tidyr_1.3.1    
-[21] tibble_3.2.1    ggplot2_4.0.0   tidyverse_2.0.0 knitr_1.50     
-[25] workflowr_1.7.1
+[13] patchwork_1.3.1 gridExtra_2.3   lubridate_1.9.4 forcats_1.0.0  
+[17] stringr_1.5.1   dplyr_1.1.4     purrr_1.0.4     readr_2.1.5    
+[21] tidyr_1.3.1     tibble_3.2.1    ggplot2_4.0.0   tidyverse_2.0.0
+[25] knitr_1.50      workflowr_1.7.1
 
 loaded via a namespace (and not attached):
  [1] tidyselect_1.2.1   viridisLite_0.4.2  farver_2.1.2       S7_0.2.0          
@@ -969,17 +1157,17 @@ loaded via a namespace (and not attached):
 [21] labeling_0.4.3     htmlwidgets_1.6.4  plyr_1.8.9         xml2_1.3.8        
 [25] RColorBrewer_1.1-3 multcomp_1.4-28    withr_3.0.2        git2r_0.36.2      
 [29] xtable_1.8-4       scales_1.4.0       cli_3.6.4          mvtnorm_1.3-3     
-[33] rmarkdown_2.29     generics_0.1.3     rstudioapi_0.17.1  httr_1.4.7        
-[37] tzdb_0.5.0         DBI_1.2.3          cachem_1.1.0       splines_4.5.2     
-[41] vctrs_0.6.5        sandwich_3.1-1     jsonlite_2.0.0     callr_3.7.6       
-[45] hms_1.1.3          jquerylib_0.1.4    glue_1.8.0         ggstats_0.11.0    
-[49] codetools_0.2-20   ps_1.9.1           stringi_1.8.7      gtable_0.3.6      
-[53] later_1.4.2        pillar_1.10.2      htmltools_0.5.8.1  R6_2.6.1          
-[57] rprojroot_2.1.1    evaluate_1.0.3     lattice_0.22-7     corpcor_1.6.10    
-[61] httpuv_1.6.16      bslib_0.9.0        Rcpp_1.0.14        nlme_3.1-168      
-[65] coda_0.19-4.1      mgcv_1.9-3         whisker_0.4.1      xfun_0.52         
-[69] fs_1.6.6           zoo_1.8-14         getPass_0.2-4      pkgconfig_2.0.3   </code></pre>
-</div>
+[33] rmarkdown_2.29     ragg_1.4.0         generics_0.1.3     rstudioapi_0.17.1 
+[37] httr_1.4.7         tzdb_0.5.0         DBI_1.2.3          cachem_1.1.0      
+[41] splines_4.5.2      vctrs_0.6.5        sandwich_3.1-1     jsonlite_2.0.0    
+[45] callr_3.7.6        hms_1.1.3          systemfonts_1.2.3  jquerylib_0.1.4   
+[49] glue_1.8.0         ggstats_0.11.0     codetools_0.2-20   ps_1.9.1          
+[53] stringi_1.8.7      gtable_0.3.6       later_1.4.2        pillar_1.10.2     
+[57] htmltools_0.5.8.1  R6_2.6.1           textshaping_1.0.0  rprojroot_2.1.1   
+[61] evaluate_1.0.3     lattice_0.22-7     corpcor_1.6.10     httpuv_1.6.16     
+[65] bslib_0.9.0        Rcpp_1.0.14        nlme_3.1-168       coda_0.19-4.1     
+[69] mgcv_1.9-3         whisker_0.4.1      xfun_0.52          fs_1.6.6          
+[73] zoo_1.8-14         getPass_0.2-4      pkgconfig_2.0.3   </code></pre>
 </div>
 </div>
 </div>

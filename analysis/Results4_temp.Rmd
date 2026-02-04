@@ -53,12 +53,14 @@ library(dplyr)
 library(tidyr)
 library(stringr)
 library(gridExtra)
+library(patchwork)
 library(GGally) ## for association plots
 library(gt) ## for nicer tables
 library(emmeans) # For comparing slopes
 library(relaimpo) # fr relipm
 library(reshape2)
 library(plotly)
+source("./code/plot_config.R")
 
 #keep logical order
 results <- results[order(results$Order), ]
@@ -69,118 +71,646 @@ results$Sample <- factor(results$Sample, levels = unique(results$Sample))
 data <- results %>% 
   filter(Plate_num == 8 | Plate_num == 10) %>%
   filter(Subcategory == "HairCount" |
-           Category == "Std" )
-```
-
-# Final cortisol concentrations 
-
-```{r fig3a_plate8and10, echo = FALSE, message = FALSE, warning = FALSE}
-
-## Combined plate 8 and 10
-data <- data %>% 
-      filter(Subcategory == "HairCount") %>%
+           Category == "Std" ) %>%
       filter(Sample != "P400") %>%
       filter(Sample != "T100C") %>%
       filter(Sample != "T100D") 
-
-data %>% 
-    distinct(Sample, .keep_all = TRUE) %>%
-    ggplot(aes(x = Num_strands, 
-               y = Final_pg_mg,
-                   fill = Category, 
-                   group = Category 
-               )) +
-      geom_smooth(method = "lm", se = FALSE, 
-                  linewidth = 0.4, alpha = 0.09,
-                  aes(color = Category)) +
-      geom_text(aes(label = Sample), 
-            size = 2.5, vjust = 0, 
-            hjust = -0.2, color = "gray40") +
-      geom_jitter(shape = 23, size = 3, 
-                  alpha = 0.7, width = 0.3) +
-      labs(title = "Plate 8 and 10. Hair count and Final cort concentration ",
-                 x = "Hair count", 
-                 y = "Final Cort Concentration (pg/mg)") +
-      theme_minimal(base_size = 11) 
-
-
-data %>% 
-    distinct(Sample, .keep_all = TRUE) %>%
-    ggplot(aes(x = Weight_mg, 
-               y = Final_pg_mg,
-                   fill = Category, 
-                   group = Category 
-               )) +
-      geom_smooth(method = "lm", se = FALSE, 
-                  linewidth = 0.4, alpha = 0.09,
-                  aes(color = Category)) +
-      geom_text(aes(label = Sample), 
-            size = 2.5, vjust = 0, 
-            hjust = -0.2, color = "gray40") +
-      geom_jitter(shape = 23, size = 3, 
-                  alpha = 0.7, width = 0.3) +
-      labs(title = "Plate 8 and 10. Weight and Final cortisol concentration",
-                 x = "Weight_mg", 
-                 y = "Final Cort Concentration (pg/mg)") +
-      theme_minimal(base_size = 11) 
-
-
-```
-
-
-## Remove Yemko
-```{r}
-## Combined plate 8 and 10
 data <- data %>% 
-      filter(Subcategory == "HairCount") %>%
-      filter(Sample != "P400") %>%
-      filter(Sample != "T100C") %>%
-      filter(Sample != "T100D") %>%
-      filter(Category != "Yemko")
+  select(Plate_num, Sample, Category, Person, Num_strands, Ave_conc_pg_ml, Weight_mg, Dilution_factor_sample, Extraction_ratio, Reconst_buffer_ml, Binding_perc, Final_pg_mg)
+```
 
+
+
+# Cortisol per hair strand
+
+Our goal is to calculate the amount of cortisol per hair strand, for each person.
+
+By default, the plate reader gives us results as picograms per mililiter (pg/mL). We use 220 uL to reconstitute the sample after the methanol extraction. With this information we can calculate how many hair strands are in 1 mL. So if our sample has 100 strands, and we reconstituted it in 220uL. How many strands would be in 1 mL?
+
+
+If this sample with 100 strands gets a reading of 700 pg/mL, then we can calculate how much cortisol is there per strand, assuming a reconstitution volume of 220 uL  
+```{r}
+# 1000 uL / 220 uL = 4.54 
+
+# Then
+# DOSE (plate output) / (4.54 * num of strands)
+# 700 pg/mL / 4.54 * 100
+# 
+# 
+# Result: 1.54 pg/hair strand
+# 
+```
+
+and with that, we can calculate the picograms per hair strand. 
+
+Below the new formula:
+```{r }
+
+data <- data %>%
+  mutate(Conc_pg_hair = Ave_conc_pg_ml/(4.54 * Num_strands))
+
+```
+
+Below is the original formula. It includes the extraction volume and reconstitution volume. 
+
+```{r}
+##################################################
+##### Calculate final values 
+##################################################
+
+data$Final_pg_mg_per_hair <- 
+     (data$Conc_pg_hair / data$Weight_mg) *            # A / B *
+     data$Extraction_ratio *         # C / D *
+     data$Reconst_buffer_ml          # E 
+
+```
+
+
+```{r plot cort per hair, echo = FALSE}
 data %>% 
     distinct(Sample, .keep_all = TRUE) %>%
-    ggplot(aes(x = Num_strands, 
-               y = Final_pg_mg,
+    ggplot(aes(x = Category, 
+               y = Conc_pg_hair,
                    fill = Category, 
-                   group = Category 
-               )) +
-      geom_smooth(method = "lm", se = TRUE, 
-                  linewidth = 0.4, alpha = 0.09,
-                  aes(color = Category)) +
+                   group = Category
+                             )) +
       geom_text(aes(label = Sample), 
-            size = 2.5, vjust = 0, 
+            size = 2, vjust = 0, 
             hjust = -0.2, color = "gray40") +
       geom_jitter(shape = 23, size = 3, 
                   alpha = 0.7, width = 0.3) +
-      labs(title = "Plate 8 and 10. Hair count and Final cort concentration ",
-                 x = "Hair count", 
-                 y = "Final Cort Concentration (pg/mg)") +
-      theme_minimal(base_size = 11) 
+      labs(title = "Final cortisol concentration per hair strand",
+                 x = "Person", 
+                 y = "Pg_per_hair") +
+      theme_minimal(base_size = 11)  +
+      scale_fill_manual(values = group_colors) 
+  
+# exclude yemko
+data %>% 
+  filter(Category != "Yemko", 
+         Category != "Std") %>%
+    distinct(Sample, .keep_all = TRUE) %>%
+    ggplot(aes(x = Category, 
+               y = Conc_pg_hair,
+                   fill = Category, 
+                   group = Category
+                             )) +
+      geom_text(aes(label = Sample), 
+            size = 2, vjust = 0, 
+            hjust = -0.2, color = "gray40") +
+      geom_jitter(shape = 23, size = 3, 
+                  alpha = 0.7, width = 0.3) +
+      labs(title = "Final cortisol concentration per hair strand",
+           subtitle = "Excluded Yemko",
+                 x = "Person", 
+                 y = "Pg_per_hair") +
+      theme_minimal(base_size = 11)  +
+      scale_fill_manual(values = group_colors) 
+
+## Boxplot
+data <- data %>% 
+  filter(Category != "Yemko", 
+         Category != "Std") %>%
+  distinct(Sample, .keep_all = TRUE) %>%
+  arrange(Category, Num_strands) %>%
+  mutate(
+    Sample = factor(Sample, levels = unique(Sample))
+  )
+data %>% 
+    ggplot(aes(x = Category, 
+               y = Conc_pg_hair,
+                   fill = Category, 
+                   group = Category
+                             )) +
+  geom_boxplot() +   
+        labs(title = "Final cortisol concentration per hair strand",
+           subtitle = "Excluded Yemko",
+                 x = "Person", 
+                 y = "Pg_per_hair") +
+      theme_minimal(base_size = 11)  +
+      scale_fill_manual(values = group_colors) 
+
+##### 
+##### BARPLOT 
+##### 
+
+data %>% 
+  ggplot(aes(x = Sample, y = Conc_pg_hair, fill = Category, group = Num_strands)) +
+  geom_bar(stat = "identity") +   
+        labs(title = "Final cortisol concentration per hair strand",
+           subtitle = "Excluded Yemko",
+                 x = "Person", 
+                 y = "Pg_per_hair") +
+      theme_minimal(base_size = 11)  +
+  scale_fill_manual(values = group_colors) 
 
 
+
+```
+## by weight
+
+```{r plot cort per hair2, echo = FALSE}
 data %>% 
     distinct(Sample, .keep_all = TRUE) %>%
     ggplot(aes(x = Weight_mg, 
-               y = Final_pg_mg,
+               y = Conc_pg_hair,
                    fill = Category, 
-                   group = Category 
-               )) +
-      geom_smooth(method = "lm", se = TRUE, 
-                  linewidth = 0.4, alpha = 0.09,
-                  aes(color = Category)) +
+                   group = Category
+                             )) +
       geom_text(aes(label = Sample), 
-            size = 2.5, vjust = 0, 
+            size = 2, vjust = 0, 
             hjust = -0.2, color = "gray40") +
       geom_jitter(shape = 23, size = 3, 
                   alpha = 0.7, width = 0.3) +
-      labs(title = "Plate 8 and 10. Weight and Final cortisol concentration",
-                 x = "Weight_mg", 
-                 y = "Final Cort Concentration (pg/mg)") +
-      theme_minimal(base_size = 11) 
+      labs(title = "Weight vs Final cortisol concentration per hair strand",
+                 x = "Weight (mg)", 
+                 y = "Pg_per_hair") +
+      theme_minimal(base_size = 11)  +
+      scale_fill_manual(values = group_colors) 
+  
+# exclude yemko
+data %>% 
+  filter(Category != "Yemko") %>%
+    distinct(Sample, .keep_all = TRUE) %>%
+    ggplot(aes(x = Weight_mg, 
+               y = Conc_pg_hair,
+                   fill = Category, 
+                   group = Category
+                             )) +
+      geom_smooth(method = "lm", se = TRUE, linewidth = 0.4, alpha = 0.08) +
+      geom_text(aes(label = Sample), 
+            size = 2, vjust = 0, 
+            hjust = -0.2, color = "gray40") +
+      geom_jitter(shape = 23, size = 3, 
+                  alpha = 0.7, width = 0.3) +
+      labs(title = "Weight vs Final cortisol concentration per hair strand",
+           subtitle = "Excluded Yemko",
+                 x = "Weight", 
+                 y = "Pg_per_hair") +
+      theme_minimal(base_size = 11)  +
+      scale_fill_manual(values = group_colors) 
+
 
 
 ```
 
+
+```{r, echo = FALSE}
+table_df <- data.frame(
+  Person = c("Paloma", "Shannon", "Tina", "Yemko"),
+  `1`   = c(0.27, 0.16, 0.13, 0.26),
+  `5`   = c(1.28, 0.91, 0.64, 1.10),
+  `10`  = c(2.00, 1.56, 1.25, 1.98),
+  `15`  = c(2.91, 2.28, 1.90, 2.81),
+  `20`  = c(3.80, 3.05, 2.74, 3.66),
+  `25`  = c(4.66, 3.87, 3.31, 4.71),
+  `30`  = c(5.65, 4.60, 3.90, 5.85),
+  `40`  = c(7.72, 6.04, 5.18, 7.68),
+  `50`  = c(9.42, 7.58, 6.53, 9.47),
+  `60`  = c(12.55, 8.94, 7.97, 11.61),
+  `70`  = c(14.61, 10.34, 9.14, 13.87),
+  `75`  = c(15.46, 11.15, 9.96, 15.00),
+  `80`  = c(16.41, 11.76, 10.69, 15.79),
+  `90`  = c(19.09, 13.24, 12.48, 17.87),
+  `100` = c(20.92, 15.02, 13.86, 20.12),
+  check.names = FALSE
+)
+
 ```
+
+```{r base-plot, echo = F}
+
+data$weight_by_strand <- data$Weight_mg/data$Num_strands 
+min_weightstr <- min(data$weight_by_strand[data$Category != "Std"], na.rm = TRUE)
+max_weightstr <- max(data$weight_by_strand[data$Category != "Std"], na.rm = TRUE)
+
+
+make_scatter_sem_plot <- function(data,
+                                  x_var,
+                                  y_var,
+                                  sem_var = NULL,
+                                  x_title = NULL,
+                                  y_title = NULL,
+                                  title = NULL,
+                                  subtitle = NULL,
+                                  y_limits = NULL,
+                                  x_limits = NULL,
+                                  label_var = Sample,
+                                  color_var = Category,
+                                  point_alpha = 0.7,
+                                  point_size = 2,
+                                  err_width = 0.15,
+                                  err_alpha = 0.7,
+                                  facet = NULL) {
+  stopifnot(is.data.frame(data))
+
+  # Base plot
+  p <- ggplot(
+    data,
+    aes(x = {{ x_var }}, y = {{ y_var }}, color = {{ color_var }})
+  ) +
+    geom_point(alpha = point_alpha, size = point_size) +
+    scale_color_manual(values = group_colors) +
+    geom_text(
+      aes(label = {{ label_var }}),
+      size = 2.5, vjust = 0, hjust = -0.3, color = "gray40"
+    ) +
+    
+    geom_smooth(method = "lm", se = TRUE, linewidth = 0.4, alpha = 0.08) +
+    labs(
+      title = title,
+      subtitle = subtitle,
+      x = x_title,
+      y = y_title
+    ) +
+    theme_minimal(base_size = 11) +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+  # Optional error bars (requires sem_var)
+  if (!is.null(rlang::enquo(sem_var)) && !rlang::quo_is_null(rlang::enquo(sem_var))) {
+    p <- p +
+      geom_errorbar(
+        aes(
+          ymin = {{ y_var }} - {{ sem_var }},
+          ymax = {{ y_var }} + {{ sem_var }}
+        ),
+        width = err_width, alpha = err_alpha
+      )
+  }
+
+  # Optional x limits
+  if (!is.null(y_limits)) {
+    p <- p + 
+      scale_y_continuous(limits = y_limits) 
+  }
+  if (!is.null(x_limits)) {
+    p <- p + 
+      scale_x_continuous(limits = x_limits) 
+  }
+  
+  # Optional facet
+   if (!is.null(facet)) {
+    p <- p + facet_wrap(~ Category)
+  }
+
+  return(p)
+}
+
+```
+## All plots
+```{r new figs}
+#### -------------------
+#### Cort by strand
+#### -------------------
+
+p_cort_by_100strands <- make_scatter_sem_plot(
+  data = data,
+  x_var = Num_strands,
+  y_var = Final_pg_mg_per_hair * 100,
+ # sem_var = sem_binding,
+  title = "Binding % vs weight by strand",
+  subtitle = "Picograms of cortisol per 100 strands vs num of strands",
+  x_title = "Num_strands",
+  y_title = "Final_pg_per_hair * 100",
+#  x_limits = c(min_weightstr, max_weightstr),
+  color_var = Category
+)
+
+p_cort_by_100strands 
+
+#### -------------------
+#### Binding vs Weight by strand, 
+#### -------------------
+data_avg <- data %>%
+    group_by(Sample, Category) %>%
+    summarise(
+      mean_binding = mean(Binding_perc, na.rm = TRUE),
+      sd_binding   = sd(Binding_perc, na.rm = TRUE),
+      n            = n(),
+      weight_by_strand = mean(weight_by_strand),
+      sem_binding  = sd_binding / sqrt(n),
+      mean_hair    = mean(Num_strands, na.rm = TRUE),   # averaged hair count
+      .groups = "drop"
+    )
+
+
+p_bind_weightbystrand_ave_8_10 <- make_scatter_sem_plot(
+  data = data_avg,
+  x_var = weight_by_strand,
+  y_var = mean_binding,
+  #  title = "Binding % vs weight by strand",
+  subtitle = "Plates 8 and 10. Removed outliers. ",
+  x_title = "Weight by strand",
+  y_title = "Binding percentage",
+  color_var = Category, 
+  x_limits = c(min_weightstr, max_weightstr)
+)
+
+p_bind_weightbystrand_ave_8_10
+
+#### -------------------
+#### Plate 10. Binding vs Weight by strand, 
+#### -------------------
+data_avg_plate10 <- data %>%
+    filter(Plate_num == 10) %>%
+    group_by(Sample, Category) %>%
+    summarise(
+      mean_conc_pg_mg = mean(Final_pg_mg, na.rm = TRUE),
+      mean_binding = mean(Binding_perc, na.rm = TRUE),
+      sd_binding   = sd(Binding_perc, na.rm = TRUE),
+      n            = n(),
+      weight_by_strand = mean(weight_by_strand, na.rm = TRUE),
+      sem_binding  = sd_binding / sqrt(n),
+      mean_hair    = mean(Num_strands, na.rm = TRUE),   
+      mean_weight  = mean(Weight_mg, na.rm = TRUE),
+      .groups = "drop"
+    )
+
+data_avg_plate10 <- data_avg_plate10 %>%
+  mutate(
+    weight_by_strand = if_else(
+      Category == "Std",
+      min(weight_by_strand[Category != "Std"], na.rm = TRUE) - (min(weight_by_strand, na.rm = TRUE)/10),
+      weight_by_strand
+    )
+  )
+
+p_bind_weightbystrand_ave_10 <- make_scatter_sem_plot(
+  data = data_avg_plate10,
+  x_var = weight_by_strand,
+  y_var = mean_binding,
+  title = "Binding %",
+  subtitle = "Plate10. Removed outliers",
+  x_title = "Weight by strand",
+  y_title = "Binding percentage",
+ color_var = Category,
+ y_limits = c(0,80),
+)
+
+p_bind_weightbystrand_ave_10
+
+ggsave("./docs/figure3_binding.png",
+      width = fig_width_double,
+       height = fig_height,
+       dpi = fig_dpi)
+```
+
+```{r new2}
+
+#### -------------------
+#### Plate 10. Binding vs Weight by strand, averaged, faceted
+#### -------------------
+
+data_avg_plate10_no_std <- data_avg_plate10 %>% 
+  filter(Category != "Std")
+  
+p_bind_weightbystrand_ave_10_facet <- make_scatter_sem_plot(
+  data = data_avg_plate10_no_std,
+  x_var = weight_by_strand,
+  y_var = mean_binding,
+#  title = "Binding % ",
+#  subtitle = "Plate10. Removed outliers.",
+  x_title = "Weight by strand",
+  y_title = "Binding percentage",
+  color_var = Category, 
+  facet = TRUE,
+  x_limits = c(min_weightstr, max_weightstr)
+)
+p_bind_weightbystrand_ave_10_facet 
+
+#### -------------------
+#### Plate 10. Binding vs Hair count
+#### -------------------
+
+
+p_bind_numstrands <- make_scatter_sem_plot(
+  data = data_avg_plate10,
+  x_var = mean_hair,
+  y_var = mean_binding,
+  title = "Binding %",
+  subtitle = "Plate10. Removed outliers.",
+  x_title = "Num strands",
+  y_title = "Binding percentage",
+ color_var = Category, 
+ y_limits = c(0,80)
+)
+
+
+
+p_bind_numstrands
+
+#### -------------------
+#### Plate 10. Binding vs Weight
+#### -------------------
+
+p_bind_weight <- make_scatter_sem_plot(
+  data = data_avg_plate10,
+  x_var = mean_weight,
+  y_var = mean_binding,
+#  title = "Binding % vs weight",
+#  subtitle = "Plate 10. Removed outliers. ",
+  x_title = "Mean weight (mg)",
+  y_title = "Binding percentage",
+ color_var = Category,
+ y_limits = c(0,80),
+x_limits = c(min(data_avg_plate10$mean_weight), 24)
+)
+
+p_bind_weight
+
+#### -------------------
+#### Plate 10. Final Cort vs Weight by strand
+#### -------------------
+
+p_cort_weightbystrand <- make_scatter_sem_plot(
+  data = data_avg_plate10,
+  x_var = weight_by_strand,
+  y_var = mean_conc_pg_mg,
+  title = "Final cort conc.",
+  subtitle = "Plate 10. Removed outliers.",
+  x_title = "Weight by strand",
+  y_title = "Final cortisol conc. (pg/mg)",
+ color_var = Category, 
+   y_limits = c(0,270)
+)
+
+p_cort_weightbystrand 
+
+#### -------------------
+#### Plate 10. Final Cort vs Weight by strand. Removed Yemko
+#### -------------------
+data_avg_plate10_rmY <- data_avg_plate10 %>%
+  filter(Category != "Yemko")
+
+## Exclude Yemko
+p_cort_weightbystrand_rmY <- make_scatter_sem_plot(
+  data = data_avg_plate10_rmY,
+  x_var = weight_by_strand,
+  y_var = mean_conc_pg_mg,
+  title = "Final cort conc",
+  subtitle = "Plate 10. Removed outliers and Yemko",
+  x_title = "Weight by strand",
+  y_title = "Final cortisol conc. (pg/mg)",
+ color_var = Category
+#  y_limits = c(5,27)
+)
+
+p_cort_weightbystrand_rmY 
+
+ggsave("./docs/figure3_finalcort.png",
+      width = fig_width_double,
+       height = fig_height,
+       dpi = fig_dpi )
+
+#### -------------------
+#### Plate 10. Final Cort vs Weight. Removed Yemko
+#### -------------------
+
+p_cort_weight <- make_scatter_sem_plot(
+  data = data_avg_plate10_rmY,
+  x_var = mean_weight,
+  y_var = mean_conc_pg_mg,
+  #  title = "Mean cort conc. vs weight",
+ # subtitle = "Plate10. Removed outliers. ",
+  x_title = "Weight",
+  y_title = "Final cortisol conc. (pg/mg)",
+  color_var = Category,
+  y_limits = c(5,27),
+ x_limits = c(min(data_avg_plate10_rmY$mean_weight), max(data_avg_plate10_no_std$mean_weight))
+)
+
+p_cort_weight 
+
+
+#### -------------------
+#### Plate10. Final Cort vs Hair count. Removed Yemko
+#### -------------------
+
+p_cort_hair_count <- make_scatter_sem_plot(
+  data = data_avg_plate10_rmY,
+  x_var = mean_hair,
+  y_var = mean_conc_pg_mg,
+  #  title = "Mean cort conc. vs weight",
+ # subtitle = "Plate10. Removed outliers. ",
+  x_title = "Hair count",
+  y_title = "Final cortisol conc. (pg/mg)",
+ color_var = Category,
+  y_limits = c(5,27),
+ x_limits = c(min(data_avg_plate10_no_std$mean_hair),
+              max(data_avg_plate10_no_std$mean_hair))
+) +
+  theme(legend.position = "none")
+
+p_cort_hair_count 
+
+
+```
+# Final plots
+```{r new3}
+
+### -----
+### Final plots
+
+par(mar = c(5, 6, 4, 2) + 0.1)
+( p_bind_numstrands +
+  theme(legend.position = "none",
+      plot.margin = margin(0, 10, 0, 1)) |
+p_bind_weight + 
+  theme(axis.title.y = element_blank(),
+      axis.text.y  = element_blank(),
+      axis.ticks.y = element_blank(),
+      axis.line.y = element_blank(),
+      plot.margin = margin(0, 0, 0, 1)) ) 
+
+
+( p_cort_weight +
+  theme(legend.position = "none",
+      plot.margin = margin(0, 0, 0, 1)) |
+p_cort_hair_count +
+  theme(axis.title.y = element_blank(),
+      axis.text.y  = element_blank(),
+      axis.ticks.y = element_blank(),
+      axis.line.y = element_blank(),
+      plot.margin = margin(0, 0, 0, 1)) 
+)
+
+```
+
+# Experiments
+
+```{r}
+a<-data %>% 
+  filter(Category != "Std") %>% 
+  select(Sample, Weight_mg, Num_strands, weight_by_strand, Category, Conc_pg_hair) %>% 
+  arrange(Category, Num_strands) %>%
+  mutate(
+    Sample = factor(Sample, levels = unique(Sample))
+  )
+
+ggplot(a, aes(x = Sample, 
+               y = Conc_pg_hair, fill = Category)) +
+  geom_bar(stat = "identity") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+
+```
+
+```{r slopes-count-model-plate10, echo=TRUE}
+
+### Linear model: different slopes per Category
+  # Linear model with interaction: different slopes per Category
+  fit_avg <- lm(mean_binding ~ mean_hair * Category, data = data_avg)
+  print(summary(fit_avg))
+
+```
+
+```{r slopes-count-emtrends-plate10, echo=TRUE}
+### Slopes per Category + pairwise comparisons
+
+  # Estimate slope (trend) of Binding_perc vs Num_strands for each Category
+  slopes_avg <- emtrends(fit_avg, ~ Category, var = "mean_hair")
+  print(slopes_avg)
+  
+  # Pairwise comparisons of slopes
+  print(pairs(slopes_avg))
+```
+
+```{r slopes-count-plot-slopes-plate10, echo=FALSE}
+ 
+### Plot: slope estimates with CIs
+
+  slopes_df <- as.data.frame(slopes_avg)
+  
+  p2 <- ggplot(slopes_df, aes(x = Category,
+                              y = mean_hair.trend,
+                              color = Category)) +
+    geom_point(size = 3) +
+    geom_errorbar(aes(ymin = lower.CL, ymax = upper.CL),
+                  width = 0.15) +
+    labs(
+      title = "Slope of Binding % vs Hair Count (averaged duplicates)",
+      subtitle = "One slope per individual (Plate10)",
+      x = "Category",
+      y = "Slope estimate\n(Binding % change per hair strand)"
+    ) +
+    theme_minimal(base_size = 12)
+  
+  print(p2 )
+
+
+
+```
+
+
+
+```{r echo = FALSE}
+
+
+# wflow_build()
+# wflow_publish(message = " ", files = "analysis/*", all = TRUE, republish = TRUE, update = TRUE)
+```
+
+
+
 

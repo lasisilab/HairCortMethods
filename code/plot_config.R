@@ -11,17 +11,21 @@ group_colors <- c(
   "P10-SP-expect" = "#787a7b",
   "Paloma" = "#a0cbe8",
   "P20" = "#a0cbe8",
+  "Subject1" = "#a0cbe8",
   "Subject1-Spiked" = "#42c1d9",
   "P10-SP" = "#42c1d9",
   "P20-SP" = "#4793dd",
 
   "Tina" = "#59a14f",
+  "Subject3" = "#59a14f",
   "T20" = "#59a14f",
  # "T20" = "#59a14f",
   "T10" = "#21aa4f",
+  "Subject2" = "#d37295",
   "Shannon" = "#d37295",
   "S" = "#d37295",
   "Yemko" = "#f28e2b",
+ "Subject4" = "#f28e2b",
   "Y" = "#f28e2b",
   "Spike_ref8" = "#f08210",   #
   "Spike_ref9" = "#f1a911"
