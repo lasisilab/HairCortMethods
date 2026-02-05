@@ -528,15 +528,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreead661d94ecce5409cb70b21a316cf6ac734fc2f7targetblankad661d9a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreee855e28f215fc2fe7d9c38a71f020b10f6e10330targetblanke855e28a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/lasisilab/HairCortMethods/tree/ad661d94ecce5409cb70b21a316cf6ac734fc2f7" target="_blank">ad661d9</a>
+<a href="https://github.com/lasisilab/HairCortMethods/tree/e855e28f215fc2fe7d9c38a71f020b10f6e10330" target="_blank">e855e28</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreead661d94ecce5409cb70b21a316cf6ac734fc2f7targetblankad661d9a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreee855e28f215fc2fe7d9c38a71f020b10f6e10330targetblanke855e28a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -546,7 +546,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/lasisilab/HairCortMethods/tree/ad661d94ecce5409cb70b21a316cf6ac734fc2f7" target="_blank">ad661d9</a>.
+<a href="https://github.com/lasisilab/HairCortMethods/tree/e855e28f215fc2fe7d9c38a71f020b10f6e10330" target="_blank">e855e28</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -566,16 +566,11 @@ Ignored files:
     Ignored:    .Rproj.user/
     Ignored:    analysis/.DS_Store
     Ignored:    analysis/.Rhistory
-    Ignored:    analysis/figure/
-
-Untracked files:
-    Untracked:  analysis/figure2_modified.R
 
 Unstaged changes:
     Modified:   analysis/Results1.Rmd
     Modified:   analysis/Results2.Rmd
     Modified:   analysis/Results3.Rmd
-    Modified:   code/plot_config.R
 
 </code></pre>
 <p>
@@ -620,6 +615,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/e855e28f215fc2fe7d9c38a71f020b10f6e10330/analysis/Results2.Rmd" target="_blank">e855e28</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+<td>
+updated fig 1 and 2
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/lasisilab/HairCortMethods/e855e28f215fc2fe7d9c38a71f020b10f6e10330/docs/Results2.html" target="_blank">e855e28</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+<td>
+updated fig 1 and 2
+</td>
+</tr>
 <tr>
 <td>
 html
@@ -941,85 +970,44 @@ per milligram of hair. For Tina, these morphological differences push
 the assay outside its calibrated range, even when nominal mass is held
 constant. This already indicates a limitation of weight-based input
 metrics and motivates a closer look at serial dilutions.</p>
-<pre class="r"><code># Modified Figure 2: Combined single panel
-# Distinguishes Plate 1 vs Plate 2 using shapes
-# Distinguishes individuals using colors
-
-# Combine all data and add plate/individual identifiers
-data_combined &lt;- bind_rows(
-  data7_1 %&gt;% mutate(Individual = &quot;Subject 1&quot;, Plate = &quot;Plate 7&quot;),
-  data7_2 %&gt;% mutate(Individual = &quot;Subject 2&quot;, Plate = &quot;Plate 7&quot;),
-  data8_2 %&gt;% mutate(Individual = &quot;Subject 2&quot;, Plate = &quot;Plate 8&quot;)
-)
-
-# Combine standard curves from both plates
-std_combined &lt;- bind_rows(
-  std7 %&gt;% mutate(Plate = &quot;Plate 7&quot;),
-  std8 %&gt;% mutate(Plate = &quot;Plate 8&quot;)
-)
-std_combined &lt;- std_combined %&gt;% mutate(Individual = &quot;Standard&quot;)
-
-
-# Define shapes for plates
-plate_shapes &lt;- c(
-  &quot;Plate 7&quot; = 16,  # Circle
-  &quot;Plate 8&quot; = 17   # Triangle
-)
-
-# Create the combined figure
-fig2_combined &lt;- ggplot(data_combined,
-                        aes(x = Dilution, y = Ave_binding_perc,
-                            color = Individual, shape = Plate,
-                            group = interaction(Category, Plate))) +
-  # Background aesthetics
-  block_out_low + line_low +
-  block_out_high + line_high +
-
-  # Standard curves (both plates)
-  geom_point(data = std_combined, 
-             aes(x = Dilution, y = Ave_binding_perc, shape = Plate, color = Individual),
-             size = point_size, alpha = 0.6) +
-  geom_smooth(data = std_combined,
-              aes(x = Dilution, y = Ave_binding_perc, group = Plate),
-              alpha = 0.2, linewidth = 0.4, method = &quot;loess&quot;,
-              span = 0.8, se = FALSE, linetype = &quot;dotted&quot;) +
-
-  # Main data points with error bars
-  #geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
-   #                 ymax = Ave_binding_perc + Sem_binding),
-    #            width = 0.2, linewidth = 0.5, alpha = 0.5) +
-  geom_jitter(size = 3, alpha = 0.90, width = 0.1, height = 0.5) +
-  geom_smooth(alpha = 0.5, linewidth = 0.6, method = &quot;loess&quot;,
-              span = 0.8, se = FALSE) +
-
-  # Scales and labels
-  scale_color_manual(values = group_colors, name = &quot;&quot;) +
-  scale_shape_manual(values = plate_shapes, name = &quot;Plate&quot;) +
-  scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) +
-
-  # Theme and labels
-  labs(
-    title = &quot;Figure 2: Individual variation in hair cortisol extraction&quot;,
-    x = &quot;Dilution&quot;,
-    y = &quot;Binding (%)&quot;
-  ) +
-  theme_classic(base_size = 12) +
-  theme(
-    plot.title = element_text(face = &quot;bold&quot;, size = 14, hjust = 0),
-    axis.text.x = element_text(angle = 45, hjust = 1),
-    legend.position = &quot;right&quot;,
-    legend.box = &quot;vertical&quot;,
-    legend.spacing.y = unit(0.3, &quot;cm&quot;)
-  )
-
-# Display the plot
-fig2_combined</code></pre>
 <p><img src="figure/Results2.Rmd/unnamed-chunk-1-1.png" width="672" style="display: block; margin: auto;" /></p>
-<pre class="r"><code># Save the figure
-ggsave(&quot;./docs/figure2_combined.png&quot;,
-      width = 8,
-      height = 6,
-      dpi = 300)</code></pre>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-1-1">
+Past versions of unnamed-chunk-1-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-1-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/e855e28f215fc2fe7d9c38a71f020b10f6e10330/docs/figure/Results2.Rmd/unnamed-chunk-1-1.png" target="_blank">e855e28</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <p><img src="figure/Results2.Rmd/fig2a_plate7-1.png" width="672" style="display: block; margin: auto;" /></p>
 <p>
 <button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-fig2a_plate7-1">

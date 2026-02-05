@@ -81,7 +81,16 @@ results$Sample <- factor(results$Sample, levels = unique(results$Sample))
 data <- results %>% 
   filter(Plate_num == 8 | Plate_num == 10) %>%
   filter(Subcategory == "HairCount" | Category == "Std") %>%
-  filter(Sample != "P400", Sample != "T100C", Sample != "T100D")
+  filter(Sample != "P400", Sample != "T100C", Sample != "T100D") %>%
+  mutate(
+    Category = case_when(
+      Category == "Paloma" ~ "Subject 1",
+      Category == "Shannon"       ~ "Subject 2",
+      Category == "Tina"  ~ "Subject 3",
+      Category == "Yemko"          ~ "Subject 4",
+       Category == "Std"          ~ "Standard",
+      TRUE ~ Category
+    ))
 
 data$weight_by_strand <- data$Weight_mg/data$Num_strands 
 min_weightstr <- min(data$weight_by_strand[data$Category != "Std"], na.rm = TRUE)
@@ -107,7 +116,7 @@ data_ave <- data_ave %>%
     Group = str_extract(Sample, "^[A-Za-z]+"),
     Num   = as.numeric(str_extract(Sample, "\\d+")),
     BaseSample = str_extract(Sample, "^[A-Za-z]+\\d+"),
-    Group = factor(Group, levels = c("P", "T", "S", "Y", "st"))
+    Group = factor(Group, levels = c("Paloma", "Tina", "Shannon", "Yemko", "Std"))
   )
 
 # Create sample ordering
@@ -118,7 +127,7 @@ sample_order <- data_ave %>%
     Num   = first(Num)
   ) %>%
   ungroup() %>%
-  mutate(Group = factor(Group, levels = c("T", "P", "S", "Y", "st"))) %>%
+  mutate(Group = factor(Group, levels = c("Paloma", "Tina", "Shannon", "Yemko", "Std"))) %>%
   arrange(Group, Num) %>%
   pull(BaseSample)
 
@@ -133,12 +142,12 @@ Average binding percentage across replicates for all samples, showing variabilit
 ggplot(data_ave, aes(x = BaseSample, y = Ave_binding_perc, 
                      color = Category, shape = Plate)) +
   annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
-           alpha = 0.2, fill = "gray70") +
+           alpha = 0.15, fill = "gray70") +
   annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
-           alpha = 0.2, fill = "gray70") +
+           alpha = 0.15, fill = "gray70") +
   geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
                     ymax = Ave_binding_perc + Sem_binding),
-                width = 0.2, linewidth = 0.5, color = "gray40", alpha = 0.5) +
+                width = 0.2, linewidth = 0.5, color = "gray40", alpha = 0.15) +
   geom_point(size = 2.6) +
   geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
   geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
@@ -165,10 +174,10 @@ p1 <- data_hc %>%
              fill = Category, 
              color = Category,
              group = Category)) +
-  geom_smooth(method = "lm", se = TRUE, linewidth = 0.4, alpha = 0.09) +
+  geom_smooth(method = "lm", se = TRUE, linewidth = 0.4, alpha = 0.15) +
   geom_text(aes(label = Sample), size = 2.5, vjust = 0, 
             hjust = -0.2, color = "gray40") +
-  geom_jitter(shape = 23, size = 3, alpha = 0.7, width = 0.3) +
+  geom_jitter(shape = 23, size = 3, alpha = 0.15, width = 0.3) +
   labs(title = "Plates 8 & 10: Hair Count vs Weight",
        x = "Hair count (strands)", 
        y = "Weight (mg)") +
@@ -185,7 +194,7 @@ p2 <- data_hc %>%
              fill = Category, 
              color = Category,
              group = Category)) +
-  geom_smooth(method = "lm", se = TRUE, linewidth = 0.4, alpha = 0.09) +
+  geom_smooth(method = "lm", se = TRUE, linewidth = 0.4, alpha = 0.15) +
   geom_text(aes(label = Sample), size = 2.5, vjust = 0, 
             hjust = -0.2, color = "gray40") +
   geom_jitter(shape = 23, size = 3, alpha = 0.7, width = 0.3) +
@@ -250,7 +259,8 @@ ggplot(melted, aes(Var1, Var2, fill = value)) +
 ```{r prepare-plate10-data, echo=FALSE}
 # Prepare averaged data for Plate 10
 data_hc_plate10 <- data %>%
-  filter(Plate_num == 10, Subcategory == "HairCount")
+  filter(plate == "Test10") 
+
 
 data_avg_plate10 <- data_hc_plate10 %>%
   group_by(Sample) %>%
@@ -263,6 +273,8 @@ data_avg_plate10 <- data_hc_plate10 %>%
     Category = first(Category)
   ) %>%
   mutate(sem_binding = sd_binding / sqrt(n))
+
+
 
 # Remove standards and outliers
 data_avg_plate10_no_std <- data_avg_plate10 %>%
@@ -317,17 +329,20 @@ Using linear regression to model the relationship between sample metrics and bin
 
 ```{r binding-comparisons-linear, echo=FALSE, fig.width=10, fig.height=8}
 p_bind_weight <- make_scatter_sem_plot(
-  data = data_avg_plate10_no_std,
+  data = data_avg_plate10,
   x_var = mean_weight,
   y_var = mean_binding,
   x_title = "Sample mass (mg)",
   y_title = "Binding percentage",
   color_var = Category,
-  y_limits = c(0, 85),
+  y_limits = c(0, 90),
   method = "lm",
   subtitle = "Shaded regions indicate limits of detection (>80% and <20%)"
-)
+) +   # Background aesthetics
+  block_out_low + line_low +
+  block_out_high + line_high 
 
+p_bind_weight
 p_bind_numstrands <- make_scatter_sem_plot(
   data = data_avg_plate10_no_std,
   x_var = mean_hair,
@@ -335,12 +350,14 @@ p_bind_numstrands <- make_scatter_sem_plot(
   x_title = "Hair count (strands)",
   y_title = "Binding percentage",
   color_var = Category,
-  y_limits = c(0, 85),
+  y_limits = c(0, 90),
   method = "lm",
   x_limits = c(min(data_avg_plate10_no_std$mean_hair),
-              max(data_avg_plate10_no_std$mean_hair) + 8),
-  subtitle = "Shaded regions indicate limits of detection (>80% and <20%)"
-)
+              max(data_avg_plate10_no_std$mean_hair) + 7.4)
+) +   # Background aesthetics
+  block_out_low + line_low +
+  block_out_high + line_high 
+
 
 # Combined plot
 (p_bind_weight + block_out_low + block_out_high +
@@ -350,7 +367,7 @@ p_bind_numstrands <- make_scatter_sem_plot(
          axis.text.y  = element_blank(),
          axis.ticks.y = element_blank(),
          axis.line.y = element_blank(),
-         plot.margin = margin(0, 0, 0, 1))) +
+         plot.margin = margin(0, 0, 0, 0))) +
   plot_annotation(title = "Binding % vs Sample Metrics (Plate 10)")
       #            subtitle = "Linear fit shows clearer trends with strand count")
 ```
@@ -378,7 +395,7 @@ data_avg_plate10_conc <- data_plate10_conc %>%
   mutate(sem_conc = sd_conc / sqrt(n))
 
 data_avg_plate10_conc_rmY <- data_avg_plate10_conc %>%
-  filter(Category != "Yemko")
+  filter(Category != "Subject 4")
 ```
 
 ```{r cortisol-comparisons, echo=FALSE, fig.width=10, fig.height=8}
@@ -393,7 +410,7 @@ p_cort_weight <- make_scatter_sem_plot(
   y_limits = c(5, 27),
   method = "lm",
  x_limits = c(min(data_avg_plate10_conc_rmY$mean_weight),
-              max(data_avg_plate10_conc_rmY$mean_weight) + 3)
+              max(data_avg_plate10_conc_rmY$mean_weight) + 2)
 )
 
 p_cort_hair_count <- make_scatter_sem_plot(
@@ -407,7 +424,7 @@ p_cort_hair_count <- make_scatter_sem_plot(
   y_limits = c(5, 27),
   method = "lm",
  x_limits = c(min(data_avg_plate10_conc_rmY$mean_hair),
-              max(data_avg_plate10_conc_rmY$mean_hair) + 8)
+              max(data_avg_plate10_conc_rmY$mean_hair) + 7)
 )
 
 (p_cort_weight +
@@ -466,6 +483,10 @@ p_bind_numstrands_loess <- make_scatter_sem_plot(
 To formally test whether hair count is a better predictor of cortisol than weight, we fit linear models relating binding percentage to each metric within individuals.
 
 ```{r statistical-models, echo=TRUE}
+data_avg_plate10_no_std <- data_avg_plate10 %>% 
+  filter(Category != "Standard") 
+data_avg_plate10_no_std$Category <- factor(data_avg_plate10_no_std$Category, levels = unique(data_avg_plate10_no_std$Category))
+
 # Linear model with interaction: different slopes per Category
 fit_avg <- lm(mean_binding ~ mean_hair * Category, data = data_avg_plate10_no_std)
 summary(fit_avg)
@@ -487,7 +508,7 @@ ggplot(slopes_df, aes(x = Category, y = mean_hair.trend, color = Category)) +
   labs(title = "Slope of Binding % vs Hair Count",
        subtitle = "One slope per individual (Plate 10)",
        x = "Category",
-       y = "Slope estimate\n(Binding % change per hair strand)") +
+       y = "Slope estimate\n(Binding % change)") +
   scale_color_manual(values = group_colors) +
   theme_minimal(base_size = 12)
 ```
@@ -498,7 +519,7 @@ Examining the weight-per-strand ratio across samples to understand morphological
 
 ```{r weight-per-strand, echo=FALSE, fig.width=10, fig.height=5}
 a <- data %>% 
-  filter(Category != "Std") %>% 
+  filter(Category != "Standard") %>% 
   select(Sample, Weight_mg, Num_strands, weight_by_strand, Category) %>% 
   arrange(Category, Num_strands) %>%
   mutate(Sample = factor(Sample, levels = unique(Sample)))
@@ -678,7 +699,7 @@ Question: Which standardization method gives you the most reliable estimate of c
 # Calculate cortisol per unit for each method
 
 # Method 1: Cortisol per mg
-data_comparison <- data_avg_plate10_no_std %>%
+data_comparison <- data_avg_plate10_conc %>%
   mutate(
     cortisol_per_mg = mean_conc / mean_weight,
     cortisol_per_strand = mean_conc / mean_hair
@@ -724,7 +745,7 @@ This is what you're trying to measure!
 # If you measure the same person multiple times, how variable are the results?
 # Lower CV = better
 
-precision_comparison <- data_avg_plate10_no_std %>%
+precision_comparison <- data_avg_plate10_conc %>%
   group_by(Category) %>%
   summarise(
     # Cortisol per unit calculations
@@ -753,8 +774,8 @@ calc_cohens_d <- function(group1, group2) {
 }
 
 # Compare P vs T using both methods
-P_data <- data_comparison %>% filter(Category == "P")
-T_data <- data_comparison %>% filter(Category == "T")
+P_data <- data_comparison %>% filter(Category == "Subject 1")
+T_data <- data_comparison %>% filter(Category == "Subject 3")
 
 d_per_mg <- calc_cohens_d(P_data$cortisol_per_mg, T_data$cortisol_per_mg)
 d_per_strand <- calc_cohens_d(P_data$cortisol_per_strand, T_data$cortisol_per_strand)
@@ -792,7 +813,7 @@ data_comparison %>%
                          "Cortisol per mg", 
                          "Cortisol per strand")) %>%
   ggplot(aes(x = Category, y = Cortisol_concentration, color = Category)) +
-  geom_jitter(width = 0.2, size = 3, alpha = 0.7) +
+  geom_jitter(width = 0.2, size = 3, alpha = 0.15) +
   stat_summary(fun = mean, geom = "crossbar", width = 0.5, color = "black") +
   stat_summary(fun.data = mean_se, geom = "errorbar", width = 0.3, color = "black") +
   facet_wrap(~ Method, scales = "free_y") +

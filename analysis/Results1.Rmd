@@ -27,7 +27,7 @@ editor_options:
   chunk_output_type: console
 ---
 
-```{r setup, include=FALSE}
+```{r setup, include=FALSE, echo = FALSE}
 # Global chunk options
 knitr::opts_chunk$set(
   echo = TRUE,
@@ -172,7 +172,7 @@ fake_spike <- data.frame(
 )
 
 ref1 <- bind_rows(true_10mg8, fake_spike)
-ref1
+
 # Row 2 references: 10 mg + actual spike from plate 8
 true_spike8 <- data_ave %>%
   filter(Category == "Spike_ref8") %>%
@@ -223,7 +223,7 @@ dat_expected <- data_ave %>%
 
 
 # Manually set expected values based on theoretical calculations
-dat_expected$Ave_binding_perc <- c(30, 42, 50, 58, 68, 72)
+dat_expected$Ave_binding_perc <- c(30, 42, 52, 60, 68, 72)
 dat_expected$Category <- "Expected"
 
 dat_row1 <-rbind(dat_expected, std_curve_plate8)

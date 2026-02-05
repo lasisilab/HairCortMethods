@@ -60,10 +60,10 @@ group_linetypes <- c(
 )
 
 # Size definitions ----
-point_size <- 2.2
+point_size <- 3
 line_width <- 1
 error_bar_width <- 0.2
-
+alpha_set <- 0.15
 
 # Out of curve blocks ----
 block_out_low <-

@@ -373,7 +373,7 @@ div.tocify {
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
 <span class="glyphicon glyphicon-list" aria-hidden="true"></span>
-workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
+workflowr <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span>
 </button>
 </p>
@@ -384,8 +384,8 @@ aria-hidden="true"></span>
 </li>
 <li>
 <a data-toggle="tab" href="#checks"> Checks <span
-class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> </a>
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
+</a>
 </li>
 <li>
 <a data-toggle="tab" href="#versions">Past versions</a>
@@ -394,13 +394,13 @@ aria-hidden="true"></span> </a>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-02-04
+<strong>Last updated:</strong> 2026-02-05
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 7
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 1
+aria-hidden="true"></span> 0
 </p>
 <p>
 <strong>Knit directory:</strong> <code>HairCortMethods/</code> <span
@@ -423,21 +423,18 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
-<span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
-changes </a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
+</a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguncommittedchanges"
+<div id="strongRMarkdownfilestronguptodate"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>The R Markdown file has unstaged changes. To know which version of
-the R Markdown file created these results, you’ll want to first commit
-it to the Git repo. If you’re still working on the analysis, you can
-ignore this warning. When you’re finished, you can run
-<code>wflow_publish</code> to commit the R Markdown file and build the
-HTML.</p>
+<p>Great! Since the R Markdown file has been committed to the Git
+repository, you know the exact version of the code that produced these
+results.</p>
 </div>
 </div>
 </div>
@@ -528,15 +525,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree5244677b1606b72c819872e74e257c2f065b5c34targetblank5244677a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreee855e28f215fc2fe7d9c38a71f020b10f6e10330targetblanke855e28a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/lasisilab/HairCortMethods/tree/5244677b1606b72c819872e74e257c2f065b5c34" target="_blank">5244677</a>
+<a href="https://github.com/lasisilab/HairCortMethods/tree/e855e28f215fc2fe7d9c38a71f020b10f6e10330" target="_blank">e855e28</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree5244677b1606b72c819872e74e257c2f065b5c34targetblank5244677a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreee855e28f215fc2fe7d9c38a71f020b10f6e10330targetblanke855e28a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -546,7 +543,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/lasisilab/HairCortMethods/tree/5244677b1606b72c819872e74e257c2f065b5c34" target="_blank">5244677</a>.
+<a href="https://github.com/lasisilab/HairCortMethods/tree/e855e28f215fc2fe7d9c38a71f020b10f6e10330" target="_blank">e855e28</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -565,14 +562,14 @@ Ignored files:
     Ignored:    .Rhistory
     Ignored:    .Rproj.user/
     Ignored:    analysis/.DS_Store
-
-Untracked files:
-    Untracked:  analysis/Results3_reorganized.Rmd
+    Ignored:    analysis/.Rhistory
 
 Unstaged changes:
+    Modified:   analysis/Results1.Rmd
+    Modified:   analysis/Results2.Rmd
     Modified:   analysis/Results3.Rmd
-    Modified:   analysis/Results4_temp.Rmd
     Modified:   code/plot_config.R
+    Modified:   data/Merged_ELISA_results_ALLPLATES.csv
 
 </code></pre>
 <p>
@@ -617,6 +614,57 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/b5593af547a9eaf90a2f0126d33d0c1fac7cc65a/analysis/Results4_temp.Rmd" target="_blank">b5593af</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+<td>
+fig4-normalization
+</td>
+</tr>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/analysis/Results4_temp.Rmd" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+<td>
+reorganized results3
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/lasisilab/HairCortMethods/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/Results4_temp.html" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+<td>
+reorganized results3
+</td>
+</tr>
 <tr>
 <td>
 html
@@ -778,9 +826,237 @@ data$Final_pg_mg_per_hair &lt;-
      (data$Conc_pg_hair / data$Weight_mg) *            # A / B *
      data$Extraction_ratio *         # C / D *
      data$Reconst_buffer_ml          # E </code></pre>
-<p><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair-1.png" width="672" style="display: block; margin: auto;" /><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair-2.png" width="672" style="display: block; margin: auto;" /><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair-3.png" width="672" style="display: block; margin: auto;" /><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair-4.png" width="672" style="display: block; margin: auto;" />
-## by weight</p>
-<p><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair2-1.png" width="672" style="display: block; margin: auto;" /><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair2-2.png" width="672" style="display: block; margin: auto;" /></p>
+<p><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-no-spaces-plot-cort-per-hair-1">
+Past versions of "plot cort per hair-1.png"
+</button>
+</p>
+<div id="fig-no-spaces-plot-cort-per-hair-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/plot cort per hair-1.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair-2.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-no-spaces-plot-cort-per-hair-2">
+Past versions of "plot cort per hair-2.png"
+</button>
+</p>
+<div id="fig-no-spaces-plot-cort-per-hair-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/plot cort per hair-2.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair-3.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-no-spaces-plot-cort-per-hair-3">
+Past versions of "plot cort per hair-3.png"
+</button>
+</p>
+<div id="fig-no-spaces-plot-cort-per-hair-3" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/plot cort per hair-3.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair-4.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-no-spaces-plot-cort-per-hair-4">
+Past versions of "plot cort per hair-4.png"
+</button>
+</p>
+<div id="fig-no-spaces-plot-cort-per-hair-4" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/plot cort per hair-4.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="by-weight" class="section level2">
+<h2>by weight</h2>
+<p><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair2-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-no-spaces-plot-cort-per-hair2-1">
+Past versions of "plot cort per hair2-1.png"
+</button>
+</p>
+<div id="fig-no-spaces-plot-cort-per-hair2-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/plot cort per hair2-1.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><img src="figure/Results4_temp.Rmd/plot%20cort%20per%20hair2-2.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-no-spaces-plot-cort-per-hair2-2">
+Past versions of "plot cort per hair2-2.png"
+</button>
+</p>
+<div id="fig-no-spaces-plot-cort-per-hair2-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/plot cort per hair2-2.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
 <div id="all-plots" class="section level2">
 <h2>All plots</h2>
 <pre class="r"><code>#### -------------------
@@ -802,6 +1078,43 @@ p_cort_by_100strands &lt;- make_scatter_sem_plot(
 
 p_cort_by_100strands </code></pre>
 <p><img src="figure/Results4_temp.Rmd/new%20figs-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-no-spaces-new-figs-1">
+Past versions of "new figs-1.png"
+</button>
+</p>
+<div id="fig-no-spaces-new-figs-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/new figs-1.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>#### -------------------
 #### Binding vs Weight by strand, 
 #### -------------------
@@ -832,6 +1145,43 @@ p_bind_weightbystrand_ave_8_10 &lt;- make_scatter_sem_plot(
 
 p_bind_weightbystrand_ave_8_10</code></pre>
 <p><img src="figure/Results4_temp.Rmd/new%20figs-2.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-no-spaces-new-figs-2">
+Past versions of "new figs-2.png"
+</button>
+</p>
+<div id="fig-no-spaces-new-figs-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/new figs-2.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>#### -------------------
 #### Plate 10. Binding vs Weight by strand, 
 #### -------------------
@@ -873,6 +1223,43 @@ p_bind_weightbystrand_ave_10 &lt;- make_scatter_sem_plot(
 
 p_bind_weightbystrand_ave_10</code></pre>
 <p><img src="figure/Results4_temp.Rmd/new%20figs-3.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-no-spaces-new-figs-3">
+Past versions of "new figs-3.png"
+</button>
+</p>
+<div id="fig-no-spaces-new-figs-3" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/new figs-3.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>ggsave(&quot;./docs/figure3_binding.png&quot;,
       width = fig_width_double,
        height = fig_height,
@@ -898,6 +1285,43 @@ p_bind_weightbystrand_ave_10_facet &lt;- make_scatter_sem_plot(
 )
 p_bind_weightbystrand_ave_10_facet </code></pre>
 <p><img src="figure/Results4_temp.Rmd/new2-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-new2-1">
+Past versions of new2-1.png
+</button>
+</p>
+<div id="fig-new2-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/new2-1.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>#### -------------------
 #### Plate 10. Binding vs Hair count
 #### -------------------
@@ -919,6 +1343,43 @@ p_bind_numstrands &lt;- make_scatter_sem_plot(
 
 p_bind_numstrands</code></pre>
 <p><img src="figure/Results4_temp.Rmd/new2-2.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-new2-2">
+Past versions of new2-2.png
+</button>
+</p>
+<div id="fig-new2-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/new2-2.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>#### -------------------
 #### Plate 10. Binding vs Weight
 #### -------------------
@@ -938,6 +1399,43 @@ x_limits = c(min(data_avg_plate10$mean_weight), 24)
 
 p_bind_weight</code></pre>
 <p><img src="figure/Results4_temp.Rmd/new2-3.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-new2-3">
+Past versions of new2-3.png
+</button>
+</p>
+<div id="fig-new2-3" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/new2-3.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>#### -------------------
 #### Plate 10. Final Cort vs Weight by strand
 #### -------------------
@@ -956,6 +1454,43 @@ p_cort_weightbystrand &lt;- make_scatter_sem_plot(
 
 p_cort_weightbystrand </code></pre>
 <p><img src="figure/Results4_temp.Rmd/new2-4.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-new2-4">
+Past versions of new2-4.png
+</button>
+</p>
+<div id="fig-new2-4" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/new2-4.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>#### -------------------
 #### Plate 10. Final Cort vs Weight by strand. Removed Yemko
 #### -------------------
@@ -977,6 +1512,43 @@ p_cort_weightbystrand_rmY &lt;- make_scatter_sem_plot(
 
 p_cort_weightbystrand_rmY </code></pre>
 <p><img src="figure/Results4_temp.Rmd/new2-5.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-new2-5">
+Past versions of new2-5.png
+</button>
+</p>
+<div id="fig-new2-5" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/new2-5.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>ggsave(&quot;./docs/figure3_finalcort.png&quot;,
       width = fig_width_double,
        height = fig_height,
@@ -1001,6 +1573,43 @@ p_cort_weight &lt;- make_scatter_sem_plot(
 
 p_cort_weight </code></pre>
 <p><img src="figure/Results4_temp.Rmd/new2-6.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-new2-6">
+Past versions of new2-6.png
+</button>
+</p>
+<div id="fig-new2-6" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/new2-6.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>#### -------------------
 #### Plate10. Final Cort vs Hair count. Removed Yemko
 #### -------------------
@@ -1021,8 +1630,48 @@ p_cort_hair_count &lt;- make_scatter_sem_plot(
   theme(legend.position = &quot;none&quot;)
 
 p_cort_hair_count </code></pre>
-<p><img src="figure/Results4_temp.Rmd/new2-7.png" width="672" style="display: block; margin: auto;" />
-# Final plots</p>
+<p><img src="figure/Results4_temp.Rmd/new2-7.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-new2-7">
+Past versions of new2-7.png
+</button>
+</p>
+<div id="fig-new2-7" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/new2-7.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div id="final-plots" class="section level1">
+<h1>Final plots</h1>
 <pre class="r"><code>### -----
 ### Final plots
 
@@ -1037,6 +1686,43 @@ p_bind_weight +
       axis.line.y = element_blank(),
       plot.margin = margin(0, 0, 0, 1)) ) </code></pre>
 <p><img src="figure/Results4_temp.Rmd/new3-1.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-new3-1">
+Past versions of new3-1.png
+</button>
+</p>
+<div id="fig-new3-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/new3-1.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>( p_cort_weight +
   theme(legend.position = &quot;none&quot;,
       plot.margin = margin(0, 0, 0, 1)) |
@@ -1048,70 +1734,874 @@ p_cort_hair_count +
       plot.margin = margin(0, 0, 0, 1)) 
 )</code></pre>
 <p><img src="figure/Results4_temp.Rmd/new3-2.png" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-new3-2">
+Past versions of new3-2.png
+</button>
+</p>
+<div id="fig-new3-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results4_temp.Rmd/new3-2.png" target="_blank">8b663dd</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-04
+</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-<div id="experiments" class="section level1">
-<h1>Experiments</h1>
-<pre class="r"><code>a&lt;-data %&gt;% 
-  filter(Category != &quot;Std&quot;) %&gt;% 
-  select(Sample, Weight_mg, Num_strands, weight_by_strand, Category, Conc_pg_hair) %&gt;% 
-  arrange(Category, Num_strands) %&gt;%
+</div>
+<div id="edit-calculating-final-cortisol-concentration"
+class="section level1">
+<h1>EDIT: Calculating final cortisol concentration</h1>
+<pre class="r"><code># Step 1: Plate reader output
+# Conc_pg_ml = 15.5  # pg/ml in the ELISA well (from standard curve)
+
+# Step 2: Account for any dilution before plating (if applicable)
+# dilution_factor = 1  # Change if you diluted your reconstituted extract
+# Conc_in_reconstituted_extract = Conc_pg_ml × dilution_factor
+
+# Step 3: Calculate total cortisol in the reconstituted extract
+# reconst_volume = 0.22  # ml (220 µL)
+# Total_in_reconstituted_extract = Conc_in_reconstituted_extract × reconst_volume  # total pg
+
+# Step 4: Correct for methanol recovery (only got 1 ml out of 1.4 ml)
+# Total_cortisol_extracted = Total_in_reconstituted_extract × 1.4  # total pg extracted
+
+# Step 5: Normalize to hair amount - TWO OPTIONS:
+
+## Option A: Per mg of hair (current method)
+# Final_cortisol_per_mg = Total_cortisol_extracted / Weight_mg
+
+## Option B: Per strand of hair (alternative method)  
+# Final_cortisol_per_strand = Total_cortisol_extracted / Num_strands
+
+
+data &lt;- data %&gt;%
   mutate(
-    Sample = factor(Sample, levels = unique(Sample))
+    # Total cortisol extracted (same for both methods)
+    Total_cortisol_pg = Ave_conc_pg_ml * Reconst_buffer_ml * Extraction_ratio,
+    
+    # Method 1: Standardize by weight (what you currently do)
+    Cortisol_per_mg = Total_cortisol_pg / Weight_mg,
+    
+    # Method 2: Standardize by strand count (alternative)
+    Cortisol_per_strand = Total_cortisol_pg / Num_strands
+  )</code></pre>
+<div id="comparing-precision" class="section level2">
+<h2>Comparing precision</h2>
+<pre class="r"><code># 2. WITHIN-SUBJECT PRECISION (Which method is more repeatable?)
+# ============================================================================
+
+precision_comparison &lt;- data %&gt;%
+  group_by(Category) %&gt;%
+  summarise(
+    # Weight-based standardization
+    Mean_per_mg = mean(Cortisol_per_mg),
+    SD_per_mg = sd(Cortisol_per_mg),
+    CV_per_mg = (SD_per_mg / Mean_per_mg) * 100,
+    
+    # Strand-based standardization
+    Mean_per_strand = mean(Cortisol_per_strand),
+    SD_per_strand = sd(Cortisol_per_strand),
+    CV_per_strand = (SD_per_strand / Mean_per_strand) * 100,
+    
+    # Which is better?
+    Better_precision = ifelse(CV_per_strand &lt; CV_per_mg, 
+                              &quot;Strand Count&quot;, &quot;Weight&quot;)
+  ) %&gt;%
+  arrange(Category)
+
+print(&quot;=== WITHIN-SUBJECT PRECISION ===&quot;)</code></pre>
+<pre><code>[1] &quot;=== WITHIN-SUBJECT PRECISION ===&quot;</code></pre>
+<pre class="r"><code>print(&quot;Lower CV = better precision (less technical noise)&quot;)</code></pre>
+<pre><code>[1] &quot;Lower CV = better precision (less technical noise)&quot;</code></pre>
+<pre class="r"><code>print(precision_comparison)</code></pre>
+<pre><code># A tibble: 3 × 8
+  Category Mean_per_mg SD_per_mg CV_per_mg Mean_per_strand SD_per_strand
+  &lt;fct&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;           &lt;dbl&gt;         &lt;dbl&gt;
+1 Paloma          9.49      2.52      26.5            1.72         0.370
+2 Shannon        13.6       2.33      17.1            2.16         0.284
+3 Tina           20.5       3.17      15.4            2.57         0.683
+# ℹ 2 more variables: CV_per_strand &lt;dbl&gt;, Better_precision &lt;chr&gt;</code></pre>
+</div>
+<div id="between-subject-discrimination" class="section level2">
+<h2>Between-subject discrimination</h2>
+<pre class="r"><code># 3. BETWEEN-SUBJECT DISCRIMINATION (Which method shows clearer differences?)
+# ============================================================================
+
+# Calculate effect sizes (Cohen&#39;s d) for pairwise comparisons
+calc_cohens_d &lt;- function(group1, group2) {
+  pooled_sd &lt;- sqrt((var(group1) + var(group2)) / 2)
+  d &lt;- (mean(group1) - mean(group2)) / pooled_sd
+  return(abs(d))  # Use absolute value for comparison
+}
+
+# Example: Compare P vs T (adjust categories as needed)
+if(&quot;P&quot; %in% data$Category &amp;&amp; &quot;T&quot; %in% data$Category) {
+  P_data &lt;- data %&gt;% filter(Category == &quot;P&quot;)
+  T_data &lt;- data %&gt;% filter(Category == &quot;T&quot;)
+  
+  d_per_mg &lt;- calc_cohens_d(P_data$Cortisol_per_mg, T_data$Cortisol_per_mg)
+  d_per_strand &lt;- calc_cohens_d(P_data$Cortisol_per_strand, T_data$Cortisol_per_strand)
+  
+  cat(&quot;\n=== BETWEEN-SUBJECT DISCRIMINATION (P vs T) ===\n&quot;)
+  cat(&quot;Cohen&#39;s d using weight:       &quot;, round(d_per_mg, 2), &quot;\n&quot;)
+  cat(&quot;Cohen&#39;s d using strand count: &quot;, round(d_per_strand, 2), &quot;\n&quot;)
+  cat(&quot;\nLarger d = better separation\n&quot;)
+  cat(&quot;d &gt; 0.8 = large effect, d &gt; 0.5 = medium, d &gt; 0.2 = small\n&quot;)
+  cat(&quot;\nBetter method for P vs T: &quot;, 
+      ifelse(d_per_strand &gt; d_per_mg, &quot;Strand Count&quot;, &quot;Weight&quot;), &quot;\n&quot;)
+}
+
+
+# 4. SIGNAL-TO-NOISE RATIO
+# ============================================================================
+
+# Between-subject variation / Within-subject variation
+# Higher = better ability to detect biological differences
+
+between_subject_var_mg &lt;- var(precision_comparison$Mean_per_mg)
+within_subject_var_mg &lt;- mean(precision_comparison$SD_per_mg^2)
+snr_mg &lt;- between_subject_var_mg / within_subject_var_mg
+
+between_subject_var_strand &lt;- var(precision_comparison$Mean_per_strand)
+within_subject_var_strand &lt;- mean(precision_comparison$SD_per_strand^2)
+snr_strand &lt;- between_subject_var_strand / within_subject_var_strand
+
+cat(&quot;\n=== SIGNAL-TO-NOISE RATIO ===\n&quot;)</code></pre>
+<pre><code>
+=== SIGNAL-TO-NOISE RATIO ===</code></pre>
+<pre class="r"><code>cat(&quot;SNR using weight:       &quot;, round(snr_mg, 2), &quot;\n&quot;)</code></pre>
+<pre><code>SNR using weight:        4.29 </code></pre>
+<pre class="r"><code>cat(&quot;SNR using strand count: &quot;, round(snr_strand, 2), &quot;\n&quot;)</code></pre>
+<pre><code>SNR using strand count:  0.81 </code></pre>
+<pre class="r"><code>cat(&quot;Higher = better\n&quot;)</code></pre>
+<pre><code>Higher = better</code></pre>
+<pre class="r"><code>cat(&quot;\nBetter method: &quot;, 
+    ifelse(snr_strand &gt; snr_mg, &quot;Strand Count&quot;, &quot;Weight&quot;), &quot;\n&quot;)</code></pre>
+<pre><code>
+Better method:  Weight </code></pre>
+<pre class="r"><code># 5. VISUALIZATION: FINAL CORTISOL CONCENTRATIONS
+# ============================================================================
+
+# Reshape data for plotting
+plot_data &lt;- data %&gt;%
+  select(Category, Sample, Cortisol_per_mg, Cortisol_per_strand) %&gt;%
+  pivot_longer(cols = c(Cortisol_per_mg, Cortisol_per_strand),
+               names_to = &quot;Method&quot;,
+               values_to = &quot;Cortisol_concentration&quot;) %&gt;%
+  mutate(Method = case_when(
+    Method == &quot;Cortisol_per_mg&quot; ~ &quot;Cortisol per mg&quot;,
+    Method == &quot;Cortisol_per_strand&quot; ~ &quot;Cortisol per strand&quot;
+  ))
+
+# Main comparison plot
+p_comparison &lt;- ggplot(plot_data, 
+                       aes(x = Category, y = Cortisol_concentration, 
+                           color = Category)) +
+  geom_jitter(width = 0.2, size = 3, alpha = 0.6) +
+  stat_summary(fun = mean, geom = &quot;crossbar&quot;, 
+               width = 0.5, color = &quot;black&quot;, linewidth = 0.8) +
+  stat_summary(fun.data = mean_se, geom = &quot;errorbar&quot;, 
+               width = 0.3, color = &quot;black&quot;, linewidth = 0.8) +
+  facet_wrap(~ Method, scales = &quot;free_y&quot;) +
+  scale_color_manual(values = group_colors) +
+  labs(title = &quot;Final Cortisol Concentrations: Weight vs Strand Count Standardization&quot;,
+       subtitle = &quot;Crossbars = mean, error bars = SE. Better method shows clearer separation + tighter error bars&quot;,
+       x = &quot;Subject&quot;,
+       y = &quot;Cortisol concentration (pg per unit)&quot;) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = &quot;bottom&quot;,
+        panel.grid.minor = element_blank())
+
+print(p_comparison)</code></pre>
+<p><img src="figure/Results4_temp.Rmd/unnamed-chunk-7-1.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># 6. SIDE-BY-SIDE COMPARISON: PRECISION (CV) BY SUBJECT
+# ============================================================================
+
+cv_plot_data &lt;- precision_comparison %&gt;%
+  select(Category, CV_per_mg, CV_per_strand) %&gt;%
+  pivot_longer(cols = c(CV_per_mg, CV_per_strand),
+               names_to = &quot;Method&quot;,
+               values_to = &quot;CV&quot;) %&gt;%
+  mutate(Method = case_when(
+    Method == &quot;CV_per_mg&quot; ~ &quot;Weight&quot;,
+    Method == &quot;CV_per_strand&quot; ~ &quot;Strand Count&quot;
+  ))
+
+p_precision &lt;- ggplot(cv_plot_data, aes(x = Category, y = CV, fill = Method)) +
+  geom_bar(stat = &quot;identity&quot;, position = &quot;dodge&quot;, alpha = 0.8) +
+  geom_text(aes(label = round(CV, 1)), 
+            position = position_dodge(width = 0.9), 
+            vjust = -0.5, size = 3) +
+  scale_fill_manual(values = c(&quot;Weight&quot; = &quot;#FF9800&quot;, &quot;Strand Count&quot; = &quot;#4CAF50&quot;)) +
+  labs(title = &quot;Within-Subject Precision Comparison&quot;,
+       subtitle = &quot;Coefficient of Variation (CV %) - Lower is better&quot;,
+       x = &quot;Subject&quot;,
+       y = &quot;CV (%)&quot;) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = &quot;bottom&quot;)
+
+print(p_precision)</code></pre>
+<p><img src="figure/Results4_temp.Rmd/unnamed-chunk-7-2.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># 7. CORRELATION PLOT: HOW DO THE TWO METHODS RELATE?
+# ============================================================================
+
+p_correlation &lt;- ggplot(data, 
+                        aes(x = Cortisol_per_mg, y = Cortisol_per_strand, 
+                            color = Category)) +
+  geom_point(size = 3, alpha = 0.7) +
+  geom_smooth(method = &quot;lm&quot;, se = FALSE, linewidth = 0.5) +
+  scale_color_manual(values = group_colors) +
+  labs(title = &quot;Correlation Between Standardization Methods&quot;,
+       subtitle = &quot;Do weight and strand count give similar rankings?&quot;,
+       x = &quot;Cortisol per mg&quot;,
+       y = &quot;Cortisol per strand&quot;) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = &quot;bottom&quot;)
+
+print(p_correlation)</code></pre>
+<p><img src="figure/Results4_temp.Rmd/unnamed-chunk-7-3.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># Calculate correlation
+cat(&quot;\n=== CORRELATION BETWEEN METHODS ===\n&quot;)</code></pre>
+<pre><code>
+=== CORRELATION BETWEEN METHODS ===</code></pre>
+<pre class="r"><code>cat(&quot;Pearson correlation: &quot;, 
+    round(cor(data$Cortisol_per_mg, 
+              data$Cortisol_per_strand), 3), &quot;\n&quot;)</code></pre>
+<pre><code>Pearson correlation:  0.813 </code></pre>
+<pre class="r"><code># 8. SUMMARY TABLE
+# ============================================================================
+
+summary_table &lt;- precision_comparison %&gt;%
+  select(Category, Mean_per_mg, CV_per_mg, Mean_per_strand, CV_per_strand) %&gt;%
+  gt() %&gt;%
+  tab_header(
+    title = &quot;Standardization Method Comparison&quot;,
+    subtitle = &quot;Final cortisol concentrations by subject&quot;
+  ) %&gt;%
+  fmt_number(
+    columns = c(Mean_per_mg, Mean_per_strand),
+    decimals = 2
+  ) %&gt;%
+  fmt_number(
+    columns = c(CV_per_mg, CV_per_strand),
+    decimals = 1
+  ) %&gt;%
+  cols_label(
+    Category = &quot;Subject&quot;,
+    Mean_per_mg = &quot;Mean&quot;,
+    CV_per_mg = &quot;CV (%)&quot;,
+    Mean_per_strand = &quot;Mean&quot;,
+    CV_per_strand = &quot;CV (%)&quot;
+  ) %&gt;%
+  tab_spanner(
+    label = &quot;Weight Standardization (pg/mg)&quot;,
+    columns = c(Mean_per_mg, CV_per_mg)
+  ) %&gt;%
+  tab_spanner(
+    label = &quot;Strand Count Standardization (pg/strand)&quot;,
+    columns = c(Mean_per_strand, CV_per_strand)
+  ) %&gt;%
+  tab_style(
+    style = cell_fill(color = &quot;#E8F5E9&quot;),
+    locations = cells_body(
+      columns = c(CV_per_strand),
+      rows = CV_per_strand &lt; CV_per_mg
+    )
+  ) %&gt;%
+  tab_style(
+    style = cell_fill(color = &quot;#FFF3E0&quot;),
+    locations = cells_body(
+      columns = c(CV_per_mg),
+      rows = CV_per_mg &lt; CV_per_strand
+    )
   )
 
-ggplot(a, aes(x = Sample, 
-               y = Conc_pg_hair, fill = Category)) +
-  geom_bar(stat = &quot;identity&quot;) +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))</code></pre>
-<p><img src="figure/Results4_temp.Rmd/unnamed-chunk-5-1.png" width="672" style="display: block; margin: auto;" /></p>
-<pre class="r"><code>### Linear model: different slopes per Category
-  # Linear model with interaction: different slopes per Category
-  fit_avg &lt;- lm(mean_binding ~ mean_hair * Category, data = data_avg)
-  print(summary(fit_avg))</code></pre>
+print(summary_table)</code></pre>
+<pre><code>&lt;div id=&quot;dnxniqroiu&quot; style=&quot;padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;&quot;&gt;
+  &lt;style&gt;#dnxniqroiu table {
+  font-family: system-ui, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif, &#39;Apple Color Emoji&#39;, &#39;Segoe UI Emoji&#39;, &#39;Segoe UI Symbol&#39;, &#39;Noto Color Emoji&#39;;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#dnxniqroiu thead, #dnxniqroiu tbody, #dnxniqroiu tfoot, #dnxniqroiu tr, #dnxniqroiu td, #dnxniqroiu th {
+  border-style: none;
+}
+
+#dnxniqroiu p {
+  margin: 0;
+  padding: 0;
+}
+
+#dnxniqroiu .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#dnxniqroiu .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#dnxniqroiu .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#dnxniqroiu .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#dnxniqroiu .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#dnxniqroiu .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dnxniqroiu .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#dnxniqroiu .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#dnxniqroiu .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#dnxniqroiu .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#dnxniqroiu .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#dnxniqroiu .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#dnxniqroiu .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#dnxniqroiu .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#dnxniqroiu .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#dnxniqroiu .gt_from_md &gt; :first-child {
+  margin-top: 0;
+}
+
+#dnxniqroiu .gt_from_md &gt; :last-child {
+  margin-bottom: 0;
+}
+
+#dnxniqroiu .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#dnxniqroiu .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dnxniqroiu .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#dnxniqroiu .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#dnxniqroiu .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#dnxniqroiu .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dnxniqroiu .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#dnxniqroiu .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#dnxniqroiu .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dnxniqroiu .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dnxniqroiu .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#dnxniqroiu .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dnxniqroiu .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#dnxniqroiu .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#dnxniqroiu .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#dnxniqroiu .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dnxniqroiu .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#dnxniqroiu .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#dnxniqroiu .gt_left {
+  text-align: left;
+}
+
+#dnxniqroiu .gt_center {
+  text-align: center;
+}
+
+#dnxniqroiu .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#dnxniqroiu .gt_font_normal {
+  font-weight: normal;
+}
+
+#dnxniqroiu .gt_font_bold {
+  font-weight: bold;
+}
+
+#dnxniqroiu .gt_font_italic {
+  font-style: italic;
+}
+
+#dnxniqroiu .gt_super {
+  font-size: 65%;
+}
+
+#dnxniqroiu .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#dnxniqroiu .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#dnxniqroiu .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#dnxniqroiu .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#dnxniqroiu .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#dnxniqroiu .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#dnxniqroiu .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#dnxniqroiu .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#dnxniqroiu div.Reactable &gt; div.rt-table &gt; div.rt-thead &gt; div.rt-tr.rt-tr-group-header &gt; div.rt-th-group:after {
+  height: 0px !important;
+}
+&lt;/style&gt;
+  &lt;table class=&quot;gt_table&quot; data-quarto-disable-processing=&quot;false&quot; data-quarto-bootstrap=&quot;false&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr class=&quot;gt_heading&quot;&gt;
+      &lt;td colspan=&quot;5&quot; class=&quot;gt_heading gt_title gt_font_normal&quot; style&gt;Standardization Method Comparison&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr class=&quot;gt_heading&quot;&gt;
+      &lt;td colspan=&quot;5&quot; class=&quot;gt_heading gt_subtitle gt_font_normal gt_bottom_border&quot; style&gt;Final cortisol concentrations by subject&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr class=&quot;gt_col_headings gt_spanner_row&quot;&gt;
+      &lt;th class=&quot;gt_col_heading gt_columns_bottom_border gt_center&quot; rowspan=&quot;2&quot; colspan=&quot;1&quot; scope=&quot;col&quot; id=&quot;Category&quot;&gt;Subject&lt;/th&gt;
+      &lt;th class=&quot;gt_center gt_columns_top_border gt_column_spanner_outer&quot; rowspan=&quot;1&quot; colspan=&quot;2&quot; scope=&quot;colgroup&quot; id=&quot;Weight Standardization (pg/mg)&quot;&gt;
+        &lt;div class=&quot;gt_column_spanner&quot;&gt;Weight Standardization (pg/mg)&lt;/div&gt;
+      &lt;/th&gt;
+      &lt;th class=&quot;gt_center gt_columns_top_border gt_column_spanner_outer&quot; rowspan=&quot;1&quot; colspan=&quot;2&quot; scope=&quot;colgroup&quot; id=&quot;Strand Count Standardization (pg/strand)&quot;&gt;
+        &lt;div class=&quot;gt_column_spanner&quot;&gt;Strand Count Standardization (pg/strand)&lt;/div&gt;
+      &lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr class=&quot;gt_col_headings&quot;&gt;
+      &lt;th class=&quot;gt_col_heading gt_columns_bottom_border gt_right&quot; rowspan=&quot;1&quot; colspan=&quot;1&quot; scope=&quot;col&quot; id=&quot;Mean_per_mg&quot;&gt;Mean&lt;/th&gt;
+      &lt;th class=&quot;gt_col_heading gt_columns_bottom_border gt_right&quot; rowspan=&quot;1&quot; colspan=&quot;1&quot; scope=&quot;col&quot; id=&quot;CV_per_mg&quot;&gt;CV (%)&lt;/th&gt;
+      &lt;th class=&quot;gt_col_heading gt_columns_bottom_border gt_right&quot; rowspan=&quot;1&quot; colspan=&quot;1&quot; scope=&quot;col&quot; id=&quot;Mean_per_strand&quot;&gt;Mean&lt;/th&gt;
+      &lt;th class=&quot;gt_col_heading gt_columns_bottom_border gt_right&quot; rowspan=&quot;1&quot; colspan=&quot;1&quot; scope=&quot;col&quot; id=&quot;CV_per_strand&quot;&gt;CV (%)&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody class=&quot;gt_table_body&quot;&gt;
+    &lt;tr&gt;&lt;td headers=&quot;Category&quot; class=&quot;gt_row gt_center&quot;&gt;Paloma&lt;/td&gt;
+&lt;td headers=&quot;Mean_per_mg&quot; class=&quot;gt_row gt_right&quot;&gt;9.49&lt;/td&gt;
+&lt;td headers=&quot;CV_per_mg&quot; class=&quot;gt_row gt_right&quot;&gt;26.5&lt;/td&gt;
+&lt;td headers=&quot;Mean_per_strand&quot; class=&quot;gt_row gt_right&quot;&gt;1.72&lt;/td&gt;
+&lt;td headers=&quot;CV_per_strand&quot; class=&quot;gt_row gt_right&quot; style=&quot;background-color: #E8F5E9;&quot;&gt;21.5&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td headers=&quot;Category&quot; class=&quot;gt_row gt_center&quot;&gt;Shannon&lt;/td&gt;
+&lt;td headers=&quot;Mean_per_mg&quot; class=&quot;gt_row gt_right&quot;&gt;13.57&lt;/td&gt;
+&lt;td headers=&quot;CV_per_mg&quot; class=&quot;gt_row gt_right&quot;&gt;17.1&lt;/td&gt;
+&lt;td headers=&quot;Mean_per_strand&quot; class=&quot;gt_row gt_right&quot;&gt;2.16&lt;/td&gt;
+&lt;td headers=&quot;CV_per_strand&quot; class=&quot;gt_row gt_right&quot; style=&quot;background-color: #E8F5E9;&quot;&gt;13.1&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td headers=&quot;Category&quot; class=&quot;gt_row gt_center&quot;&gt;Tina&lt;/td&gt;
+&lt;td headers=&quot;Mean_per_mg&quot; class=&quot;gt_row gt_right&quot;&gt;20.54&lt;/td&gt;
+&lt;td headers=&quot;CV_per_mg&quot; class=&quot;gt_row gt_right&quot; style=&quot;background-color: #FFF3E0;&quot;&gt;15.4&lt;/td&gt;
+&lt;td headers=&quot;Mean_per_strand&quot; class=&quot;gt_row gt_right&quot;&gt;2.57&lt;/td&gt;
+&lt;td headers=&quot;CV_per_strand&quot; class=&quot;gt_row gt_right&quot;&gt;26.5&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  
+  
+&lt;/table&gt;
+&lt;/div&gt;</code></pre>
+<pre class="r"><code># 9. COMBINED FIGURE FOR PUBLICATION
+# ============================================================================
+
+
+combined_figure &lt;- (p_comparison / p_precision) +
+  plot_annotation(
+    title = &quot;Comparison of Hair Cortisol Standardization Methods&quot;,
+    subtitle = &quot;Weight (mg) vs Strand Count&quot;,
+    tag_levels = &#39;A&#39;
+  ) +
+  plot_layout(heights = c(2, 1))
+
+print(combined_figure)</code></pre>
+<p><img src="figure/Results4_temp.Rmd/unnamed-chunk-7-4.png" width="672" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># 10. EXPORT RESULTS
+# ============================================================================
+
+# Save comparison data
+write.csv(data, 
+          file = p(&quot;cortisol_standardization_comparison.csv&quot;),
+          row.names = FALSE)
+
+# Save summary statistics
+write.csv(precision_comparison, 
+          file = p(&quot;standardization_precision_summary.csv&quot;),
+          row.names = FALSE)
+
+cat(&quot;\n=== Analysis complete! ===\n&quot;)</code></pre>
 <pre><code>
-Call:
-lm(formula = mean_binding ~ mean_hair * Category, data = data_avg)
+=== Analysis complete! ===</code></pre>
+<pre class="r"><code>cat(&quot;Check the plots and tables above to determine which standardization method is better.\n&quot;)</code></pre>
+<pre><code>Check the plots and tables above to determine which standardization method is better.</code></pre>
+<pre class="r"><code>cat(&quot;Results saved to:\n&quot;)</code></pre>
+<pre><code>Results saved to:</code></pre>
+<pre class="r"><code>cat(&quot;  - cortisol_standardization_comparison.csv\n&quot;)</code></pre>
+<pre><code>  - cortisol_standardization_comparison.csv</code></pre>
+<pre class="r"><code>cat(&quot;  - standardization_precision_summary.csv\n&quot;) </code></pre>
+<pre><code>  - standardization_precision_summary.csv</code></pre>
+<pre class="r"><code># Key principle: If your method is correct, cortisol concentration 
+# should be THE SAME regardless of how much hair you use
 
-Residuals:
-     Min       1Q   Median       3Q      Max 
--10.5633  -5.4186  -0.4046   4.3746  18.4402 
+# For each subject, calculate cortisol at each dilution point
+consistency_check &lt;- data %&gt;%
+  group_by(Category) %&gt;%
+  mutate(
+    # Using strand count
+    conc_per_strand = Cortisol_per_strand,
+    
+    # Using weight
+    conc_per_mg = Cortisol_per_mg,
+    
+    # Calculate CV across dilutions within each person
+    CV_strands = sd(conc_per_strand) / mean(conc_per_strand) * 100,
+    CV_weight = sd(conc_per_mg) / mean(conc_per_mg) * 100
+  ) %&gt;%
+  distinct(Category, CV_strands, CV_weight)
 
-Coefficients:
-                          Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)               84.11508    4.73616  17.760 1.57e-14 ***
-mean_hair                 -0.24552    0.05063  -4.849 7.60e-05 ***
-CategoryShannon            4.79492    9.04721   0.530    0.601    
-CategoryTina              -3.55821    6.91501  -0.515    0.612    
-mean_hair:CategoryShannon -0.13928    0.10881  -1.280    0.214    
-mean_hair:CategoryTina    -0.08636    0.07274  -1.187    0.248    
----
-Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
-
-Residual standard error: 7.614 on 22 degrees of freedom
-Multiple R-squared:  0.8045,    Adjusted R-squared:  0.7601 
-F-statistic: 18.11 on 5 and 22 DF,  p-value: 3.824e-07</code></pre>
-<pre class="r"><code>### Slopes per Category + pairwise comparisons
-
-  # Estimate slope (trend) of Binding_perc vs Num_strands for each Category
-  slopes_avg &lt;- emtrends(fit_avg, ~ Category, var = &quot;mean_hair&quot;)
-  print(slopes_avg)</code></pre>
-<pre><code> Category mean_hair.trend     SE df lower.CL upper.CL
- Paloma            -0.246 0.0506 22   -0.351   -0.141
- Shannon           -0.385 0.0963 22   -0.585   -0.185
- Tina              -0.332 0.0522 22   -0.440   -0.224
-
-Confidence level used: 0.95 </code></pre>
-<pre class="r"><code>  # Pairwise comparisons of slopes
-  print(pairs(slopes_avg))</code></pre>
-<pre><code> contrast         estimate     SE df t.ratio p.value
- Paloma - Shannon   0.1393 0.1090 22   1.280  0.4209
- Paloma - Tina      0.0864 0.0727 22   1.187  0.4730
- Shannon - Tina    -0.0529 0.1100 22  -0.483  0.8800
-
-P value adjustment: tukey method for comparing a family of 3 estimates </code></pre>
-<p><img src="figure/Results4_temp.Rmd/slopes-count-plot-slopes-plate10-1.png" width="672" style="display: block; margin: auto;" /></p>
+print(&quot;Lower CV = more consistent = closer to &#39;true&#39; value&quot;)</code></pre>
+<pre><code>[1] &quot;Lower CV = more consistent = closer to &#39;true&#39; value&quot;</code></pre>
+<pre class="r"><code>print(consistency_check)</code></pre>
+<pre><code># A tibble: 3 × 3
+# Groups:   Category [3]
+  Category CV_strands CV_weight
+  &lt;fct&gt;         &lt;dbl&gt;     &lt;dbl&gt;
+1 Paloma         21.5      26.5
+2 Shannon        13.1      17.1
+3 Tina           26.5      15.4</code></pre>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
@@ -1153,21 +2643,22 @@ loaded via a namespace (and not attached):
  [5] lazyeval_0.2.2     fastmap_1.2.0      TH.data_1.1-3      promises_1.3.2    
  [9] digest_0.6.37      estimability_1.5.1 timechange_0.3.0   lifecycle_1.0.4   
 [13] processx_3.8.6     magrittr_2.0.3     compiler_4.5.2     rlang_1.1.6       
-[17] sass_0.4.10        tools_4.5.2        yaml_2.3.10        data.table_1.17.0 
-[21] labeling_0.4.3     htmlwidgets_1.6.4  plyr_1.8.9         xml2_1.3.8        
-[25] RColorBrewer_1.1-3 multcomp_1.4-28    withr_3.0.2        git2r_0.36.2      
-[29] xtable_1.8-4       scales_1.4.0       cli_3.6.4          mvtnorm_1.3-3     
-[33] rmarkdown_2.29     ragg_1.4.0         generics_0.1.3     rstudioapi_0.17.1 
-[37] httr_1.4.7         tzdb_0.5.0         DBI_1.2.3          cachem_1.1.0      
-[41] splines_4.5.2      vctrs_0.6.5        sandwich_3.1-1     jsonlite_2.0.0    
-[45] callr_3.7.6        hms_1.1.3          systemfonts_1.2.3  jquerylib_0.1.4   
-[49] glue_1.8.0         ggstats_0.11.0     codetools_0.2-20   ps_1.9.1          
-[53] stringi_1.8.7      gtable_0.3.6       later_1.4.2        pillar_1.10.2     
-[57] htmltools_0.5.8.1  R6_2.6.1           textshaping_1.0.0  rprojroot_2.1.1   
-[61] evaluate_1.0.3     lattice_0.22-7     corpcor_1.6.10     httpuv_1.6.16     
-[65] bslib_0.9.0        Rcpp_1.0.14        nlme_3.1-168       coda_0.19-4.1     
-[69] mgcv_1.9-3         whisker_0.4.1      xfun_0.52          fs_1.6.6          
-[73] zoo_1.8-14         getPass_0.2-4      pkgconfig_2.0.3   </code></pre>
+[17] sass_0.4.10        tools_4.5.2        utf8_1.2.4         yaml_2.3.10       
+[21] data.table_1.17.0  labeling_0.4.3     htmlwidgets_1.6.4  plyr_1.8.9        
+[25] xml2_1.3.8         RColorBrewer_1.1-3 multcomp_1.4-28    withr_3.0.2       
+[29] git2r_0.36.2       xtable_1.8-4       scales_1.4.0       cli_3.6.4         
+[33] mvtnorm_1.3-3      rmarkdown_2.29     ragg_1.4.0         generics_0.1.3    
+[37] rstudioapi_0.17.1  httr_1.4.7         tzdb_0.5.0         DBI_1.2.3         
+[41] cachem_1.1.0       splines_4.5.2      vctrs_0.6.5        sandwich_3.1-1    
+[45] jsonlite_2.0.0     callr_3.7.6        hms_1.1.3          systemfonts_1.2.3 
+[49] jquerylib_0.1.4    glue_1.8.0         ggstats_0.11.0     codetools_0.2-20  
+[53] ps_1.9.1           stringi_1.8.7      gtable_0.3.6       later_1.4.2       
+[57] pillar_1.10.2      htmltools_0.5.8.1  R6_2.6.1           textshaping_1.0.0 
+[61] rprojroot_2.1.1    evaluate_1.0.3     lattice_0.22-7     corpcor_1.6.10    
+[65] httpuv_1.6.16      bslib_0.9.0        Rcpp_1.0.14        nlme_3.1-168      
+[69] coda_0.19-4.1      mgcv_1.9-3         whisker_0.4.1      xfun_0.52         
+[73] fs_1.6.6           zoo_1.8-14         getPass_0.2-4      pkgconfig_2.0.3   </code></pre>
+</div>
 </div>
 </div>
 </div>
