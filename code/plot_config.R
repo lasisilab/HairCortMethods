@@ -8,24 +8,25 @@
 group_colors <- c(
   "Std" = "#e5e4e4",
   "Std-B" = "#e5e4e4",
+  "Standard" = "gray",
   "P10-SP-expect" = "#787a7b",
   "Paloma" = "#a0cbe8",
   "P20" = "#a0cbe8",
-  "Subject1" = "#a0cbe8",
+  "Subject 1" = "#a0cbe8",
   "Subject1-Spiked" = "#42c1d9",
   "P10-SP" = "#42c1d9",
   "P20-SP" = "#4793dd",
 
   "Tina" = "#59a14f",
-  "Subject3" = "#59a14f",
+  "Subject 3" = "#59a14f",
   "T20" = "#59a14f",
  # "T20" = "#59a14f",
   "T10" = "#21aa4f",
-  "Subject2" = "#d37295",
+  "Subject 2" = "#d37295",
   "Shannon" = "#d37295",
   "S" = "#d37295",
   "Yemko" = "#f28e2b",
- "Subject4" = "#f28e2b",
+ "Subject 4" = "#f28e2b",
   "Y" = "#f28e2b",
   "Spike_ref8" = "#f08210",   #
   "Spike_ref9" = "#f1a911"
@@ -106,7 +107,7 @@ pub_theme <- theme_classic() +
 # Figure dimensions for saving ----
 fig_width_single <- 4  # inches (single column)
 fig_width_double <- 8    # inches (double column)
-fig_height <- 8          # inches
+fig_height <- 7          # inches
 fig_dpi <- 300           # resolution for publication
 
 

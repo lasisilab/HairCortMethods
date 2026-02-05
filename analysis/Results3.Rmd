@@ -678,7 +678,7 @@ Question: Which standardization method gives you the most reliable estimate of c
 # Calculate cortisol per unit for each method
 
 # Method 1: Cortisol per mg
-data_comparison <- data %>%
+data_comparison <- data_avg_plate10_no_std %>%
   mutate(
     cortisol_per_mg = mean_conc / mean_weight,
     cortisol_per_strand = mean_conc / mean_hair
