@@ -345,9 +345,6 @@ div.tocify {
   <a href="about.html">About</a>
 </li>
 <li>
-  <a href="license.html">License</a>
-</li>
-<li>
   <a href="Results1.html">Result1</a>
 </li>
 <li>
@@ -358,6 +355,9 @@ div.tocify {
 </li>
 <li>
   <a href="Results4_temp.html">Result4</a>
+</li>
+<li>
+  <a href="Results5_temp.html">Result5</a>
 </li>
       </ul>
       <ul class="nav navbar-nav navbar-right">
@@ -382,7 +382,7 @@ predictors of cortisol yield</h1>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
 <span class="glyphicon glyphicon-list" aria-hidden="true"></span>
-workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
+workflowr <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span>
 </button>
 </p>
@@ -393,8 +393,8 @@ aria-hidden="true"></span>
 </li>
 <li>
 <a data-toggle="tab" href="#checks"> Checks <span
-class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> </a>
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
+</a>
 </li>
 <li>
 <a data-toggle="tab" href="#versions">Past versions</a>
@@ -403,13 +403,13 @@ aria-hidden="true"></span> </a>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-02-05
+<strong>Last updated:</strong> 2026-02-12
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 7
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 1
+aria-hidden="true"></span> 0
 </p>
 <p>
 <strong>Knit directory:</strong> <code>HairCortMethods/</code> <span
@@ -432,21 +432,18 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
-<span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
-changes </a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
+</a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguncommittedchanges"
+<div id="strongRMarkdownfilestronguptodate"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>The R Markdown file has unstaged changes. To know which version of
-the R Markdown file created these results, you’ll want to first commit
-it to the Git repo. If you’re still working on the analysis, you can
-ignore this warning. When you’re finished, you can run
-<code>wflow_publish</code> to commit the R Markdown file and build the
-HTML.</p>
+<p>Great! Since the R Markdown file has been committed to the Git
+repository, you know the exact version of the code that produced these
+results.</p>
 </div>
 </div>
 </div>
@@ -537,15 +534,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreee855e28f215fc2fe7d9c38a71f020b10f6e10330targetblanke855e28a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree39fcfbf71b46257e431cab9f3d390303348bf834targetblank39fcfbfa">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/lasisilab/HairCortMethods/tree/e855e28f215fc2fe7d9c38a71f020b10f6e10330" target="_blank">e855e28</a>
+<a href="https://github.com/lasisilab/HairCortMethods/tree/39fcfbf71b46257e431cab9f3d390303348bf834" target="_blank">39fcfbf</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstreee855e28f215fc2fe7d9c38a71f020b10f6e10330targetblanke855e28a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree39fcfbf71b46257e431cab9f3d390303348bf834targetblank39fcfbfa"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -555,7 +552,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/lasisilab/HairCortMethods/tree/e855e28f215fc2fe7d9c38a71f020b10f6e10330" target="_blank">e855e28</a>.
+<a href="https://github.com/lasisilab/HairCortMethods/tree/39fcfbf71b46257e431cab9f3d390303348bf834" target="_blank">39fcfbf</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -575,14 +572,9 @@ Ignored files:
     Ignored:    .Rproj.user/
     Ignored:    analysis/.DS_Store
     Ignored:    analysis/.Rhistory
-    Ignored:    analysis/figure/
 
 Unstaged changes:
-    Modified:   analysis/Results1.Rmd
-    Modified:   analysis/Results2.Rmd
-    Modified:   analysis/Results3.Rmd
-    Modified:   code/plot_config.R
-    Modified:   data/Merged_ELISA_results_ALLPLATES.csv
+    Modified:   analysis/_site.yml
 
 </code></pre>
 <p>
@@ -627,6 +619,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/analysis/Results3.Rmd" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+<td>
+updated fig3
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/lasisilab/HairCortMethods/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/Results3.html" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+<td>
+updated fig3
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -1001,6 +1027,17 @@ Date
 <tbody>
 <tr>
 <td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/figure/Results3.Rmd/overall-binding-1.png" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
+<tr>
+<td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results3.Rmd/overall-binding-1.png" target="_blank">8b663dd</a>
 </td>
 <td>
@@ -1043,6 +1080,17 @@ Date
 <tbody>
 <tr>
 <td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/figure/Results3.Rmd/hair-count-vs-weight-1.png" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
+<tr>
+<td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results3.Rmd/hair-count-vs-weight-1.png" target="_blank">8b663dd</a>
 </td>
 <td>
@@ -1079,6 +1127,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/figure/Results3.Rmd/hair-count-vs-weight-2.png" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/b5593af547a9eaf90a2f0126d33d0c1fac7cc65a/docs/figure/Results3.Rmd/hair-count-vs-weight-2.png" target="_blank">b5593af</a>
@@ -1137,6 +1196,17 @@ Date
 <tbody>
 <tr>
 <td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/figure/Results3.Rmd/count,weight,binding-1.png" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
+<tr>
+<td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/5244677b1606b72c819872e74e257c2f065b5c34/docs/figure/Results3.Rmd/count,weight,binding-1.png" target="_blank">5244677</a>
 </td>
 <td>
@@ -1162,7 +1232,7 @@ Paloma
 </div>
 </div>
 <div class="plotly html-widget html-fill-item" id="htmlwidget-7a1ac6aa034d97ed68d0" style="width:672px;height:480px;"></div>
-<script type="application/json" data-for="htmlwidget-7a1ac6aa034d97ed68d0">{"x":{"visdat":{"106cc7b77ffc7":["function () ","plotlyVisDat"]},"cur_data":"106cc7b77ffc7","attrs":{"106cc7b77ffc7":{"x":{},"y":{},"z":{},"mode":"markers","color":{},"colors":["#e5e4e4","#e5e4e4","gray","#787a7b","#a0cbe8","#a0cbe8","#a0cbe8","#42c1d9","#42c1d9","#4793dd","#59a14f","#59a14f","#59a14f","#21aa4f","#d37295","#d37295","#d37295","#f28e2b","#f28e2b","#f28e2b","#f08210","#f1a911"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter3d"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"scene":{"xaxis":{"title":"Weight_mg"},"yaxis":{"title":"Num_strands"},"zaxis":{"title":"Binding_perc"}},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[46,152,46,23,76,152,3,3,23,11.5,76,38,3,3,11.5,5.75,38,19,3,3,5.75,19,3,3,2.875,2.875,9.5,9.5,3,3,1.4375,1.4375,4.75,4.75,3,3,0.71875,0.71875,2.375,2.375,3,3],"y":[400,800,400,200,400,800,23,23,200,100,400,200,23,23,100,50,200,100,23,23,50,100,23,23,25,25,50,50,23,23,12.5,12.5,25,25,23,23,6.25,6.25,12.5,12.5,23,23],"z":[15.300000000000001,15.300000000000001,16.699999999999999,27.399999999999999,27.399999999999999,16.699999999999999,17.199999999999999,16.399999999999999,27.600000000000001,43.899999999999999,27.600000000000001,43.899999999999999,30.199999999999999,28.300000000000001,40.700000000000003,64.5,40.700000000000003,64.5,42.799999999999997,44.700000000000003,59,59,71,62.100000000000001,81.200000000000003,78.099999999999994,81.200000000000003,78.099999999999994,75.900000000000006,76.799999999999997,90.700000000000003,88.200000000000003,90.700000000000003,88.200000000000003,89.700000000000003,86.599999999999994,94.5,95.400000000000006,94.5,95.400000000000006,94.900000000000006,93.400000000000006],"mode":"markers","type":"scatter3d","name":"Standard","marker":{"color":"rgba(190,190,190,1)","line":{"color":"rgba(190,190,190,1)"}},"textfont":{"color":"rgba(190,190,190,1)"},"error_y":{"color":"rgba(190,190,190,1)"},"error_x":{"color":"rgba(190,190,190,1)"},"line":{"color":"rgba(190,190,190,1)"},"frame":null},{"x":[38,38,17,17,11,11,18,18,19,19,19,19,15,15,8,8,9,9,9,9,4,4],"y":[200,200,100,100,50,50,100,100,100,100,100,100,75,75,50,50,50,50,50,50,25,25],"z":[38.200000000000003,38.100000000000001,56.899999999999999,56.700000000000003,71.700000000000003,71.700000000000003,49,45.600000000000001,60.200000000000003,62.100000000000001,66.299999999999997,61.799999999999997,62.5,61.799999999999997,73.599999999999994,69,63.899999999999999,69.900000000000006,79.799999999999997,71.200000000000003,82.200000000000003,78.400000000000006],"mode":"markers","type":"scatter3d","name":"Subject 1","marker":{"color":"rgba(160,203,232,1)","line":{"color":"rgba(160,203,232,1)"}},"textfont":{"color":"rgba(160,203,232,1)"},"error_y":{"color":"rgba(160,203,232,1)"},"error_x":{"color":"rgba(160,203,232,1)"},"line":{"color":"rgba(160,203,232,1)"},"frame":null},{"x":[15,15,16,16,16,16,15,15,11.5,11.5,9,9,8.5,8.5,8.5,8.5,8.5,8.5,4,4],"y":[100,100,100,100,100,100,100,100,75,75,50,50,50,50,50,50,50,50,25,25],"z":[48.399999999999999,46,51.600000000000001,51.399999999999999,57.200000000000003,50.100000000000001,49.5,49,50.5,50.799999999999997,69,67.599999999999994,74.5,68.599999999999994,68.5,67.400000000000006,68.900000000000006,66.799999999999997,79.700000000000003,79],"mode":"markers","type":"scatter3d","name":"Subject 2","marker":{"color":"rgba(211,114,149,1)","line":{"color":"rgba(211,114,149,1)"}},"textfont":{"color":"rgba(211,114,149,1)"},"error_y":{"color":"rgba(211,114,149,1)"},"error_x":{"color":"rgba(211,114,149,1)"},"line":{"color":"rgba(211,114,149,1)"},"frame":null},{"x":[15,15,23,23,16,16,12,12,4,4,2,2,10.5,10.5,7,7,7,7,4,4],"y":[100,100,200,200,100,100,100,100,50,50,25,25,75,75,50,50,50,50,25,25],"z":[39.5,42.700000000000003,25.300000000000001,25.600000000000001,42.100000000000001,43.399999999999999,41.5,39.799999999999997,70.599999999999994,69.599999999999994,90.700000000000003,89.900000000000006,45.399999999999999,45.200000000000003,57.799999999999997,56.100000000000001,63.200000000000003,59.5,73.200000000000003,70.299999999999997],"mode":"markers","type":"scatter3d","name":"Subject 3","marker":{"color":"rgba(89,161,79,1)","line":{"color":"rgba(89,161,79,1)"}},"textfont":{"color":"rgba(89,161,79,1)"},"error_y":{"color":"rgba(89,161,79,1)"},"error_x":{"color":"rgba(89,161,79,1)"},"line":{"color":"rgba(89,161,79,1)"},"frame":null},{"x":[22,22,22,17.5,17.5,17.5,10,10,10,11,11,11],"y":[100,100,100,75,75,75,50,50,50,50,50,50],"z":[5.3399999999999999,5.5999999999999996,5.8600000000000003,5.4699999999999998,5.9900000000000002,6.3799999999999999,12,12,13.5,7.29,7.29,6.25],"mode":"markers","type":"scatter3d","name":"Subject 4","marker":{"color":"rgba(242,142,43,1)","line":{"color":"rgba(242,142,43,1)"}},"textfont":{"color":"rgba(242,142,43,1)"},"error_y":{"color":"rgba(242,142,43,1)"},"error_x":{"color":"rgba(242,142,43,1)"},"line":{"color":"rgba(242,142,43,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<script type="application/json" data-for="htmlwidget-7a1ac6aa034d97ed68d0">{"x":{"visdat":{"c95b442886f6":["function () ","plotlyVisDat"]},"cur_data":"c95b442886f6","attrs":{"c95b442886f6":{"x":{},"y":{},"z":{},"mode":"markers","color":{},"colors":["#e5e4e4","#e5e4e4","gray","#787a7b","#a0cbe8","#a0cbe8","#a0cbe8","#42c1d9","#42c1d9","#4793dd","#59a14f","#59a14f","#59a14f","#21aa4f","#d37295","#d37295","#d37295","#f28e2b","#f28e2b","#f28e2b","#f08210","#f1a911"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter3d"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"scene":{"xaxis":{"title":"Weight_mg"},"yaxis":{"title":"Num_strands"},"zaxis":{"title":"Binding_perc"}},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[46,152,46,23,76,152,3,3,23,11.5,76,38,3,3,11.5,5.75,38,19,3,3,5.75,19,3,3,2.875,2.875,9.5,9.5,3,3,1.4375,1.4375,4.75,4.75,3,3,0.71875,0.71875,2.375,2.375,3,3],"y":[400,800,400,200,400,800,23,23,200,100,400,200,23,23,100,50,200,100,23,23,50,100,23,23,25,25,50,50,23,23,12.5,12.5,25,25,23,23,6.25,6.25,12.5,12.5,23,23],"z":[15.300000000000001,15.300000000000001,16.699999999999999,27.399999999999999,27.399999999999999,16.699999999999999,17.199999999999999,16.399999999999999,27.600000000000001,43.899999999999999,27.600000000000001,43.899999999999999,30.199999999999999,28.300000000000001,40.700000000000003,64.5,40.700000000000003,64.5,42.799999999999997,44.700000000000003,59,59,71,62.100000000000001,81.200000000000003,78.099999999999994,81.200000000000003,78.099999999999994,75.900000000000006,76.799999999999997,90.700000000000003,88.200000000000003,90.700000000000003,88.200000000000003,89.700000000000003,86.599999999999994,94.5,95.400000000000006,94.5,95.400000000000006,94.900000000000006,93.400000000000006],"mode":"markers","type":"scatter3d","name":"Standard","marker":{"color":"rgba(190,190,190,1)","line":{"color":"rgba(190,190,190,1)"}},"textfont":{"color":"rgba(190,190,190,1)"},"error_y":{"color":"rgba(190,190,190,1)"},"error_x":{"color":"rgba(190,190,190,1)"},"line":{"color":"rgba(190,190,190,1)"},"frame":null},{"x":[38,38,17,17,11,11,18,18,19,19,19,19,15,15,8,8,9,9,9,9,4,4],"y":[200,200,100,100,50,50,100,100,100,100,100,100,75,75,50,50,50,50,50,50,25,25],"z":[38.200000000000003,38.100000000000001,56.899999999999999,56.700000000000003,71.700000000000003,71.700000000000003,49,45.600000000000001,60.200000000000003,62.100000000000001,66.299999999999997,61.799999999999997,62.5,61.799999999999997,73.599999999999994,69,63.899999999999999,69.900000000000006,79.799999999999997,71.200000000000003,82.200000000000003,78.400000000000006],"mode":"markers","type":"scatter3d","name":"Subject 1","marker":{"color":"rgba(160,203,232,1)","line":{"color":"rgba(160,203,232,1)"}},"textfont":{"color":"rgba(160,203,232,1)"},"error_y":{"color":"rgba(160,203,232,1)"},"error_x":{"color":"rgba(160,203,232,1)"},"line":{"color":"rgba(160,203,232,1)"},"frame":null},{"x":[15,15,16,16,16,16,15,15,11.5,11.5,9,9,8.5,8.5,8.5,8.5,8.5,8.5,4,4],"y":[100,100,100,100,100,100,100,100,75,75,50,50,50,50,50,50,50,50,25,25],"z":[48.399999999999999,46,51.600000000000001,51.399999999999999,57.200000000000003,50.100000000000001,49.5,49,50.5,50.799999999999997,69,67.599999999999994,74.5,68.599999999999994,68.5,67.400000000000006,68.900000000000006,66.799999999999997,79.700000000000003,79],"mode":"markers","type":"scatter3d","name":"Subject 2","marker":{"color":"rgba(211,114,149,1)","line":{"color":"rgba(211,114,149,1)"}},"textfont":{"color":"rgba(211,114,149,1)"},"error_y":{"color":"rgba(211,114,149,1)"},"error_x":{"color":"rgba(211,114,149,1)"},"line":{"color":"rgba(211,114,149,1)"},"frame":null},{"x":[15,15,23,23,16,16,12,12,4,4,2,2,10.5,10.5,7,7,7,7,4,4],"y":[100,100,200,200,100,100,100,100,50,50,25,25,75,75,50,50,50,50,25,25],"z":[39.5,42.700000000000003,25.300000000000001,25.600000000000001,42.100000000000001,43.399999999999999,41.5,39.799999999999997,70.599999999999994,69.599999999999994,90.700000000000003,89.900000000000006,45.399999999999999,45.200000000000003,57.799999999999997,56.100000000000001,63.200000000000003,59.5,73.200000000000003,70.299999999999997],"mode":"markers","type":"scatter3d","name":"Subject 3","marker":{"color":"rgba(89,161,79,1)","line":{"color":"rgba(89,161,79,1)"}},"textfont":{"color":"rgba(89,161,79,1)"},"error_y":{"color":"rgba(89,161,79,1)"},"error_x":{"color":"rgba(89,161,79,1)"},"line":{"color":"rgba(89,161,79,1)"},"frame":null},{"x":[22,22,22,17.5,17.5,17.5,10,10,10,11,11,11],"y":[100,100,100,75,75,75,50,50,50,50,50,50],"z":[5.3399999999999999,5.5999999999999996,5.8600000000000003,5.4699999999999998,5.9900000000000002,6.3799999999999999,12,12,13.5,7.29,7.29,6.25],"mode":"markers","type":"scatter3d","name":"Subject 4","marker":{"color":"rgba(242,142,43,1)","line":{"color":"rgba(242,142,43,1)"}},"textfont":{"color":"rgba(242,142,43,1)"},"error_y":{"color":"rgba(242,142,43,1)"},"error_x":{"color":"rgba(242,142,43,1)"},"line":{"color":"rgba(242,142,43,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 <p><img src="figure/Results3.Rmd/count,weight,binding-3.png" width="672" style="display: block; margin: auto;" /></p>
 <p>
 <button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-count,weight,binding-3">
@@ -1186,6 +1256,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/figure/Results3.Rmd/count,weight,binding-3.png" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/5244677b1606b72c819872e74e257c2f065b5c34/docs/figure/Results3.Rmd/count,weight,binding-3.png" target="_blank">5244677</a>
@@ -1242,6 +1323,17 @@ Date
 <tbody>
 <tr>
 <td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/figure/Results3.Rmd/binding-comparisons-linear-1.png" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
+<tr>
+<td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/b5593af547a9eaf90a2f0126d33d0c1fac7cc65a/docs/figure/Results3.Rmd/binding-comparisons-linear-1.png" target="_blank">b5593af</a>
 </td>
 <td>
@@ -1267,6 +1359,43 @@ Paloma
 </div>
 </div>
 <p><img src="figure/Results3.Rmd/binding-comparisons-linear-2.png" width="960" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-binding-comparisons-linear-2">
+Past versions of binding-comparisons-linear-2.png
+</button>
+</p>
+<div id="fig-binding-comparisons-linear-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/figure/Results3.Rmd/binding-comparisons-linear-2.png" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 <div id="fig-3b-cort-concentration-vs-sample-metrics"
 class="section level1">
@@ -1296,6 +1425,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/figure/Results3.Rmd/cortisol-comparisons-1.png" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/b5593af547a9eaf90a2f0126d33d0c1fac7cc65a/docs/figure/Results3.Rmd/cortisol-comparisons-1.png" target="_blank">b5593af</a>
@@ -1348,6 +1488,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/figure/Results3.Rmd/binding-comparisons-loess-1.png" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results3.Rmd/binding-comparisons-loess-1.png" target="_blank">8b663dd</a>
@@ -1447,6 +1598,17 @@ Date
 <tbody>
 <tr>
 <td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/figure/Results3.Rmd/slope-visualization-1.png" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
+<tr>
+<td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results3.Rmd/slope-visualization-1.png" target="_blank">8b663dd</a>
 </td>
 <td>
@@ -1488,6 +1650,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/figure/Results3.Rmd/weight-per-strand-1.png" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results3.Rmd/weight-per-strand-1.png" target="_blank">8b663dd</a>
@@ -1654,6 +1827,17 @@ Date
 <tbody>
 <tr>
 <td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/figure/Results3.Rmd/visualize-slope-differences-1.png" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
+<tr>
+<td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/b5593af547a9eaf90a2f0126d33d0c1fac7cc65a/docs/figure/Results3.Rmd/visualize-slope-differences-1.png" target="_blank">b5593af</a>
 </td>
 <td>
@@ -1694,6 +1878,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/figure/Results3.Rmd/fitted-lines-comparison-1.png" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/b5593af547a9eaf90a2f0126d33d0c1fac7cc65a/docs/figure/Results3.Rmd/fitted-lines-comparison-1.png" target="_blank">b5593af</a>
@@ -2373,6 +2568,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6/docs/figure/Results3.Rmd/unnamed-chunk-3-1.png" target="_blank">4fe0cdf</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-05
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/lasisilab/HairCortMethods/blob/8b663dd8bb24b32e53fa52f793c6341d5ceb13ef/docs/figure/Results3.Rmd/unnamed-chunk-3-1.png" target="_blank">8b663dd</a>
