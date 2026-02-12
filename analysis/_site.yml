@@ -17,6 +17,8 @@ navbar:
     href: Results3.html
   - text: Result4
     href: Results4_temp.html
+  - text: Result5
+    href: Results5_temp.html
 
 output:
   workflowr::wflow_html:

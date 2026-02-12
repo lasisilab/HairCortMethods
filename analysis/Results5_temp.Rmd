@@ -565,7 +565,7 @@ model_comparison %>%
 
 ```{r model-coef}
 # Display coefficients for the combined model
-tidy(model_both) %>%
+tidy(model_interaction) %>%
   kable(digits = 4, caption = "Coefficients: Binding % ~ Mass + Strand Count") %>%
   kable_styling(bootstrap_options = c("striped", "hover"))
 
