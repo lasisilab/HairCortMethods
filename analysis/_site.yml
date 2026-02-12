@@ -7,8 +7,6 @@ navbar:
     href: index.html
   - text: About
     href: about.html
-  - text: License
-    href: license.html
   - text: Result1
     href: Results1.html
   - text: Result2
