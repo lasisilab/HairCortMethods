@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="Analysis" />
+
+<meta name="date" content="2026-02-12" />
+
+<title>Hair Cortisol Normalization: Weight vs Strand Count</title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
+
+<link rel="icon" href="https://github.com/workflowr/workflowr-assets/raw/main/img/reproducible.png">
+<!-- Add a small amount of space between sections. -->
+<style type="text/css">
+div.section {
+  padding-top: 12px;
+}
+</style>
+
+
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">HairCortMethods</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="about.html">About</a>
+</li>
+<li>
+  <a href="license.html">License</a>
+</li>
+<li>
+  <a href="Results1.html">Result1</a>
+</li>
+<li>
+  <a href="Results2.html">Result2</a>
+</li>
+<li>
+  <a href="Results3.html">Result3</a>
+</li>
+<li>
+  <a href="Results4_temp.html">Result4</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Hair Cortisol Normalization: Weight vs
+Strand Count</h1>
+<h4 class="author">Analysis</h4>
+<h4 class="date">2026-02-12</h4>
+
+</div>
+
+
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
+<span class="glyphicon glyphicon-list" aria-hidden="true"></span>
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span>
+</button>
+</p>
+<div id="workflowr-report" class="collapse">
+<ul class="nav nav-tabs">
+<li class="active">
+<a data-toggle="tab" href="#summary">Summary</a>
+</li>
+<li>
+<a data-toggle="tab" href="#checks"> Checks <span
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
+</li>
+<li>
+<a data-toggle="tab" href="#versions">Past versions</a>
+</li>
+</ul>
+<div class="tab-content">
+<div id="summary" class="tab-pane fade in active">
+<p>
+<strong>Last updated:</strong> 2026-02-12
+</p>
+<p>
+<strong>Checks:</strong> <span
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 5
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> 2
+</p>
+<p>
+<strong>Knit directory:</strong> <code>HairCortMethods/</code> <span
+class="glyphicon glyphicon-question-sign" aria-hidden="true"
+title="This is the local directory in which the code in this file was executed.">
+</span>
+</p>
+<p>
+This reproducible <a href="https://rmarkdown.rstudio.com">R Markdown</a>
+analysis was created with <a
+  href="https://github.com/workflowr/workflowr">workflowr</a> (version
+1.7.1). The <em>Checks</em> tab describes the reproducibility checks
+that were applied when the results were created. The <em>Past
+versions</em> tab lists the development history.
+</p>
+<hr>
+</div>
+<div id="checks" class="tab-pane fade">
+<div id="workflowr-checks" class="panel-group">
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
+</p>
+</div>
+<div id="strongRMarkdownfilestronguncommittedchanges"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The R Markdown is untracked by Git. To know which version of the R
+Markdown file created these results, you’ll want to first commit it to
+the Git repo. If you’re still working on the analysis, you can ignore
+this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongEnvironmentstrongempty">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Environment:</strong> empty </a>
+</p>
+</div>
+<div id="strongEnvironmentstrongempty" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! The global environment was empty. Objects defined in the
+global environment can affect the analysis in your R Markdown file in
+unknown ways. For reproduciblity it’s best to always run the code in an
+empty environment.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSeedstrongcodesetseed20251204code">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Seed:</strong>
+<code>set.seed(20251204)</code> </a>
+</p>
+</div>
+<div id="strongSeedstrongcodesetseed20251204code"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>The command <code>set.seed(20251204)</code> was run prior to running
+the code in the R Markdown file. Setting a seed ensures that any results
+that rely on randomness, e.g. subsampling or permutations, are
+reproducible.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongSessioninformationstrongrecorded">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Session information:</strong>
+recorded </a>
+</p>
+</div>
+<div id="strongSessioninformationstrongrecorded"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>Great job! Recording the operating system, R version, and package
+versions is critical for reproducibility.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongCachestrongnone">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Cache:</strong> none </a>
+</p>
+</div>
+<div id="strongCachestrongnone" class="panel-collapse collapse">
+<div class="panel-body">
+<p>Nice! There were no cached chunks for this analysis, so you can be
+confident that you successfully produced the results during this
+run.</p>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongFilepathsstrongabsolute">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>File paths:</strong> absolute </a>
+</p>
+</div>
+<div id="strongFilepathsstrongabsolute" class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+Using absolute paths to the files within your workflowr project makes it
+difficult for you and others to run your code on a different machine.
+Change the absolute path(s) below to the suggested relative path(s) to
+make your code more reproducible.
+</p>
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th style="text-align:left;">
+absolute
+</th>
+<th style="text-align:left;">
+relative
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+/Users/palomacz/Documents/GitHub/HairCortMethods/data/Merged_ELISA_results_ALLPLATES.csv
+</td>
+<td style="text-align:left;">
+data/Merged_ELISA_results_ALLPLATES.csv
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="panel panel-default">
+<div class="panel-heading">
+<p class="panel-title">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6targetblank4fe0cdfa">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>Repository version:</strong>
+<a href="https://github.com/lasisilab/HairCortMethods/tree/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6" target="_blank">4fe0cdf</a>
+</a>
+</p>
+</div>
+<div
+id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6targetblank4fe0cdfa"
+class="panel-collapse collapse">
+<div class="panel-body">
+<p>
+Great! You are using Git for version control. Tracking code development
+and connecting the code version to the results is critical for
+reproducibility.
+</p>
+<p>
+The results in this page were generated with repository version
+<a href="https://github.com/lasisilab/HairCortMethods/tree/4fe0cdf01ba8a9184f0cd4fb683b2f24744684f6" target="_blank">4fe0cdf</a>.
+See the <em>Past versions</em> tab to see a history of the changes made
+to the R Markdown and HTML files.
+</p>
+<p>
+Note that you need to be careful to ensure that all relevant files for
+the analysis have been committed to Git prior to generating the results
+(you can use <code>wflow_publish</code> or
+<code>wflow_git_commit</code>). workflowr only checks the R Markdown
+file, but you know if there are other scripts or data files that it
+depends on. Below is the status of the Git repository when the results
+were generated:
+</p>
+<pre><code>
+Ignored files:
+    Ignored:    .DS_Store
+    Ignored:    .Rhistory
+    Ignored:    .Rproj.user/
+    Ignored:    analysis/.DS_Store
+    Ignored:    analysis/.Rhistory
+
+Untracked files:
+    Untracked:  analysis/Results5_temp.Rmd
+
+</code></pre>
+<p>
+Note that any generated files, e.g. HTML, png, CSS, etc., are not
+included in this status report because it is ok for generated content to
+have uncommitted changes.
+</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</div>
+<div id="versions" class="tab-pane fade">
+<p>
+There are no past versions. Publish this analysis with
+<code>wflow_publish()</code> to start tracking its development.
+</p>
+<hr>
+</div>
+</div>
+</div>
+<div id="load-libraries-and-data" class="section level1">
+<h1>Load Libraries and Data</h1>
+<pre class="r"><code># Load the data
+data &lt;- read_csv(&quot;/Users/palomacz/Documents/GitHub/HairCortMethods/data/Merged_ELISA_results_ALLPLATES.csv&quot;)</code></pre>
+</div>
+<div id="data-preparation" class="section level1">
+<h1>Data Preparation</h1>
+<pre class="r"><code># Filter and prepare data
+data &lt;- data %&gt;% 
+  filter(Plate_num == 10) %&gt;%
+  filter(Subcategory == &quot;HairCount&quot;) %&gt;%
+  filter(Sample != &quot;P400&quot;, Sample != &quot;T100C&quot;, Sample != &quot;T100D&quot;)
+
+
+analysis_data &lt;- data %&gt;%
+  filter(
+    # Include main subjects and HairCount categories
+    Person %in% c(&quot;Paloma&quot;, &quot;Tina&quot;, &quot;Shannon&quot;, &quot;Yemko&quot;, 
+                  &quot;HairCount-Paloma&quot;, &quot;HairCount-Tina&quot;) |
+    Category == &quot;Std&quot; | Subcategory == &quot;Std&quot;
+  ) %&gt;%
+  # Clean up person names (remove HairCount- prefix for consistency)
+  mutate(
+    Person_clean = case_when(
+      str_detect(Person, &quot;HairCount-&quot;) ~ str_remove(Person, &quot;HairCount-&quot;),
+      Person %in% c(&quot;Std&quot;, &quot;StdP&quot;) ~ &quot;Standard&quot;,
+      TRUE ~ Person
+    ),
+    # Create quality flag
+    Quality_flag = case_when(
+      Subcategory == &quot;LowQual&quot; ~ &quot;Low Quality&quot;,
+      Binding_perc_categ == &quot;UNDER 20% binding&quot; ~ &quot;Under 20% binding&quot;,
+      Binding_perc_categ == &quot;ABOVE 80% binding&quot; ~ &quot;Above 80% binding&quot;,
+      CV_perc &gt; 15 ~ &quot;High CV (&gt;15%)&quot;,
+      TRUE ~ &quot;Good&quot;
+    )
+  )
+
+# Filter for samples with strand count data (for normalization comparison)
+strand_data &lt;- analysis_data %&gt;%
+  filter(!is.na(Num_strands), !is.na(Weight_mg), Person_clean != &quot;Standard&quot;) %&gt;%
+  # Calculate normalized values from Conc_pg_ml
+  mutate(
+    # pg per mg (weight normalization)
+    pg_per_mg = (Conc_pg_ml * Reconst_buffer_ml * Extraction_ratio * Dilution_factor_sample) / Weight_mg,
+    # pg per strand (strand count normalization)
+    pg_per_strand = (Conc_pg_ml * Reconst_buffer_ml * Extraction_ratio * Dilution_factor_sample) / Num_strands,
+    # Mass per strand (morphological metric)
+    mass_per_strand = Weight_mg / Num_strands
+  )
+
+# Summary of available data
+cat(&quot;Total samples with strand count data:&quot;, nrow(strand_data), &quot;\n&quot;)</code></pre>
+<pre><code>Total samples with strand count data: 60 </code></pre>
+<pre class="r"><code>cat(&quot;Subjects with strand count data:&quot;, paste(unique(strand_data$Person_clean), collapse = &quot;, &quot;), &quot;\n\n&quot;)</code></pre>
+<pre><code>Subjects with strand count data: Tina, Paloma, Shannon, Yemko </code></pre>
+<pre class="r"><code># Quality summary
+strand_data %&gt;%
+  count(Person_clean, Quality_flag) %&gt;%
+  pivot_wider(names_from = Quality_flag, values_from = n, values_fill = 0) %&gt;%
+  kable(caption = &quot;Sample Quality Summary by Subject&quot;) %&gt;%
+  kable_styling(bootstrap_options = c(&quot;striped&quot;, &quot;hover&quot;))</code></pre>
+<table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;">
+<caption>
+Sample Quality Summary by Subject
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Person_clean
+</th>
+<th style="text-align:right;">
+Above 80% binding
+</th>
+<th style="text-align:right;">
+Good
+</th>
+<th style="text-align:right;">
+High CV (&gt;15%)
+</th>
+<th style="text-align:right;">
+Under 20% binding
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Paloma
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:right;">
+5
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Shannon
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+18
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Tina
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Yemko
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+12
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="within-subject-consistency" class="section level1">
+<h1>1. Within-Subject Consistency</h1>
+<p>Test whether normalization method produces consistent cortisol values
+across different sample masses/strand counts for the same
+individual.</p>
+<p><strong>Expectation</strong>: If normalization works well, final
+cortisol values should be flat (consistent) across different input
+amounts.</p>
+<pre class="r"><code># Calculate per-subject summaries
+within_subject_summary &lt;- strand_data %&gt;%
+  group_by(Person_clean) %&gt;%
+  summarise(
+    n_samples = n(),
+    mean_pg_per_mg = mean(pg_per_mg, na.rm = TRUE),
+    sd_pg_per_mg = sd(pg_per_mg, na.rm = TRUE),
+    cv_pg_per_mg = (sd_pg_per_mg / mean_pg_per_mg) * 100,
+    mean_pg_per_strand = mean(pg_per_strand, na.rm = TRUE),
+    sd_pg_per_strand = sd(pg_per_strand, na.rm = TRUE),
+    cv_pg_per_strand = (sd_pg_per_strand / mean_pg_per_strand) * 100,
+    .groups = &quot;drop&quot;
+  )
+
+within_subject_summary %&gt;%
+  kable(digits = 2, caption = &quot;Within-Subject Consistency: Coefficient of Variation&quot;) %&gt;%
+  kable_styling(bootstrap_options = c(&quot;striped&quot;, &quot;hover&quot;))</code></pre>
+<table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;">
+<caption>
+Within-Subject Consistency: Coefficient of Variation
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Person_clean
+</th>
+<th style="text-align:right;">
+n_samples
+</th>
+<th style="text-align:right;">
+mean_pg_per_mg
+</th>
+<th style="text-align:right;">
+sd_pg_per_mg
+</th>
+<th style="text-align:right;">
+cv_pg_per_mg
+</th>
+<th style="text-align:right;">
+mean_pg_per_strand
+</th>
+<th style="text-align:right;">
+sd_pg_per_strand
+</th>
+<th style="text-align:right;">
+cv_pg_per_strand
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Paloma
+</td>
+<td style="text-align:right;">
+16
+</td>
+<td style="text-align:right;">
+10.01
+</td>
+<td style="text-align:right;">
+2.94
+</td>
+<td style="text-align:right;">
+29.42
+</td>
+<td style="text-align:right;">
+1.78
+</td>
+<td style="text-align:right;">
+0.45
+</td>
+<td style="text-align:right;">
+25.45
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Shannon
+</td>
+<td style="text-align:right;">
+20
+</td>
+<td style="text-align:right;">
+13.15
+</td>
+<td style="text-align:right;">
+2.34
+</td>
+<td style="text-align:right;">
+17.81
+</td>
+<td style="text-align:right;">
+2.12
+</td>
+<td style="text-align:right;">
+0.30
+</td>
+<td style="text-align:right;">
+14.00
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Tina
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:right;">
+20.72
+</td>
+<td style="text-align:right;">
+2.57
+</td>
+<td style="text-align:right;">
+12.41
+</td>
+<td style="text-align:right;">
+3.06
+</td>
+<td style="text-align:right;">
+0.34
+</td>
+<td style="text-align:right;">
+11.06
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Yemko
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:right;">
+199.72
+</td>
+<td style="text-align:right;">
+52.26
+</td>
+<td style="text-align:right;">
+26.17
+</td>
+<td style="text-align:right;">
+43.93
+</td>
+<td style="text-align:right;">
+12.64
+</td>
+<td style="text-align:right;">
+28.77
+</td>
+</tr>
+</tbody>
+</table>
+<div id="visualization-weight-normalization" class="section level2">
+<h2>Visualization: Weight Normalization</h2>
+<pre class="r"><code># Create sample labels sorted by weight
+plot_data_weight &lt;- strand_data %&gt;%
+  arrange(Person_clean, Weight_mg) %&gt;%
+  group_by(Person_clean) %&gt;%
+  mutate(Sample_ID = paste0(Person_clean, &quot;_&quot;, row_number())) %&gt;%
+  ungroup() %&gt;%
+  mutate(Sample_ID = fct_inorder(Sample_ID))
+ 
+
+p1 &lt;- plot_data_weight %&gt;%
+  filter(Person_clean != &quot;Yemko&quot;) %&gt;%
+  filter(Quality_flag != &quot;Above 80% binding&quot;) %&gt;%
+  ggplot(aes(x = mass_per_strand, y = pg_per_mg, color = Person_clean, fill = Person_clean, shape = Quality_flag)) +
+  geom_point(size = 3, alpha = 0.7) +
+  geom_smooth(aes(group = Person_clean), alpha = 0.3, method = &quot;lm&quot;) +
+  scale_color_manual(values = group_colors) +
+  scale_fill_manual(values = group_colors) +
+  scale_shape_manual(values = c(&quot;Good&quot; = 16, &quot;Low Quality&quot; = 1, 
+                                &quot;Under 20% binding&quot; = 2, &quot;Above 80% binding&quot; = 6,
+                                &quot;High CV (&gt;15%)&quot; = 4)) +
+ # facet_wrap(~Person_clean, scales = &quot;free&quot;, ncol = 2) +
+  labs(
+    title = &quot;Within-Subject Consistency: Weight Normalization&quot;,
+    subtitle = &quot;Flat line = good normalization (no mass-dependent bias). Samples sorted by weight.&quot;,
+    x = &quot;Mass per strand (mg)&quot;,
+    y = &quot;Cortisol Concentration (pg/mg)&quot;,
+    color = &quot;Subject&quot;,
+    shape = &quot;Quality&quot;
+  ) +
+  theme_bw() +
+  theme(
+    legend.position = &quot;bottom&quot;
+ #   axis.text.x = element_blank(),
+#    axis.ticks.x = element_blank()
+  )
+
+print(p1)</code></pre>
+<p><img src="figure/Results5_temp.Rmd/plot-weight-norm-1.png" width="960" style="display: block; margin: auto;" /></p>
+</div>
+<div id="visualization-strand-count-normalization"
+class="section level2">
+<h2>Visualization: Strand Count Normalization</h2>
+<pre class="r"><code># Create sample labels sorted by weight
+plot_data_strand &lt;- strand_data %&gt;%
+  arrange(Person_clean, Weight_mg) %&gt;%
+  group_by(Person_clean) %&gt;%
+  mutate(Sample_ID = paste0(Person_clean, &quot;_&quot;, row_number())) %&gt;%
+  ungroup() %&gt;%
+  mutate(Sample_ID = fct_inorder(Sample_ID))
+
+p2 &lt;- plot_data_strand %&gt;%
+  filter(Person_clean != &quot;Yemko&quot;) %&gt;%
+  filter(Quality_flag != &quot;Above 80% binding&quot;) %&gt;%
+  ggplot(aes(x = mass_per_strand, y = pg_per_strand, color = Person_clean, shape = Quality_flag, fill = Person_clean)) +
+  geom_point(size = 3, alpha = 0.7) +
+  geom_smooth(aes(group = Person_clean), method = &quot;lm&quot;, alpha = 0.3) +
+  scale_color_manual(values = group_colors) +
+  scale_fill_manual(values = group_colors) +
+  scale_shape_manual(values = c(&quot;Good&quot; = 16, &quot;Low Quality&quot; = 1, 
+                                &quot;Under 20% binding&quot; = 2, &quot;Above 80% binding&quot; = 6,
+                                &quot;High CV (&gt;15%)&quot; = 4)) +
+ # facet_wrap(~Person_clean, scales = &quot;free&quot;, ncol = 2) +
+  labs(
+    title = &quot;Within-Subject Consistency: Strand Count Normalization&quot;,
+    subtitle = &quot;Flat line = good normalization (no strand count-dependent bias). Samples sorted by weight.&quot;,
+    x = &quot;Mass per strand&quot;,
+    y = &quot;Cortisol Concentration (pg/strand)&quot;,
+    color = &quot;Subject&quot;,
+    shape = &quot;Quality&quot;
+  ) +
+  theme_bw() +
+  theme(
+    legend.position = &quot;bottom&quot;,
+  #  axis.text.x = element_blank(),
+ #   axis.ticks.x = element_blank()
+  )
+
+print(p2)</code></pre>
+<p><img src="figure/Results5_temp.Rmd/plot-strand-norm-1.png" width="960" style="display: block; margin: auto;" /></p>
+</div>
+<div id="barplots-by-num-of-strands" class="section level2">
+<h2>Barplots by num of strands</h2>
+<p><img src="figure/Results5_temp.Rmd/unnamed-chunk-1-1.png" width="960" style="display: block; margin: auto;" /><img src="figure/Results5_temp.Rmd/unnamed-chunk-1-2.png" width="960" style="display: block; margin: auto;" /><img src="figure/Results5_temp.Rmd/unnamed-chunk-1-3.png" width="960" style="display: block; margin: auto;" /></p>
+</div>
+<div id="barplots-by-person" class="section level2">
+<h2>Barplots by person</h2>
+<pre class="r"><code># Plot binding percentage 
+plot_bars(strand_data, 
+                 x_var = &quot;Category&quot;,
+                 y_var = &quot;Binding_perc&quot;, 
+                 group_var = &quot;Num_strands&quot;,
+                 title = &quot;Binding percentage&quot;,
+                 y_label = &quot;Mean Binding Percentage&quot;,
+                 colors = group_colors)</code></pre>
+<p><img src="figure/Results5_temp.Rmd/unnamed-chunk-2-1.png" width="960" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># Plot concentration
+plot_bars(strand_data, 
+                 x_var = &quot;Category&quot;,
+                 y_var = &quot;pg_per_strand&quot;, 
+                 y_label = &quot;Mean Concentration (pg/strand)&quot;,
+                 group_var = &quot;Num_strands&quot;,
+                 title = &quot;Cortisol Concentration by Strand&quot;,
+                 colors = group_colors)</code></pre>
+<p><img src="figure/Results5_temp.Rmd/unnamed-chunk-2-2.png" width="960" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># Plot with different grouping variable
+plot_bars(strand_data, 
+                 x_var = &quot;Category&quot;,
+                 y_var = &quot;pg_per_mg&quot;, 
+                 group_var = &quot;Num_strands&quot;,
+                 title = &quot;Cortisol Concentration by mg&quot;,
+                 y_label = &quot;Mean Concentration by mg&quot;,
+                 colors = group_colors)</code></pre>
+<p><img src="figure/Results5_temp.Rmd/unnamed-chunk-2-3.png" width="960" style="display: block; margin: auto;" /></p>
+</div>
+<div id="boxplots" class="section level2">
+<h2>Boxplots</h2>
+<pre class="r"><code># Plot cort per mg 
+p9 &lt;- strand_data %&gt;%
+  ggplot(aes(x = Person_clean, y = pg_per_mg, fill = Person_clean)) +
+  geom_boxplot(alpha = 0.6) +
+  geom_jitter(width = 0.2, alpha = 0.4, size = 2) +
+  scale_fill_manual(values = group_colors) +
+  labs(
+    title = &quot;.&quot;,
+    x = &quot;Subject&quot;,
+    y = &quot;Cortisol per mg&quot;
+  ) +
+  theme_bw() +
+  theme(legend.position = &quot;none&quot;)
+
+print(p9)</code></pre>
+<p><img src="figure/Results5_temp.Rmd/unnamed-chunk-3-1.png" width="960" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>p9 &lt;- strand_data %&gt;%
+  ggplot(aes(x = Person_clean, y = pg_per_strand, fill = Person_clean)) +
+  geom_boxplot(alpha = 0.6) +
+  geom_jitter(width = 0.2, alpha = 0.4, size = 2) +
+  scale_fill_manual(values = group_colors) +
+  labs(
+    title = &quot;.&quot;,
+    x = &quot;Subject&quot;,
+    y = &quot;Cortisol per strand&quot;
+  ) +
+  theme_bw() +
+  theme(legend.position = &quot;none&quot;)
+
+print(p9)</code></pre>
+<p><img src="figure/Results5_temp.Rmd/unnamed-chunk-3-2.png" width="960" style="display: block; margin: auto;" /></p>
+</div>
+<div id="statistical-test-mass-dependent-bias" class="section level2">
+<h2>Statistical Test: Mass-Dependent Bias</h2>
+<pre class="r"><code># Test for correlation between input and output for each normalization method
+bias_test &lt;- strand_data %&gt;%
+  group_by(Person_clean) %&gt;%
+  summarise(
+    # Weight normalization: correlation between mass and final pg/mg
+    cor_mass_pgmg = cor(Weight_mg, pg_per_mg, use = &quot;complete.obs&quot;),
+    p_mass_pgmg = cor.test(Weight_mg, pg_per_mg)$p.value,
+    # Strand normalization: correlation between strand count and final pg/strand
+    cor_strand_pgstrand = cor(Num_strands, pg_per_strand, use = &quot;complete.obs&quot;),
+    p_strand_pgstrand = cor.test(Num_strands, pg_per_strand)$p.value,
+    .groups = &quot;drop&quot;
+  )
+
+bias_test %&gt;%
+  kable(digits = 4, caption = &quot;Test for Mass/Strand-Dependent Bias (Correlation Test)&quot;) %&gt;%
+  kable_styling(bootstrap_options = c(&quot;striped&quot;, &quot;hover&quot;)) %&gt;%
+  footnote(general = &quot;High correlation = bias present. P &lt; 0.05 = significant bias.&quot;)</code></pre>
+<table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;border-bottom: 0;">
+<caption>
+Test for Mass/Strand-Dependent Bias (Correlation Test)
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Person_clean
+</th>
+<th style="text-align:right;">
+cor_mass_pgmg
+</th>
+<th style="text-align:right;">
+p_mass_pgmg
+</th>
+<th style="text-align:right;">
+cor_strand_pgstrand
+</th>
+<th style="text-align:right;">
+p_strand_pgstrand
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Paloma
+</td>
+<td style="text-align:right;">
+-0.4141
+</td>
+<td style="text-align:right;">
+0.2341
+</td>
+<td style="text-align:right;">
+-0.1521
+</td>
+<td style="text-align:right;">
+0.6748
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Shannon
+</td>
+<td style="text-align:right;">
+0.2404
+</td>
+<td style="text-align:right;">
+0.3366
+</td>
+<td style="text-align:right;">
+0.1264
+</td>
+<td style="text-align:right;">
+0.6172
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Tina
+</td>
+<td style="text-align:right;">
+-0.5112
+</td>
+<td style="text-align:right;">
+0.0894
+</td>
+<td style="text-align:right;">
+-0.4732
+</td>
+<td style="text-align:right;">
+0.1202
+</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td style="padding: 0; " colspan="100%">
+<span style="font-style: italic;">Note: </span>
+</td>
+</tr>
+<tr>
+<td style="padding: 0; " colspan="100%">
+<sup></sup> High correlation = bias present. P &lt; 0.05 = significant
+bias.
+</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+<div id="between-subject-comparison" class="section level1">
+<h1>2. Between-Subject Comparison</h1>
+<p>Compare variability across subjects when using equivalent inputs.</p>
+<p><strong>Goal</strong>: Lower CV = better normalization method (less
+methodological noise).</p>
+<pre class="r"><code># For each input level, calculate CV across subjects
+between_subject_weight &lt;- strand_data %&gt;%
+  group_by(Weight_mg) %&gt;%
+  filter(n_distinct(Person_clean) &gt;= 2) %&gt;%  # At least 2 subjects at this mass
+  summarise(
+    n_subjects = n_distinct(Person_clean),
+    mean_pg_per_mg = mean(pg_per_mg, na.rm = TRUE),
+    sd_pg_per_mg = sd(pg_per_mg, na.rm = TRUE),
+    cv_pg_per_mg = (sd_pg_per_mg / mean_pg_per_mg) * 100,
+    .groups = &quot;drop&quot;
+  )
+
+between_subject_strand &lt;- strand_data %&gt;%
+  group_by(Num_strands) %&gt;%
+  filter(n_distinct(Person_clean) &gt;= 2) %&gt;%  # At least 2 subjects at this strand count
+  summarise(
+    n_subjects = n_distinct(Person_clean),
+    mean_pg_per_strand = mean(pg_per_strand, na.rm = TRUE),
+    sd_pg_per_strand = sd(pg_per_strand, na.rm = TRUE),
+    cv_pg_per_strand = (sd_pg_per_strand / mean_pg_per_strand) * 100,
+    .groups = &quot;drop&quot;
+  )
+
+cat(&quot;Mean CV across subjects (weight normalization):&quot;, 
+    mean(between_subject_weight$cv_pg_per_mg, na.rm = TRUE), &quot;%\n&quot;)</code></pre>
+<pre><code>Mean CV across subjects (weight normalization): 23.97883 %</code></pre>
+<pre class="r"><code>cat(&quot;Mean CV across subjects (strand normalization):&quot;, 
+    mean(between_subject_strand$cv_pg_per_strand, na.rm = TRUE), &quot;%\n\n&quot;)</code></pre>
+<pre><code>Mean CV across subjects (strand normalization): 25.76372 %</code></pre>
+<pre class="r"><code># Plot CV by input level
+p3 &lt;- between_subject_weight %&gt;%
+  ggplot(aes(x = Weight_mg, y = cv_pg_per_mg)) +
+  geom_point(size = 3, color = &quot;darkblue&quot;) +
+  geom_line(color = &quot;darkblue&quot;, alpha = 0.5) +
+  geom_hline(yintercept = 15, linetype = &quot;dashed&quot;, color = &quot;red&quot;) +
+  labs(
+    title = &quot;Between-Subject Variability: Weight Normalization&quot;,
+    x = &quot;Hair Mass (mg)&quot;,
+    y = &quot;Coefficient of Variation (%)&quot;,
+    subtitle = &quot;Lower CV = less inter-subject noise&quot;
+  ) +
+  theme_bw()
+
+p4 &lt;- between_subject_strand %&gt;%
+  ggplot(aes(x = Num_strands, y = cv_pg_per_strand)) +
+  geom_point(size = 3, color = &quot;darkgreen&quot;) +
+  geom_line(color = &quot;darkgreen&quot;, alpha = 0.5) +
+  geom_hline(yintercept = 15, linetype = &quot;dashed&quot;, color = &quot;red&quot;) +
+  labs(
+    title = &quot;Between-Subject Variability: Strand Count Normalization&quot;,
+    x = &quot;Number of Hair Strands&quot;,
+    y = &quot;Coefficient of Variation (%)&quot;,
+    subtitle = &quot;Lower CV = less inter-subject noise&quot;
+  ) +
+  theme_bw()
+
+print(p3)</code></pre>
+<p><img src="figure/Results5_temp.Rmd/plot-between-subject-1.png" width="960" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>print(p4)</code></pre>
+<p><img src="figure/Results5_temp.Rmd/plot-between-subject-2.png" width="960" style="display: block; margin: auto;" /></p>
+</div>
+<div id="residual-analysis" class="section level1">
+<h1>3. Residual Analysis</h1>
+<p>Test which variable (mass or strand count) better predicts binding
+percentage variability.</p>
+<p><strong>Goal</strong>: Identify which normalization factor better
+captures biological signal.</p>
+<pre class="r"><code># Filter data for modeling (remove NA, NaN, Inf values)
+model_data &lt;- strand_data %&gt;%
+  filter(
+    !is.na(Binding_perc), !is.na(Weight_mg), !is.na(Num_strands), !is.na(mass_per_strand),
+    is.finite(Binding_perc), is.finite(Weight_mg), is.finite(Num_strands), is.finite(mass_per_strand)
+  )
+
+cat(&quot;Samples available for modeling:&quot;, nrow(model_data), &quot;out of&quot;, nrow(strand_data), &quot;\n\n&quot;)</code></pre>
+<pre><code>Samples available for modeling: 40 out of 40 </code></pre>
+<pre class="r"><code># Model 1: Binding % ~ Mass
+model_mass &lt;- lm(Binding_perc ~ Weight_mg + Person_clean, data = model_data)
+
+# Model 2: Binding % ~ Strand Count
+model_strand &lt;- lm(Binding_perc ~ Num_strands + Person_clean, data = model_data)
+
+# Model 3: Binding % ~ Mass + Strand Count
+model_both &lt;- lm(Binding_perc ~ Weight_mg + Num_strands + Person_clean, data = model_data)
+
+# Model 4: Binding % ~ Mass per Strand (derived metric)
+model_mass_per_strand &lt;- lm(Binding_perc ~ mass_per_strand + Person_clean, data = model_data)
+
+# Model 5: Binding % ~ Mass * Strand Count
+model_interaction &lt;- lm(Binding_perc ~ Weight_mg * Num_strands + Person_clean, data = model_data)
+
+# Model 6: person mediates effect of weight
+model_full &lt;- lm(Binding_perc ~ 
+                 Weight_mg * Num_strands + 
+                 Person_clean + 
+                 Weight_mg:Person_clean,
+                 data = model_data)
+
+# Model 7: like 5 but centered
+model_centered &lt;- lm(Binding_perc ~ 
+                     scale(Weight_mg, scale = FALSE) * 
+                     scale(Num_strands, scale = FALSE) + 
+                     Person_clean,
+                     data = model_data)
+
+
+
+# Compare models
+model_comparison &lt;- tibble(
+  Model = c(&quot;Mass only&quot;, &quot;Strand count only&quot;, &quot;Mass + Strand count&quot;, &quot;Mass per strand&quot;, &quot;Interaction Mass x Strand&quot;, &quot;Weight x Person&quot;, &quot;Centered Interaction Mass x Strand&quot;),
+  R_squared = c(
+    summary(model_mass)$r.squared,
+    summary(model_strand)$r.squared,
+    summary(model_both)$r.squared,
+    summary(model_mass_per_strand)$r.squared,
+    summary(model_interaction)$r.squared,
+    summary(model_full)$r.squared,
+        summary(model_centered)$r.squared
+  ),
+  Adj_R_squared = c(
+    summary(model_mass)$adj.r.squared,
+    summary(model_strand)$adj.r.squared,
+    summary(model_both)$adj.r.squared,
+    summary(model_mass_per_strand)$adj.r.squared,
+    summary(model_interaction)$adj.r.squared,
+    summary(model_full)$adj.r.squared,
+        summary(model_centered)$adj.r.squared
+  ),
+  AIC = c(
+    AIC(model_mass),
+    AIC(model_strand),
+    AIC(model_both),
+    AIC(model_mass_per_strand),
+    AIC(model_interaction),
+    AIC(model_full),
+        AIC(model_centered)
+  ),
+  Residual_SE = c(
+    summary(model_mass)$sigma,
+    summary(model_strand)$sigma,
+    summary(model_both)$sigma,
+    summary(model_mass_per_strand)$sigma,
+    summary(model_interaction)$sigma,
+    summary(model_full)$sigma,
+      summary(model_centered)$sigma
+  )
+)
+
+summary(model_interaction)</code></pre>
+<pre><code>
+Call:
+lm(formula = Binding_perc ~ Weight_mg * Num_strands + Person_clean, 
+    data = model_data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-10.576  -1.246  -0.013   1.468   7.533 
+
+Coefficients:
+                       Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)           98.713956   5.214699  18.930  &lt; 2e-16 ***
+Weight_mg              0.872943   0.972191   0.898  0.37555    
+Num_strands           -0.891648   0.123382  -7.227 2.31e-08 ***
+Person_cleanShannon   -0.977584   2.223128  -0.440  0.66291    
+Person_cleanTina      -8.144992   2.744133  -2.968  0.00546 ** 
+Weight_mg:Num_strands  0.017174   0.006451   2.662  0.01177 *  
+---
+Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+
+Residual standard error: 3.654 on 34 degrees of freedom
+Multiple R-squared:  0.9087,    Adjusted R-squared:  0.8952 
+F-statistic: 67.65 on 5 and 34 DF,  p-value: &lt; 2.2e-16</code></pre>
+<pre class="r"><code>summary(model_full)</code></pre>
+<pre><code>
+Call:
+lm(formula = Binding_perc ~ Weight_mg * Num_strands + Person_clean + 
+    Weight_mg:Person_clean, data = model_data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-9.3869 -1.3511 -0.0974  1.6715  8.1081 
+
+Coefficients:
+                                Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)                   107.262635   8.004228  13.401 1.13e-14 ***
+Weight_mg                       1.114157   1.012991   1.100  0.27960    
+Num_strands                    -1.099652   0.190891  -5.761 2.17e-06 ***
+Person_cleanShannon            -9.438128   6.374152  -1.481  0.14847    
+Person_cleanTina              -14.391593   5.779854  -2.490  0.01816 *  
+Weight_mg:Num_strands           0.020908   0.007003   2.985  0.00539 ** 
+Weight_mg:Person_cleanShannon   0.767119   0.549607   1.396  0.17240    
+Weight_mg:Person_cleanTina      0.630845   0.487420   1.294  0.20484    
+---
+Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+
+Residual standard error: 3.651 on 32 degrees of freedom
+Multiple R-squared:  0.9142,    Adjusted R-squared:  0.8954 
+F-statistic:  48.7 on 7 and 32 DF,  p-value: 2.792e-15</code></pre>
+<pre class="r"><code>summary(model_centered)</code></pre>
+<pre><code>
+Call:
+lm(formula = Binding_perc ~ scale(Weight_mg, scale = FALSE) * 
+    scale(Num_strands, scale = FALSE) + Person_clean, data = model_data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-10.576  -1.246  -0.013   1.468   7.533 
+
+Coefficients:
+                                                                   Estimate
+(Intercept)                                                       59.766949
+scale(Weight_mg, scale = FALSE)                                    2.096626
+scale(Num_strands, scale = FALSE)                                 -0.690277
+Person_cleanShannon                                               -0.977584
+Person_cleanTina                                                  -8.144992
+scale(Weight_mg, scale = FALSE):scale(Num_strands, scale = FALSE)  0.017174
+                                                                  Std. Error
+(Intercept)                                                         1.943330
+scale(Weight_mg, scale = FALSE)                                     0.751392
+scale(Num_strands, scale = FALSE)                                   0.122218
+Person_cleanShannon                                                 2.223128
+Person_cleanTina                                                    2.744133
+scale(Weight_mg, scale = FALSE):scale(Num_strands, scale = FALSE)   0.006451
+                                                                  t value
+(Intercept)                                                        30.755
+scale(Weight_mg, scale = FALSE)                                     2.790
+scale(Num_strands, scale = FALSE)                                  -5.648
+Person_cleanShannon                                                -0.440
+Person_cleanTina                                                   -2.968
+scale(Weight_mg, scale = FALSE):scale(Num_strands, scale = FALSE)   2.662
+                                                                  Pr(&gt;|t|)    
+(Intercept)                                                        &lt; 2e-16 ***
+scale(Weight_mg, scale = FALSE)                                    0.00857 ** 
+scale(Num_strands, scale = FALSE)                                 2.47e-06 ***
+Person_cleanShannon                                                0.66291    
+Person_cleanTina                                                   0.00546 ** 
+scale(Weight_mg, scale = FALSE):scale(Num_strands, scale = FALSE)  0.01177 *  
+---
+Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+
+Residual standard error: 3.654 on 34 degrees of freedom
+Multiple R-squared:  0.9087,    Adjusted R-squared:  0.8952 
+F-statistic: 67.65 on 5 and 34 DF,  p-value: &lt; 2.2e-16</code></pre>
+<pre class="r"><code>model_comparison %&gt;%
+  arrange(AIC) %&gt;%
+  kable(digits = 3, caption = &quot;Model Comparison: Predicting Binding Percentage&quot;) %&gt;%
+  kable_styling(bootstrap_options = c(&quot;striped&quot;, &quot;hover&quot;)) %&gt;%
+  footnote(general = &quot;Higher R² and lower AIC = better model fit&quot;)</code></pre>
+<table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;border-bottom: 0;">
+<caption>
+Model Comparison: Predicting Binding Percentage
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Model
+</th>
+<th style="text-align:right;">
+R_squared
+</th>
+<th style="text-align:right;">
+Adj_R_squared
+</th>
+<th style="text-align:right;">
+AIC
+</th>
+<th style="text-align:right;">
+Residual_SE
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Interaction Mass x Strand
+</td>
+<td style="text-align:right;">
+0.909
+</td>
+<td style="text-align:right;">
+0.895
+</td>
+<td style="text-align:right;">
+224.679
+</td>
+<td style="text-align:right;">
+3.654
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Centered Interaction Mass x Strand
+</td>
+<td style="text-align:right;">
+0.909
+</td>
+<td style="text-align:right;">
+0.895
+</td>
+<td style="text-align:right;">
+224.679
+</td>
+<td style="text-align:right;">
+3.654
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Weight x Person
+</td>
+<td style="text-align:right;">
+0.914
+</td>
+<td style="text-align:right;">
+0.895
+</td>
+<td style="text-align:right;">
+226.185
+</td>
+<td style="text-align:right;">
+3.651
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Mass + Strand count
+</td>
+<td style="text-align:right;">
+0.890
+</td>
+<td style="text-align:right;">
+0.877
+</td>
+<td style="text-align:right;">
+230.253
+</td>
+<td style="text-align:right;">
+3.959
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Strand count only
+</td>
+<td style="text-align:right;">
+0.856
+</td>
+<td style="text-align:right;">
+0.844
+</td>
+<td style="text-align:right;">
+238.960
+</td>
+<td style="text-align:right;">
+4.463
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Mass only
+</td>
+<td style="text-align:right;">
+0.768
+</td>
+<td style="text-align:right;">
+0.749
+</td>
+<td style="text-align:right;">
+257.962
+</td>
+<td style="text-align:right;">
+5.659
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Mass per strand
+</td>
+<td style="text-align:right;">
+0.175
+</td>
+<td style="text-align:right;">
+0.106
+</td>
+<td style="text-align:right;">
+308.737
+</td>
+<td style="text-align:right;">
+10.675
+</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td style="padding: 0; " colspan="100%">
+<span style="font-style: italic;">Note: </span>
+</td>
+</tr>
+<tr>
+<td style="padding: 0; " colspan="100%">
+<sup></sup> Higher R² and lower AIC = better model fit
+</td>
+</tr>
+</tfoot>
+</table>
+<div id="model-coefficients" class="section level2">
+<h2>Model Coefficients</h2>
+<pre class="r"><code># Display coefficients for the combined model
+tidy(model_both) %&gt;%
+  kable(digits = 4, caption = &quot;Coefficients: Binding % ~ Mass + Strand Count&quot;) %&gt;%
+  kable_styling(bootstrap_options = c(&quot;striped&quot;, &quot;hover&quot;))</code></pre>
+<table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;">
+<caption>
+Coefficients: Binding % ~ Mass + Strand Count
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+term
+</th>
+<th style="text-align:right;">
+estimate
+</th>
+<th style="text-align:right;">
+std.error
+</th>
+<th style="text-align:right;">
+statistic
+</th>
+<th style="text-align:right;">
+p.value
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+(Intercept)
+</td>
+<td style="text-align:right;">
+87.1213
+</td>
+<td style="text-align:right;">
+3.1086
+</td>
+<td style="text-align:right;">
+28.0258
+</td>
+<td style="text-align:right;">
+0.0000
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Weight_mg
+</td>
+<td style="text-align:right;">
+2.5869
+</td>
+<td style="text-align:right;">
+0.7893
+</td>
+<td style="text-align:right;">
+3.2775
+</td>
+<td style="text-align:right;">
+0.0024
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Num_strands
+</td>
+<td style="text-align:right;">
+-0.7859
+</td>
+<td style="text-align:right;">
+0.1266
+</td>
+<td style="text-align:right;">
+-6.2095
+</td>
+<td style="text-align:right;">
+0.0000
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Person_cleanShannon
+</td>
+<td style="text-align:right;">
+-0.8082
+</td>
+<td style="text-align:right;">
+2.4077
+</td>
+<td style="text-align:right;">
+-0.3357
+</td>
+<td style="text-align:right;">
+0.7391
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Person_cleanTina
+</td>
+<td style="text-align:right;">
+-7.1792
+</td>
+<td style="text-align:right;">
+2.9471
+</td>
+<td style="text-align:right;">
+-2.4360
+</td>
+<td style="text-align:right;">
+0.0201
+</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code>anova(model_interaction, model_full)</code></pre>
+<pre><code>Analysis of Variance Table
+
+Model 1: Binding_perc ~ Weight_mg * Num_strands + Person_clean
+Model 2: Binding_perc ~ Weight_mg * Num_strands + Person_clean + Weight_mg:Person_clean
+  Res.Df    RSS Df Sum of Sq      F Pr(&gt;F)
+1     34 453.94                           
+2     32 426.51  2    27.437 1.0293 0.3688</code></pre>
+</div>
+<div id="residual-plots" class="section level2">
+<h2>Residual Plots</h2>
+<pre class="r"><code># Add residuals to data
+model_data_with_resid  &lt;- model_data %&gt;%
+  mutate(
+    resid_mass = residuals(model_mass),
+    resid_strand = residuals(model_strand),
+    resid_both = residuals(model_both)
+  )
+
+# Plot residuals
+p5 &lt;- model_data_with_resid  %&gt;%
+  ggplot(aes(x = Weight_mg, y = resid_mass, color = Person_clean)) +
+  geom_point(size = 2, alpha = 0.6) +
+  geom_hline(yintercept = 0, linetype = &quot;dashed&quot;) +
+  scale_color_manual(values = group_colors) +
+  labs(
+    title = &quot;Residuals: Mass-Only Model&quot;,
+    x = &quot;Hair Mass (mg)&quot;,
+    y = &quot;Residuals&quot;
+  ) +
+  theme_bw()
+
+p6 &lt;- model_data_with_resid  %&gt;%
+  ggplot(aes(x = Num_strands, y = resid_strand, color = Person_clean)) +
+  geom_point(size = 2, alpha = 0.6) +
+  geom_hline(yintercept = 0, linetype = &quot;dashed&quot;) +
+  scale_color_manual(values = group_colors) +
+  labs(
+    title = &quot;Residuals: Strand Count-Only Model&quot;,
+    x = &quot;Number of Strands&quot;,
+    y = &quot;Residuals&quot;
+  ) +
+  theme_bw()
+
+p7 &lt;- model_data_with_resid  %&gt;%
+  ggplot(aes(x = fitted(model_both), y = resid_both, color = Person_clean)) +
+  geom_point(size = 2, alpha = 0.6) +
+  geom_hline(yintercept = 0, linetype = &quot;dashed&quot;) +
+  scale_color_manual(values = group_colors) +
+  labs(
+    title = &quot;Residuals: Combined Model (Mass + Strand Count)&quot;,
+    x = &quot;Fitted Values&quot;,
+    y = &quot;Residuals&quot;
+  ) +
+  theme_bw()
+
+print(p5)</code></pre>
+<p><img src="figure/Results5_temp.Rmd/residual-plots-1.png" width="960" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>print(p6)</code></pre>
+<p><img src="figure/Results5_temp.Rmd/residual-plots-2.png" width="960" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>print(p7)</code></pre>
+<p><img src="figure/Results5_temp.Rmd/residual-plots-3.png" width="960" style="display: block; margin: auto;" /></p>
+</div>
+</div>
+<div id="additional-analysis-hair-morphology" class="section level1">
+<h1>4. Additional Analysis: Hair Morphology</h1>
+<p>Examine the relationship between hair mass and strand count across
+subjects.</p>
+<pre class="r"><code># Calculate mass per strand statistics
+morphology_summary &lt;- strand_data %&gt;%
+  group_by(Person_clean) %&gt;%
+  summarise(
+    n = n(),
+    mean_mass_per_strand = mean(mass_per_strand, na.rm = TRUE),
+    sd_mass_per_strand = sd(mass_per_strand, na.rm = TRUE),
+    min_mass_per_strand = min(mass_per_strand, na.rm = TRUE),
+    max_mass_per_strand = max(mass_per_strand, na.rm = TRUE),
+    .groups = &quot;drop&quot;
+  )
+
+morphology_summary %&gt;%
+  kable(digits = 4, caption = &quot;Hair Morphology: Mass per Strand by Subject&quot;) %&gt;%
+  kable_styling(bootstrap_options = c(&quot;striped&quot;, &quot;hover&quot;))</code></pre>
+<table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;">
+<caption>
+Hair Morphology: Mass per Strand by Subject
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Person_clean
+</th>
+<th style="text-align:right;">
+n
+</th>
+<th style="text-align:right;">
+mean_mass_per_strand
+</th>
+<th style="text-align:right;">
+sd_mass_per_strand
+</th>
+<th style="text-align:right;">
+min_mass_per_strand
+</th>
+<th style="text-align:right;">
+max_mass_per_strand
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Paloma
+</td>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:right;">
+0.1840
+</td>
+<td style="text-align:right;">
+0.0143
+</td>
+<td style="text-align:right;">
+0.16
+</td>
+<td style="text-align:right;">
+0.20
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Shannon
+</td>
+<td style="text-align:right;">
+18
+</td>
+<td style="text-align:right;">
+0.1626
+</td>
+<td style="text-align:right;">
+0.0102
+</td>
+<td style="text-align:right;">
+0.15
+</td>
+<td style="text-align:right;">
+0.18
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Tina
+</td>
+<td style="text-align:right;">
+12
+</td>
+<td style="text-align:right;">
+0.1483
+</td>
+<td style="text-align:right;">
+0.0094
+</td>
+<td style="text-align:right;">
+0.14
+</td>
+<td style="text-align:right;">
+0.16
+</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code># Plot mass vs strand count relationship
+p8 &lt;- strand_data %&gt;%
+  ggplot(aes(x = Num_strands, y = Weight_mg, color = Person_clean)) +
+  geom_point(size = 3, alpha = 0.7) +
+  geom_smooth(method = &quot;lm&quot;, se = TRUE, alpha = 0.2) +
+  scale_color_manual(values = group_colors) +
+  labs(
+    title = &quot;Hair Morphology: Mass-Strand Relationship&quot;,
+    subtitle = &quot;Different slopes = different hair thickness/density&quot;,
+    x = &quot;Number of Hair Strands&quot;,
+    y = &quot;Hair Mass (mg)&quot;,
+    color = &quot;Subject&quot;
+  ) +
+  theme_bw() +
+  theme(legend.position = &quot;bottom&quot;)
+
+print(p8)</code></pre>
+<p><img src="figure/Results5_temp.Rmd/plot-morphology-1.png" width="960" style="display: block; margin: auto;" /></p>
+<pre class="r"><code># Plot mass per strand distribution
+p9 &lt;- strand_data %&gt;%
+  ggplot(aes(x = Person_clean, y = mass_per_strand, fill = Person_clean)) +
+  geom_boxplot(alpha = 0.6) +
+  geom_jitter(width = 0.2, alpha = 0.4, size = 2) +
+  scale_fill_manual(values = group_colors) +
+  labs(
+    title = &quot;Hair Morphology: Mass per Strand Distribution&quot;,
+    x = &quot;Subject&quot;,
+    y = &quot;Mass per Strand (mg/strand)&quot;
+  ) +
+  theme_bw() +
+  theme(legend.position = &quot;none&quot;)
+
+print(p9)</code></pre>
+<p><img src="figure/Results5_temp.Rmd/plot-morphology-2.png" width="960" style="display: block; margin: auto;" /></p>
+</div>
+<div id="summary-and-recommendations" class="section level1">
+<h1>5. Summary and Recommendations</h1>
+<pre class="r"><code>cat(&quot;=== ANALYSIS SUMMARY ===\n\n&quot;)</code></pre>
+<pre><code>=== ANALYSIS SUMMARY ===</code></pre>
+<pre class="r"><code>cat(&quot;1. WITHIN-SUBJECT CONSISTENCY:\n&quot;)</code></pre>
+<pre><code>1. WITHIN-SUBJECT CONSISTENCY:</code></pre>
+<pre class="r"><code>cat(&quot;   Weight normalization CV range:&quot;, 
+    round(min(within_subject_summary$cv_pg_per_mg, na.rm = TRUE), 2), &quot;-&quot;,
+    round(max(within_subject_summary$cv_pg_per_mg, na.rm = TRUE), 2), &quot;%\n&quot;)</code></pre>
+<pre><code>   Weight normalization CV range: 12.41 - 29.42 %</code></pre>
+<pre class="r"><code>cat(&quot;   Strand normalization CV range:&quot;, 
+    round(min(within_subject_summary$cv_pg_per_strand, na.rm = TRUE), 2), &quot;-&quot;,
+    round(max(within_subject_summary$cv_pg_per_strand, na.rm = TRUE), 2), &quot;%\n\n&quot;)</code></pre>
+<pre><code>   Strand normalization CV range: 11.06 - 28.77 %</code></pre>
+<pre class="r"><code>cat(&quot;2. BETWEEN-SUBJECT COMPARISON:\n&quot;)</code></pre>
+<pre><code>2. BETWEEN-SUBJECT COMPARISON:</code></pre>
+<pre class="r"><code>cat(&quot;   Mean CV (weight):&quot;, 
+    round(mean(between_subject_weight$cv_pg_per_mg, na.rm = TRUE), 2), &quot;%\n&quot;)</code></pre>
+<pre><code>   Mean CV (weight): 23.98 %</code></pre>
+<pre class="r"><code>cat(&quot;   Mean CV (strand):&quot;, 
+    round(mean(between_subject_strand$cv_pg_per_strand, na.rm = TRUE), 2), &quot;%\n\n&quot;)</code></pre>
+<pre><code>   Mean CV (strand): 25.76 %</code></pre>
+<pre class="r"><code>cat(&quot;3. RESIDUAL ANALYSIS (R-squared):\n&quot;)</code></pre>
+<pre><code>3. RESIDUAL ANALYSIS (R-squared):</code></pre>
+<pre class="r"><code>cat(&quot;   Mass only:&quot;, round(summary(model_mass)$r.squared, 3), &quot;\n&quot;)</code></pre>
+<pre><code>   Mass only: 0.768 </code></pre>
+<pre class="r"><code>cat(&quot;   Strand count only:&quot;, round(summary(model_strand)$r.squared, 3), &quot;\n&quot;)</code></pre>
+<pre><code>   Strand count only: 0.856 </code></pre>
+<pre class="r"><code>cat(&quot;   Mass + Strand count:&quot;, round(summary(model_both)$r.squared, 3), &quot;\n&quot;)</code></pre>
+<pre><code>   Mass + Strand count: 0.89 </code></pre>
+<pre class="r"><code>cat(&quot;   Mass per strand:&quot;, round(summary(model_mass_per_strand)$r.squared, 3), &quot;\n\n&quot;)</code></pre>
+<pre><code>   Mass per strand: 0.175 </code></pre>
+<pre class="r"><code>cat(&quot;4. HAIR MORPHOLOGY:\n&quot;)</code></pre>
+<pre><code>4. HAIR MORPHOLOGY:</code></pre>
+<pre class="r"><code>cat(&quot;   Mass per strand differs by&quot;, 
+    round(max(morphology_summary$mean_mass_per_strand) / 
+          min(morphology_summary$mean_mass_per_strand), 2), 
+    &quot;fold across subjects\n&quot;)</code></pre>
+<pre><code>   Mass per strand differs by 1.24 fold across subjects</code></pre>
+</div>
+<div id="session-info" class="section level1">
+<h1>Session Info</h1>
+<pre class="r"><code>sessionInfo()</code></pre>
+<pre><code>R version 4.5.2 (2025-10-31)
+Platform: aarch64-apple-darwin20
+Running under: macOS Tahoe 26.2
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: America/Detroit
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+ [1] kableExtra_1.4.0 knitr_1.50       broom_1.0.8      lubridate_1.9.4 
+ [5] forcats_1.0.0    stringr_1.5.1    dplyr_1.1.4      purrr_1.0.4     
+ [9] readr_2.1.5      tidyr_1.3.1      tibble_3.2.1     ggplot2_4.0.0   
+[13] tidyverse_2.0.0  workflowr_1.7.1 
+
+loaded via a namespace (and not attached):
+ [1] gtable_0.3.6       xfun_0.52          bslib_0.9.0        processx_3.8.6    
+ [5] lattice_0.22-7     callr_3.7.6        tzdb_0.5.0         vctrs_0.6.5       
+ [9] tools_4.5.2        ps_1.9.1           generics_0.1.3     parallel_4.5.2    
+[13] pkgconfig_2.0.3    Matrix_1.7-4       RColorBrewer_1.1-3 S7_0.2.0          
+[17] lifecycle_1.0.4    compiler_4.5.2     farver_2.1.2       git2r_0.36.2      
+[21] textshaping_1.0.0  getPass_0.2-4      httpuv_1.6.16      htmltools_0.5.8.1 
+[25] sass_0.4.10        yaml_2.3.10        later_1.4.2        pillar_1.10.2     
+[29] crayon_1.5.3       jquerylib_0.1.4    whisker_0.4.1      cachem_1.1.0      
+[33] nlme_3.1-168       tidyselect_1.2.1   digest_0.6.37      stringi_1.8.7     
+[37] labeling_0.4.3     splines_4.5.2      rprojroot_2.1.1    fastmap_1.2.0     
+[41] grid_4.5.2         cli_3.6.4          magrittr_2.0.3     withr_3.0.2       
+[45] scales_1.4.0       promises_1.3.2     backports_1.5.0    bit64_4.6.0-1     
+[49] timechange_0.3.0   rmarkdown_2.29     httr_1.4.7         bit_4.6.0         
+[53] hms_1.1.3          evaluate_1.0.3     viridisLite_0.4.2  mgcv_1.9-3        
+[57] rlang_1.1.6        Rcpp_1.0.14        glue_1.8.0         xml2_1.3.8        
+[61] svglite_2.2.1      rstudioapi_0.17.1  vroom_1.6.5        jsonlite_2.0.0    
+[65] R6_2.6.1           systemfonts_1.2.3  fs_1.6.6          </code></pre>
+<br>
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
+<span class="glyphicon glyphicon-wrench" aria-hidden="true"></span>
+Session information
+</button>
+</p>
+<div id="workflowr-sessioninfo" class="collapse">
+<pre class="r"><code>sessionInfo()</code></pre>
+<pre><code>R version 4.5.2 (2025-10-31)
+Platform: aarch64-apple-darwin20
+Running under: macOS Tahoe 26.2
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: America/Detroit
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+ [1] kableExtra_1.4.0 knitr_1.50       broom_1.0.8      lubridate_1.9.4 
+ [5] forcats_1.0.0    stringr_1.5.1    dplyr_1.1.4      purrr_1.0.4     
+ [9] readr_2.1.5      tidyr_1.3.1      tibble_3.2.1     ggplot2_4.0.0   
+[13] tidyverse_2.0.0  workflowr_1.7.1 
+
+loaded via a namespace (and not attached):
+ [1] gtable_0.3.6       xfun_0.52          bslib_0.9.0        processx_3.8.6    
+ [5] lattice_0.22-7     callr_3.7.6        tzdb_0.5.0         vctrs_0.6.5       
+ [9] tools_4.5.2        ps_1.9.1           generics_0.1.3     parallel_4.5.2    
+[13] pkgconfig_2.0.3    Matrix_1.7-4       RColorBrewer_1.1-3 S7_0.2.0          
+[17] lifecycle_1.0.4    compiler_4.5.2     farver_2.1.2       git2r_0.36.2      
+[21] textshaping_1.0.0  getPass_0.2-4      httpuv_1.6.16      htmltools_0.5.8.1 
+[25] sass_0.4.10        yaml_2.3.10        later_1.4.2        pillar_1.10.2     
+[29] crayon_1.5.3       jquerylib_0.1.4    whisker_0.4.1      cachem_1.1.0      
+[33] nlme_3.1-168       tidyselect_1.2.1   digest_0.6.37      stringi_1.8.7     
+[37] labeling_0.4.3     splines_4.5.2      rprojroot_2.1.1    fastmap_1.2.0     
+[41] grid_4.5.2         cli_3.6.4          magrittr_2.0.3     withr_3.0.2       
+[45] scales_1.4.0       promises_1.3.2     backports_1.5.0    bit64_4.6.0-1     
+[49] timechange_0.3.0   rmarkdown_2.29     httr_1.4.7         bit_4.6.0         
+[53] hms_1.1.3          evaluate_1.0.3     viridisLite_0.4.2  mgcv_1.9-3        
+[57] rlang_1.1.6        Rcpp_1.0.14        glue_1.8.0         xml2_1.3.8        
+[61] svglite_2.2.1      rstudioapi_0.17.1  vroom_1.6.5        jsonlite_2.0.0    
+[65] R6_2.6.1           systemfonts_1.2.3  fs_1.6.6          </code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- Adjust MathJax settings so that all math formulae are shown using
+TeX fonts only; see
+https://docs.mathjax.org/en/latest/web/configuration.html. This will make
+the presentation more consistent at the cost of the webpage sometimes
+taking slightly longer to load. Note that this only works because the
+footer is added to webpages before the MathJax javascript. -->
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,724 @@
+---
+title: "Hair Cortisol Normalization: Weight vs Strand Count"
+author: "Analysis"
+date: "`r Sys.Date()`"
+output: 
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+editor_options: 
+  chunk_output_type: console
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.width = 10, fig.height = 6)
+```
+
+# Load Libraries and Data
+
+```{r load-libraries, echo = FALSE}
+library(tidyverse)
+library(broom)
+library(knitr)
+library(kableExtra)
+# Define color palette for subjects
+source("./code/plot_config.R")
+```
+
+```{r load-data}
+# Load the data
+data <- read_csv("/Users/palomacz/Documents/GitHub/HairCortMethods/data/Merged_ELISA_results_ALLPLATES.csv")
+```
+
+# Data Preparation
+
+```{r prepare-data}
+# Filter and prepare data
+data <- data %>% 
+  filter(Plate_num == 10) %>%
+  filter(Subcategory == "HairCount") %>%
+  filter(Sample != "P400", Sample != "T100C", Sample != "T100D")
+
+
+analysis_data <- data %>%
+  filter(
+    # Include main subjects and HairCount categories
+    Person %in% c("Paloma", "Tina", "Shannon", "Yemko", 
+                  "HairCount-Paloma", "HairCount-Tina") |
+    Category == "Std" | Subcategory == "Std"
+  ) %>%
+  # Clean up person names (remove HairCount- prefix for consistency)
+  mutate(
+    Person_clean = case_when(
+      str_detect(Person, "HairCount-") ~ str_remove(Person, "HairCount-"),
+      Person %in% c("Std", "StdP") ~ "Standard",
+      TRUE ~ Person
+    ),
+    # Create quality flag
+    Quality_flag = case_when(
+      Subcategory == "LowQual" ~ "Low Quality",
+      Binding_perc_categ == "UNDER 20% binding" ~ "Under 20% binding",
+      Binding_perc_categ == "ABOVE 80% binding" ~ "Above 80% binding",
+      CV_perc > 15 ~ "High CV (>15%)",
+      TRUE ~ "Good"
+    )
+  )
+
+# Filter for samples with strand count data (for normalization comparison)
+strand_data <- analysis_data %>%
+  filter(!is.na(Num_strands), !is.na(Weight_mg), Person_clean != "Standard") %>%
+  # Calculate normalized values from Conc_pg_ml
+  mutate(
+    # pg per mg (weight normalization)
+    pg_per_mg = (Conc_pg_ml * Reconst_buffer_ml * Extraction_ratio * Dilution_factor_sample) / Weight_mg,
+    # pg per strand (strand count normalization)
+    pg_per_strand = (Conc_pg_ml * Reconst_buffer_ml * Extraction_ratio * Dilution_factor_sample) / Num_strands,
+    # Mass per strand (morphological metric)
+    mass_per_strand = Weight_mg / Num_strands
+  )
+
+# Summary of available data
+cat("Total samples with strand count data:", nrow(strand_data), "\n")
+cat("Subjects with strand count data:", paste(unique(strand_data$Person_clean), collapse = ", "), "\n\n")
+
+# Quality summary
+strand_data %>%
+  count(Person_clean, Quality_flag) %>%
+  pivot_wider(names_from = Quality_flag, values_from = n, values_fill = 0) %>%
+  kable(caption = "Sample Quality Summary by Subject") %>%
+  kable_styling(bootstrap_options = c("striped", "hover"))
+```
+
+# 1. Within-Subject Consistency
+
+Test whether normalization method produces consistent cortisol values across different sample masses/strand counts for the same individual.
+
+**Expectation**: If normalization works well, final cortisol values should be flat (consistent) across different input amounts.
+
+```{r within-subject-consistency}
+# Calculate per-subject summaries
+within_subject_summary <- strand_data %>%
+  group_by(Person_clean) %>%
+  summarise(
+    n_samples = n(),
+    mean_pg_per_mg = mean(pg_per_mg, na.rm = TRUE),
+    sd_pg_per_mg = sd(pg_per_mg, na.rm = TRUE),
+    cv_pg_per_mg = (sd_pg_per_mg / mean_pg_per_mg) * 100,
+    mean_pg_per_strand = mean(pg_per_strand, na.rm = TRUE),
+    sd_pg_per_strand = sd(pg_per_strand, na.rm = TRUE),
+    cv_pg_per_strand = (sd_pg_per_strand / mean_pg_per_strand) * 100,
+    .groups = "drop"
+  )
+
+within_subject_summary %>%
+  kable(digits = 2, caption = "Within-Subject Consistency: Coefficient of Variation") %>%
+  kable_styling(bootstrap_options = c("striped", "hover"))
+```
+
+## Visualization: Weight Normalization
+
+```{r plot-weight-norm, fig.height=8}
+# Create sample labels sorted by weight
+plot_data_weight <- strand_data %>%
+  arrange(Person_clean, Weight_mg) %>%
+  group_by(Person_clean) %>%
+  mutate(Sample_ID = paste0(Person_clean, "_", row_number())) %>%
+  ungroup() %>%
+  mutate(Sample_ID = fct_inorder(Sample_ID))
+ 
+
+p1 <- plot_data_weight %>%
+  filter(Person_clean != "Yemko") %>%
+  filter(Quality_flag != "Above 80% binding") %>%
+  ggplot(aes(x = mass_per_strand, y = pg_per_mg, color = Person_clean, fill = Person_clean, shape = Quality_flag)) +
+  geom_point(size = 3, alpha = 0.7) +
+  geom_smooth(aes(group = Person_clean), alpha = 0.3, method = "lm") +
+  scale_color_manual(values = group_colors) +
+  scale_fill_manual(values = group_colors) +
+  scale_shape_manual(values = c("Good" = 16, "Low Quality" = 1, 
+                                "Under 20% binding" = 2, "Above 80% binding" = 6,
+                                "High CV (>15%)" = 4)) +
+ # facet_wrap(~Person_clean, scales = "free", ncol = 2) +
+  labs(
+    title = "Within-Subject Consistency: Weight Normalization",
+    subtitle = "Flat line = good normalization (no mass-dependent bias). Samples sorted by weight.",
+    x = "Mass per strand (mg)",
+    y = "Cortisol Concentration (pg/mg)",
+    color = "Subject",
+    shape = "Quality"
+  ) +
+  theme_bw() +
+  theme(
+    legend.position = "bottom"
+ #   axis.text.x = element_blank(),
+#    axis.ticks.x = element_blank()
+  )
+
+print(p1)
+```
+
+## Visualization: Strand Count Normalization
+
+```{r plot-strand-norm, fig.height=8}
+# Create sample labels sorted by weight
+plot_data_strand <- strand_data %>%
+  arrange(Person_clean, Weight_mg) %>%
+  group_by(Person_clean) %>%
+  mutate(Sample_ID = paste0(Person_clean, "_", row_number())) %>%
+  ungroup() %>%
+  mutate(Sample_ID = fct_inorder(Sample_ID))
+
+p2 <- plot_data_strand %>%
+  filter(Person_clean != "Yemko") %>%
+  filter(Quality_flag != "Above 80% binding") %>%
+  ggplot(aes(x = mass_per_strand, y = pg_per_strand, color = Person_clean, shape = Quality_flag, fill = Person_clean)) +
+  geom_point(size = 3, alpha = 0.7) +
+  geom_smooth(aes(group = Person_clean), method = "lm", alpha = 0.3) +
+  scale_color_manual(values = group_colors) +
+  scale_fill_manual(values = group_colors) +
+  scale_shape_manual(values = c("Good" = 16, "Low Quality" = 1, 
+                                "Under 20% binding" = 2, "Above 80% binding" = 6,
+                                "High CV (>15%)" = 4)) +
+ # facet_wrap(~Person_clean, scales = "free", ncol = 2) +
+  labs(
+    title = "Within-Subject Consistency: Strand Count Normalization",
+    subtitle = "Flat line = good normalization (no strand count-dependent bias). Samples sorted by weight.",
+    x = "Mass per strand",
+    y = "Cortisol Concentration (pg/strand)",
+    color = "Subject",
+    shape = "Quality"
+  ) +
+  theme_bw() +
+  theme(
+    legend.position = "bottom",
+  #  axis.text.x = element_blank(),
+ #   axis.ticks.x = element_blank()
+  )
+
+print(p2)
+```
+
+## Barplots by num of strands
+```{r echo = FALSE}
+# Clean dataset
+strand_data <- strand_data %>%
+    filter(Person_clean != "Yemko") %>%
+    filter(Quality_flag == "Good") 
+
+
+# Function to create barplot grouped by number of strands and colored by category
+plot_bars <- function(data, 
+                            y_var, 
+                            x_var,
+                            group_var,
+                            y_label = NULL,
+                            title = NULL,
+                            subtitle = "",
+                            colors = NULL,
+                            width = 8, 
+                            height = 6,
+                            save_path = NULL) {
+  
+  # If y_label is not provided, use the variable name with better formatting
+  if (is.null(y_label)) {
+    y_label <- paste("Mean", gsub("_", " ", y_var))
+  }
+  
+  # If title is not provided, use y_label
+  if (is.null(title)) {
+    title <- y_label
+  }
+  
+  # Filter and summarize data
+  plot_data_bar <- data %>%
+    group_by(.data[[group_var]], .data[[x_var]]) %>%
+    summarise(
+      n_samples = n(),
+      mean_value = mean(.data[[y_var]], na.rm = TRUE),
+      sd_value = sd(.data[[y_var]], na.rm = TRUE),
+      .groups = 'drop'
+    )
+  
+  # Create barplot
+  p <- ggplot(plot_data_bar, aes(x = as.factor(.data[[x_var]]), 
+                                   y = mean_value, 
+                                   fill = as.factor(.data[[group_var]]))) +
+    geom_bar(stat = "identity", position = position_dodge(width = 0.9), width = 0.8) +
+    geom_errorbar(aes(ymin = mean_value - sd_value, ymax = mean_value + sd_value),
+                  position = position_dodge(width = 0.9), width = 0.25) +
+    geom_text(aes(label = n_samples), position = position_dodge(width = 0.9), vjust = 5.5, size = 3) +
+    labs(
+      x = "Number of Strands",
+      y = y_label,
+      fill = as.factor(group_var),
+      title = title,
+      subtitle = subtitle
+    ) +
+    theme_minimal() +
+    theme(
+      panel.grid.major.x = element_blank(),
+      legend.position = "right"
+    )
+  
+  # Add custom colors if provided
+  if (!is.null(colors)) {
+    p <- p + scale_fill_manual(values = colors)
+  }
+  
+  # Save plot if path is provided
+  if (!is.null(save_path)) {
+    ggsave(save_path, plot = p, width = width, height = height, dpi = 300)
+  }
+  
+  return(p)
+}
+
+# Plot binding percentage 
+plot_bars(strand_data, 
+                x_var = "Num_strands",
+                y_var = "Binding_perc", 
+                group_var = "Category",
+                 title = "Binding percentage",
+                 y_label = "Mean Binding Percentage",
+                 colors = group_colors)
+
+# Plot concentration
+plot_bars(strand_data, 
+                 x_var = "Num_strands",
+                 y_var = "pg_per_strand", 
+                          group_var = "Category",
+                 y_label = "Mean Concentration (pg/strand)",
+                 title = "Cortisol Concentration by Strand",
+                 colors = group_colors)
+
+# Plot with different grouping variable
+plot_bars(strand_data, 
+                 x_var = "Num_strands",
+                 y_var = "pg_per_mg", 
+                          group_var = "Category",
+                 title = "Cortisol Concentration by mg",
+                 y_label = "Mean Concentration by mg",
+                 colors = group_colors)
+
+```
+
+## Barplots by person
+
+```{r}
+# Plot binding percentage 
+plot_bars(strand_data, 
+                 x_var = "Category",
+                 y_var = "Binding_perc", 
+                 group_var = "Num_strands",
+                 title = "Binding percentage",
+                 y_label = "Mean Binding Percentage",
+                 colors = group_colors)
+
+# Plot concentration
+plot_bars(strand_data, 
+                 x_var = "Category",
+                 y_var = "pg_per_strand", 
+                 y_label = "Mean Concentration (pg/strand)",
+                 group_var = "Num_strands",
+                 title = "Cortisol Concentration by Strand",
+                 colors = group_colors)
+
+# Plot with different grouping variable
+plot_bars(strand_data, 
+                 x_var = "Category",
+                 y_var = "pg_per_mg", 
+                 group_var = "Num_strands",
+                 title = "Cortisol Concentration by mg",
+                 y_label = "Mean Concentration by mg",
+                 colors = group_colors)
+
+```
+
+## Boxplots
+
+```{r}
+# Plot cort per mg 
+p9 <- strand_data %>%
+  ggplot(aes(x = Person_clean, y = pg_per_mg, fill = Person_clean)) +
+  geom_boxplot(alpha = 0.6) +
+  geom_jitter(width = 0.2, alpha = 0.4, size = 2) +
+  scale_fill_manual(values = group_colors) +
+  labs(
+    title = ".",
+    x = "Subject",
+    y = "Cortisol per mg"
+  ) +
+  theme_bw() +
+  theme(legend.position = "none")
+
+print(p9)
+
+p9 <- strand_data %>%
+  ggplot(aes(x = Person_clean, y = pg_per_strand, fill = Person_clean)) +
+  geom_boxplot(alpha = 0.6) +
+  geom_jitter(width = 0.2, alpha = 0.4, size = 2) +
+  scale_fill_manual(values = group_colors) +
+  labs(
+    title = ".",
+    x = "Subject",
+    y = "Cortisol per strand"
+  ) +
+  theme_bw() +
+  theme(legend.position = "none")
+
+print(p9)
+
+```
+
+
+## Statistical Test: Mass-Dependent Bias
+
+```{r mass-bias-test}
+# Test for correlation between input and output for each normalization method
+bias_test <- strand_data %>%
+  group_by(Person_clean) %>%
+  summarise(
+    # Weight normalization: correlation between mass and final pg/mg
+    cor_mass_pgmg = cor(Weight_mg, pg_per_mg, use = "complete.obs"),
+    p_mass_pgmg = cor.test(Weight_mg, pg_per_mg)$p.value,
+    # Strand normalization: correlation between strand count and final pg/strand
+    cor_strand_pgstrand = cor(Num_strands, pg_per_strand, use = "complete.obs"),
+    p_strand_pgstrand = cor.test(Num_strands, pg_per_strand)$p.value,
+    .groups = "drop"
+  )
+
+bias_test %>%
+  kable(digits = 4, caption = "Test for Mass/Strand-Dependent Bias (Correlation Test)") %>%
+  kable_styling(bootstrap_options = c("striped", "hover")) %>%
+  footnote(general = "High correlation = bias present. P < 0.05 = significant bias.")
+```
+
+# 2. Between-Subject Comparison
+
+Compare variability across subjects when using equivalent inputs.
+
+**Goal**: Lower CV = better normalization method (less methodological noise).
+
+```{r between-subject}
+# For each input level, calculate CV across subjects
+between_subject_weight <- strand_data %>%
+  group_by(Weight_mg) %>%
+  filter(n_distinct(Person_clean) >= 2) %>%  # At least 2 subjects at this mass
+  summarise(
+    n_subjects = n_distinct(Person_clean),
+    mean_pg_per_mg = mean(pg_per_mg, na.rm = TRUE),
+    sd_pg_per_mg = sd(pg_per_mg, na.rm = TRUE),
+    cv_pg_per_mg = (sd_pg_per_mg / mean_pg_per_mg) * 100,
+    .groups = "drop"
+  )
+
+between_subject_strand <- strand_data %>%
+  group_by(Num_strands) %>%
+  filter(n_distinct(Person_clean) >= 2) %>%  # At least 2 subjects at this strand count
+  summarise(
+    n_subjects = n_distinct(Person_clean),
+    mean_pg_per_strand = mean(pg_per_strand, na.rm = TRUE),
+    sd_pg_per_strand = sd(pg_per_strand, na.rm = TRUE),
+    cv_pg_per_strand = (sd_pg_per_strand / mean_pg_per_strand) * 100,
+    .groups = "drop"
+  )
+
+cat("Mean CV across subjects (weight normalization):", 
+    mean(between_subject_weight$cv_pg_per_mg, na.rm = TRUE), "%\n")
+cat("Mean CV across subjects (strand normalization):", 
+    mean(between_subject_strand$cv_pg_per_strand, na.rm = TRUE), "%\n\n")
+```
+
+```{r plot-between-subject}
+# Plot CV by input level
+p3 <- between_subject_weight %>%
+  ggplot(aes(x = Weight_mg, y = cv_pg_per_mg)) +
+  geom_point(size = 3, color = "darkblue") +
+  geom_line(color = "darkblue", alpha = 0.5) +
+  geom_hline(yintercept = 15, linetype = "dashed", color = "red") +
+  labs(
+    title = "Between-Subject Variability: Weight Normalization",
+    x = "Hair Mass (mg)",
+    y = "Coefficient of Variation (%)",
+    subtitle = "Lower CV = less inter-subject noise"
+  ) +
+  theme_bw()
+
+p4 <- between_subject_strand %>%
+  ggplot(aes(x = Num_strands, y = cv_pg_per_strand)) +
+  geom_point(size = 3, color = "darkgreen") +
+  geom_line(color = "darkgreen", alpha = 0.5) +
+  geom_hline(yintercept = 15, linetype = "dashed", color = "red") +
+  labs(
+    title = "Between-Subject Variability: Strand Count Normalization",
+    x = "Number of Hair Strands",
+    y = "Coefficient of Variation (%)",
+    subtitle = "Lower CV = less inter-subject noise"
+  ) +
+  theme_bw()
+
+print(p3)
+print(p4)
+```
+
+# 3. Residual Analysis
+
+Test which variable (mass or strand count) better predicts binding percentage variability.
+
+**Goal**: Identify which normalization factor better captures biological signal.
+
+```{r residual-analysis}
+# Filter data for modeling (remove NA, NaN, Inf values)
+model_data <- strand_data %>%
+  filter(
+    !is.na(Binding_perc), !is.na(Weight_mg), !is.na(Num_strands), !is.na(mass_per_strand),
+    is.finite(Binding_perc), is.finite(Weight_mg), is.finite(Num_strands), is.finite(mass_per_strand)
+  )
+
+cat("Samples available for modeling:", nrow(model_data), "out of", nrow(strand_data), "\n\n")
+
+# Model 1: Binding % ~ Mass
+model_mass <- lm(Binding_perc ~ Weight_mg + Person_clean, data = model_data)
+
+# Model 2: Binding % ~ Strand Count
+model_strand <- lm(Binding_perc ~ Num_strands + Person_clean, data = model_data)
+
+# Model 3: Binding % ~ Mass + Strand Count
+model_both <- lm(Binding_perc ~ Weight_mg + Num_strands + Person_clean, data = model_data)
+
+# Model 4: Binding % ~ Mass per Strand (derived metric)
+model_mass_per_strand <- lm(Binding_perc ~ mass_per_strand + Person_clean, data = model_data)
+
+# Model 5: Binding % ~ Mass * Strand Count
+model_interaction <- lm(Binding_perc ~ Weight_mg * Num_strands + Person_clean, data = model_data)
+
+# Model 6: person mediates effect of weight
+model_full <- lm(Binding_perc ~ 
+                 Weight_mg * Num_strands + 
+                 Person_clean + 
+                 Weight_mg:Person_clean,
+                 data = model_data)
+
+# Model 7: like 5 but centered
+model_centered <- lm(Binding_perc ~ 
+                     scale(Weight_mg, scale = FALSE) * 
+                     scale(Num_strands, scale = FALSE) + 
+                     Person_clean,
+                     data = model_data)
+
+
+
+# Compare models
+model_comparison <- tibble(
+  Model = c("Mass only", "Strand count only", "Mass + Strand count", "Mass per strand", "Interaction Mass x Strand", "Weight x Person", "Centered Interaction Mass x Strand"),
+  R_squared = c(
+    summary(model_mass)$r.squared,
+    summary(model_strand)$r.squared,
+    summary(model_both)$r.squared,
+    summary(model_mass_per_strand)$r.squared,
+    summary(model_interaction)$r.squared,
+    summary(model_full)$r.squared,
+        summary(model_centered)$r.squared
+  ),
+  Adj_R_squared = c(
+    summary(model_mass)$adj.r.squared,
+    summary(model_strand)$adj.r.squared,
+    summary(model_both)$adj.r.squared,
+    summary(model_mass_per_strand)$adj.r.squared,
+    summary(model_interaction)$adj.r.squared,
+    summary(model_full)$adj.r.squared,
+        summary(model_centered)$adj.r.squared
+  ),
+  AIC = c(
+    AIC(model_mass),
+    AIC(model_strand),
+    AIC(model_both),
+    AIC(model_mass_per_strand),
+    AIC(model_interaction),
+    AIC(model_full),
+        AIC(model_centered)
+  ),
+  Residual_SE = c(
+    summary(model_mass)$sigma,
+    summary(model_strand)$sigma,
+    summary(model_both)$sigma,
+    summary(model_mass_per_strand)$sigma,
+    summary(model_interaction)$sigma,
+    summary(model_full)$sigma,
+      summary(model_centered)$sigma
+  )
+)
+
+summary(model_interaction)
+summary(model_full)
+summary(model_centered)
+
+model_comparison %>%
+  arrange(AIC) %>%
+  kable(digits = 3, caption = "Model Comparison: Predicting Binding Percentage") %>%
+  kable_styling(bootstrap_options = c("striped", "hover")) %>%
+  footnote(general = "Higher R² and lower AIC = better model fit")
+```
+
+## Model Coefficients
+
+```{r model-coef}
+# Display coefficients for the combined model
+tidy(model_both) %>%
+  kable(digits = 4, caption = "Coefficients: Binding % ~ Mass + Strand Count") %>%
+  kable_styling(bootstrap_options = c("striped", "hover"))
+
+
+anova(model_interaction, model_full)
+
+```
+
+## Residual Plots
+
+```{r residual-plots, fig.height=8}
+# Add residuals to data
+model_data_with_resid  <- model_data %>%
+  mutate(
+    resid_mass = residuals(model_mass),
+    resid_strand = residuals(model_strand),
+    resid_both = residuals(model_both)
+  )
+
+# Plot residuals
+p5 <- model_data_with_resid  %>%
+  ggplot(aes(x = Weight_mg, y = resid_mass, color = Person_clean)) +
+  geom_point(size = 2, alpha = 0.6) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  scale_color_manual(values = group_colors) +
+  labs(
+    title = "Residuals: Mass-Only Model",
+    x = "Hair Mass (mg)",
+    y = "Residuals"
+  ) +
+  theme_bw()
+
+p6 <- model_data_with_resid  %>%
+  ggplot(aes(x = Num_strands, y = resid_strand, color = Person_clean)) +
+  geom_point(size = 2, alpha = 0.6) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  scale_color_manual(values = group_colors) +
+  labs(
+    title = "Residuals: Strand Count-Only Model",
+    x = "Number of Strands",
+    y = "Residuals"
+  ) +
+  theme_bw()
+
+p7 <- model_data_with_resid  %>%
+  ggplot(aes(x = fitted(model_both), y = resid_both, color = Person_clean)) +
+  geom_point(size = 2, alpha = 0.6) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  scale_color_manual(values = group_colors) +
+  labs(
+    title = "Residuals: Combined Model (Mass + Strand Count)",
+    x = "Fitted Values",
+    y = "Residuals"
+  ) +
+  theme_bw()
+
+print(p5)
+print(p6)
+print(p7)
+```
+
+# 4. Additional Analysis: Hair Morphology
+
+Examine the relationship between hair mass and strand count across subjects.
+
+```{r morphology}
+# Calculate mass per strand statistics
+morphology_summary <- strand_data %>%
+  group_by(Person_clean) %>%
+  summarise(
+    n = n(),
+    mean_mass_per_strand = mean(mass_per_strand, na.rm = TRUE),
+    sd_mass_per_strand = sd(mass_per_strand, na.rm = TRUE),
+    min_mass_per_strand = min(mass_per_strand, na.rm = TRUE),
+    max_mass_per_strand = max(mass_per_strand, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+morphology_summary %>%
+  kable(digits = 4, caption = "Hair Morphology: Mass per Strand by Subject") %>%
+  kable_styling(bootstrap_options = c("striped", "hover"))
+```
+
+```{r plot-morphology, fig.height=6}
+# Plot mass vs strand count relationship
+p8 <- strand_data %>%
+  ggplot(aes(x = Num_strands, y = Weight_mg, color = Person_clean)) +
+  geom_point(size = 3, alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE, alpha = 0.2) +
+  scale_color_manual(values = group_colors) +
+  labs(
+    title = "Hair Morphology: Mass-Strand Relationship",
+    subtitle = "Different slopes = different hair thickness/density",
+    x = "Number of Hair Strands",
+    y = "Hair Mass (mg)",
+    color = "Subject"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+
+print(p8)
+
+# Plot mass per strand distribution
+p9 <- strand_data %>%
+  ggplot(aes(x = Person_clean, y = mass_per_strand, fill = Person_clean)) +
+  geom_boxplot(alpha = 0.6) +
+  geom_jitter(width = 0.2, alpha = 0.4, size = 2) +
+  scale_fill_manual(values = group_colors) +
+  labs(
+    title = "Hair Morphology: Mass per Strand Distribution",
+    x = "Subject",
+    y = "Mass per Strand (mg/strand)"
+  ) +
+  theme_bw() +
+  theme(legend.position = "none")
+
+print(p9)
+```
+
+# 5. Summary and Recommendations
+
+```{r summary}
+cat("=== ANALYSIS SUMMARY ===\n\n")
+
+cat("1. WITHIN-SUBJECT CONSISTENCY:\n")
+cat("   Weight normalization CV range:", 
+    round(min(within_subject_summary$cv_pg_per_mg, na.rm = TRUE), 2), "-",
+    round(max(within_subject_summary$cv_pg_per_mg, na.rm = TRUE), 2), "%\n")
+cat("   Strand normalization CV range:", 
+    round(min(within_subject_summary$cv_pg_per_strand, na.rm = TRUE), 2), "-",
+    round(max(within_subject_summary$cv_pg_per_strand, na.rm = TRUE), 2), "%\n\n")
+
+cat("2. BETWEEN-SUBJECT COMPARISON:\n")
+cat("   Mean CV (weight):", 
+    round(mean(between_subject_weight$cv_pg_per_mg, na.rm = TRUE), 2), "%\n")
+cat("   Mean CV (strand):", 
+    round(mean(between_subject_strand$cv_pg_per_strand, na.rm = TRUE), 2), "%\n\n")
+
+cat("3. RESIDUAL ANALYSIS (R-squared):\n")
+cat("   Mass only:", round(summary(model_mass)$r.squared, 3), "\n")
+cat("   Strand count only:", round(summary(model_strand)$r.squared, 3), "\n")
+cat("   Mass + Strand count:", round(summary(model_both)$r.squared, 3), "\n")
+cat("   Mass per strand:", round(summary(model_mass_per_strand)$r.squared, 3), "\n\n")
+
+cat("4. HAIR MORPHOLOGY:\n")
+cat("   Mass per strand differs by", 
+    round(max(morphology_summary$mean_mass_per_strand) / 
+          min(morphology_summary$mean_mass_per_strand), 2), 
+    "fold across subjects\n")
+```
+
+# Session Info
+
+```{r session-info}
+sessionInfo()
+```
