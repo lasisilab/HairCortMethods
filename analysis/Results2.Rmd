@@ -133,7 +133,7 @@ Two qualitative observations are relevant here:
 
 Together, these observations suggest that hair morphology—specifically strand thickness and pulverization behavior—can substantially increase extraction efficiency and apparent cortisol yield per milligram of hair. For Tina, these morphological differences push the assay outside its calibrated range, even when nominal mass is held constant. This already indicates a limitation of weight-based input metrics and motivates a closer look at serial dilutions.
 
-```{r echo =FALSE}
+```{r echo = FALSE}
 # Modified Figure 2: Combined single panel
 # Distinguishes Plate 1 vs Plate 2 using shapes
 # Distinguishes individuals using colors

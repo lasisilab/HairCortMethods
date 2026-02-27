@@ -15,8 +15,6 @@ editor_options:
 knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.width = 10, fig.height = 6)
 ```
 
-# Load Libraries and Data
-
 ```{r load-libraries, echo = FALSE}
 library(tidyverse)
 library(broom)
@@ -38,19 +36,20 @@ data <- read_csv("/Users/palomacz/Documents/GitHub/HairCortMethods/data/Merged_E
 data <- data %>% 
   filter(Plate_num == 10) %>%
   filter(Subcategory == "HairCount") %>%
-  filter(Sample != "P400", Sample != "T100C", Sample != "T100D")
+  filter(Sample != "P400", Sample != "T100C", Sample != "T100D") %>%
+  filter(Category != "Yemko") 
 
 
 analysis_data <- data %>%
   filter(
     # Include main subjects and HairCount categories
-    Person %in% c("Paloma", "Tina", "Shannon", "Yemko", 
+    Person %in% c("Paloma", "Tina", "Shannon",  
                   "HairCount-Paloma", "HairCount-Tina") |
     Category == "Std" | Subcategory == "Std"
   ) %>%
-  # Clean up person names (remove HairCount- prefix for consistency)
+  # Clean up Subject names (remove HairCount- prefix for consistency)
   mutate(
-    Person_clean = case_when(
+    Subject = case_when(
       str_detect(Person, "HairCount-") ~ str_remove(Person, "HairCount-"),
       Person %in% c("Std", "StdP") ~ "Standard",
       TRUE ~ Person
@@ -62,12 +61,19 @@ analysis_data <- data %>%
       Binding_perc_categ == "ABOVE 80% binding" ~ "Above 80% binding",
       CV_perc > 15 ~ "High CV (>15%)",
       TRUE ~ "Good"
-    )
+    ),
   )
+
+# Quality summary
+analysis_data %>%
+  count(Subject, Quality_flag) %>%
+  pivot_wider(names_from = Quality_flag, values_from = n, values_fill = 0) %>%
+  kable(caption = "Sample Quality Summary by Subject") %>%
+  kable_styling(bootstrap_options = c("striped", "hover"))
 
 # Filter for samples with strand count data (for normalization comparison)
 strand_data <- analysis_data %>%
-  filter(!is.na(Num_strands), !is.na(Weight_mg), Person_clean != "Standard") %>%
+  filter(!is.na(Num_strands), !is.na(Weight_mg), Subject != "Standard") %>%
   # Calculate normalized values from Conc_pg_ml
   mutate(
     # pg per mg (weight normalization)
@@ -76,18 +82,12 @@ strand_data <- analysis_data %>%
     pg_per_strand = (Conc_pg_ml * Reconst_buffer_ml * Extraction_ratio * Dilution_factor_sample) / Num_strands,
     # Mass per strand (morphological metric)
     mass_per_strand = Weight_mg / Num_strands
-  )
+  )  %>%
+  filter(Quality_flag == "Good") 
 
 # Summary of available data
 cat("Total samples with strand count data:", nrow(strand_data), "\n")
-cat("Subjects with strand count data:", paste(unique(strand_data$Person_clean), collapse = ", "), "\n\n")
-
-# Quality summary
-strand_data %>%
-  count(Person_clean, Quality_flag) %>%
-  pivot_wider(names_from = Quality_flag, values_from = n, values_fill = 0) %>%
-  kable(caption = "Sample Quality Summary by Subject") %>%
-  kable_styling(bootstrap_options = c("striped", "hover"))
+cat("Subjects with strand count data:", paste(unique(strand_data$Subject), collapse = ",")) # "\n\n"
 ```
 
 # 1. Within-Subject Consistency
@@ -96,10 +96,10 @@ Test whether normalization method produces consistent cortisol values across dif
 
 **Expectation**: If normalization works well, final cortisol values should be flat (consistent) across different input amounts.
 
-```{r within-subject-consistency}
+```{r within-subject-consistency, echo = FALSE}
 # Calculate per-subject summaries
 within_subject_summary <- strand_data %>%
-  group_by(Person_clean) %>%
+  group_by(Subject) %>%
   summarise(
     n_samples = n(),
     mean_pg_per_mg = mean(pg_per_mg, na.rm = TRUE),
@@ -121,25 +121,23 @@ within_subject_summary %>%
 ```{r plot-weight-norm, fig.height=8}
 # Create sample labels sorted by weight
 plot_data_weight <- strand_data %>%
-  arrange(Person_clean, Weight_mg) %>%
-  group_by(Person_clean) %>%
-  mutate(Sample_ID = paste0(Person_clean, "_", row_number())) %>%
+  arrange(Subject, Weight_mg) %>%
+  group_by(Subject) %>%
+  mutate(Sample_ID = paste0(Subject, "_", row_number())) %>%
   ungroup() %>%
   mutate(Sample_ID = fct_inorder(Sample_ID))
  
 
 p1 <- plot_data_weight %>%
-  filter(Person_clean != "Yemko") %>%
-  filter(Quality_flag != "Above 80% binding") %>%
-  ggplot(aes(x = mass_per_strand, y = pg_per_mg, color = Person_clean, fill = Person_clean, shape = Quality_flag)) +
+
+  ggplot(aes(x = mass_per_strand, y = pg_per_mg, color = Subject, fill = Subject, shape = Quality_flag)) +
   geom_point(size = 3, alpha = 0.7) +
-  geom_smooth(aes(group = Person_clean), alpha = 0.3, method = "lm") +
+  geom_smooth(aes(group = Subject), alpha = 0.3, method = "lm") +
   scale_color_manual(values = group_colors) +
   scale_fill_manual(values = group_colors) +
   scale_shape_manual(values = c("Good" = 16, "Low Quality" = 1, 
                                 "Under 20% binding" = 2, "Above 80% binding" = 6,
                                 "High CV (>15%)" = 4)) +
- # facet_wrap(~Person_clean, scales = "free", ncol = 2) +
   labs(
     title = "Within-Subject Consistency: Weight Normalization",
     subtitle = "Flat line = good normalization (no mass-dependent bias). Samples sorted by weight.",
@@ -151,8 +149,6 @@ p1 <- plot_data_weight %>%
   theme_bw() +
   theme(
     legend.position = "bottom"
- #   axis.text.x = element_blank(),
-#    axis.ticks.x = element_blank()
   )
 
 print(p1)
@@ -163,24 +159,22 @@ print(p1)
 ```{r plot-strand-norm, fig.height=8}
 # Create sample labels sorted by weight
 plot_data_strand <- strand_data %>%
-  arrange(Person_clean, Weight_mg) %>%
-  group_by(Person_clean) %>%
-  mutate(Sample_ID = paste0(Person_clean, "_", row_number())) %>%
+  arrange(Subject, Weight_mg) %>%
+  group_by(Subject) %>%
+  mutate(Sample_ID = paste0(Subject, "_", row_number())) %>%
   ungroup() %>%
   mutate(Sample_ID = fct_inorder(Sample_ID))
 
 p2 <- plot_data_strand %>%
-  filter(Person_clean != "Yemko") %>%
-  filter(Quality_flag != "Above 80% binding") %>%
-  ggplot(aes(x = mass_per_strand, y = pg_per_strand, color = Person_clean, shape = Quality_flag, fill = Person_clean)) +
+  ggplot(aes(x = mass_per_strand, y = pg_per_strand, color = Subject, shape = Quality_flag, fill = Subject)) +
   geom_point(size = 3, alpha = 0.7) +
-  geom_smooth(aes(group = Person_clean), method = "lm", alpha = 0.3) +
+  geom_smooth(aes(group = Subject), method = "lm", alpha = 0.3) +
   scale_color_manual(values = group_colors) +
   scale_fill_manual(values = group_colors) +
   scale_shape_manual(values = c("Good" = 16, "Low Quality" = 1, 
                                 "Under 20% binding" = 2, "Above 80% binding" = 6,
                                 "High CV (>15%)" = 4)) +
- # facet_wrap(~Person_clean, scales = "free", ncol = 2) +
+ # facet_wrap(~Subject, scales = "free", ncol = 2) +
   labs(
     title = "Within-Subject Consistency: Strand Count Normalization",
     subtitle = "Flat line = good normalization (no strand count-dependent bias). Samples sorted by weight.",
@@ -200,12 +194,7 @@ print(p2)
 ```
 
 ## Barplots by num of strands
-```{r echo = FALSE}
-# Clean dataset
-strand_data <- strand_data %>%
-    filter(Person_clean != "Yemko") %>%
-    filter(Quality_flag == "Good") 
-
+```{r barplots-strands, echo = FALSE}
 
 # Function to create barplot grouped by number of strands and colored by category
 plot_bars <- function(data, 
@@ -303,9 +292,9 @@ plot_bars(strand_data,
 
 ```
 
-## Barplots by person
+## Barplots by Subject
 
-```{r}
+```{r barplots-Subject}
 # Plot binding percentage 
 plot_bars(strand_data, 
                  x_var = "Category",
@@ -337,10 +326,10 @@ plot_bars(strand_data,
 
 ## Boxplots
 
-```{r}
+```{r boxplots}
 # Plot cort per mg 
 p9 <- strand_data %>%
-  ggplot(aes(x = Person_clean, y = pg_per_mg, fill = Person_clean)) +
+  ggplot(aes(x = Subject, y = pg_per_mg, fill = Subject)) +
   geom_boxplot(alpha = 0.6) +
   geom_jitter(width = 0.2, alpha = 0.4, size = 2) +
   scale_fill_manual(values = group_colors) +
@@ -355,7 +344,7 @@ p9 <- strand_data %>%
 print(p9)
 
 p9 <- strand_data %>%
-  ggplot(aes(x = Person_clean, y = pg_per_strand, fill = Person_clean)) +
+  ggplot(aes(x = Subject, y = pg_per_strand, fill = Subject)) +
   geom_boxplot(alpha = 0.6) +
   geom_jitter(width = 0.2, alpha = 0.4, size = 2) +
   scale_fill_manual(values = group_colors) +
@@ -377,7 +366,7 @@ print(p9)
 ```{r mass-bias-test}
 # Test for correlation between input and output for each normalization method
 bias_test <- strand_data %>%
-  group_by(Person_clean) %>%
+  group_by(Subject) %>%
   summarise(
     # Weight normalization: correlation between mass and final pg/mg
     cor_mass_pgmg = cor(Weight_mg, pg_per_mg, use = "complete.obs"),
@@ -404,9 +393,9 @@ Compare variability across subjects when using equivalent inputs.
 # For each input level, calculate CV across subjects
 between_subject_weight <- strand_data %>%
   group_by(Weight_mg) %>%
-  filter(n_distinct(Person_clean) >= 2) %>%  # At least 2 subjects at this mass
+  filter(n_distinct(Subject) >= 2) %>%  # At least 2 subjects at this mass
   summarise(
-    n_subjects = n_distinct(Person_clean),
+    n_subjects = n_distinct(Subject),
     mean_pg_per_mg = mean(pg_per_mg, na.rm = TRUE),
     sd_pg_per_mg = sd(pg_per_mg, na.rm = TRUE),
     cv_pg_per_mg = (sd_pg_per_mg / mean_pg_per_mg) * 100,
@@ -415,9 +404,9 @@ between_subject_weight <- strand_data %>%
 
 between_subject_strand <- strand_data %>%
   group_by(Num_strands) %>%
-  filter(n_distinct(Person_clean) >= 2) %>%  # At least 2 subjects at this strand count
+  filter(n_distinct(Subject) >= 2) %>%  # At least 2 subjects at this strand count
   summarise(
-    n_subjects = n_distinct(Person_clean),
+    n_subjects = n_distinct(Subject),
     mean_pg_per_strand = mean(pg_per_strand, na.rm = TRUE),
     sd_pg_per_strand = sd(pg_per_strand, na.rm = TRUE),
     cv_pg_per_strand = (sd_pg_per_strand / mean_pg_per_strand) * 100,
@@ -479,39 +468,39 @@ model_data <- strand_data %>%
 cat("Samples available for modeling:", nrow(model_data), "out of", nrow(strand_data), "\n\n")
 
 # Model 1: Binding % ~ Mass
-model_mass <- lm(Binding_perc ~ Weight_mg + Person_clean, data = model_data)
+model_mass <- lm(Binding_perc ~ Weight_mg + Subject, data = model_data)
 
 # Model 2: Binding % ~ Strand Count
-model_strand <- lm(Binding_perc ~ Num_strands + Person_clean, data = model_data)
+model_strand <- lm(Binding_perc ~ Num_strands + Subject, data = model_data)
 
 # Model 3: Binding % ~ Mass + Strand Count
-model_both <- lm(Binding_perc ~ Weight_mg + Num_strands + Person_clean, data = model_data)
+model_both <- lm(Binding_perc ~ Weight_mg + Num_strands + Subject, data = model_data)
 
 # Model 4: Binding % ~ Mass per Strand (derived metric)
-model_mass_per_strand <- lm(Binding_perc ~ mass_per_strand + Person_clean, data = model_data)
+model_mass_per_strand <- lm(Binding_perc ~ mass_per_strand + Subject, data = model_data)
 
 # Model 5: Binding % ~ Mass * Strand Count
-model_interaction <- lm(Binding_perc ~ Weight_mg * Num_strands + Person_clean, data = model_data)
+model_interaction <- lm(Binding_perc ~ Weight_mg * Num_strands + Subject, data = model_data)
 
-# Model 6: person mediates effect of weight
+# Model 6: Subject mediates effect of weight
 model_full <- lm(Binding_perc ~ 
                  Weight_mg * Num_strands + 
-                 Person_clean + 
-                 Weight_mg:Person_clean,
+                 Subject + 
+                 Weight_mg:Subject,
                  data = model_data)
 
 # Model 7: like 5 but centered
 model_centered <- lm(Binding_perc ~ 
                      scale(Weight_mg, scale = FALSE) * 
                      scale(Num_strands, scale = FALSE) + 
-                     Person_clean,
+                     Subject,
                      data = model_data)
 
 
 
 # Compare models
 model_comparison <- tibble(
-  Model = c("Mass only", "Strand count only", "Mass + Strand count", "Mass per strand", "Interaction Mass x Strand", "Weight x Person", "Centered Interaction Mass x Strand"),
+  Model = c("Mass only", "Strand count only", "Mass + Strand count", "Mass per strand", "Interaction Mass x Strand", "Weight x Subject", "Centered Interaction Mass x Strand"),
   R_squared = c(
     summary(model_mass)$r.squared,
     summary(model_strand)$r.squared,
@@ -587,7 +576,7 @@ model_data_with_resid  <- model_data %>%
 
 # Plot residuals
 p5 <- model_data_with_resid  %>%
-  ggplot(aes(x = Weight_mg, y = resid_mass, color = Person_clean)) +
+  ggplot(aes(x = Weight_mg, y = resid_mass, color = Subject)) +
   geom_point(size = 2, alpha = 0.6) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   scale_color_manual(values = group_colors) +
@@ -599,7 +588,7 @@ p5 <- model_data_with_resid  %>%
   theme_bw()
 
 p6 <- model_data_with_resid  %>%
-  ggplot(aes(x = Num_strands, y = resid_strand, color = Person_clean)) +
+  ggplot(aes(x = Num_strands, y = resid_strand, color = Subject)) +
   geom_point(size = 2, alpha = 0.6) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   scale_color_manual(values = group_colors) +
@@ -611,7 +600,7 @@ p6 <- model_data_with_resid  %>%
   theme_bw()
 
 p7 <- model_data_with_resid  %>%
-  ggplot(aes(x = fitted(model_both), y = resid_both, color = Person_clean)) +
+  ggplot(aes(x = fitted(model_both), y = resid_both, color = Subject)) +
   geom_point(size = 2, alpha = 0.6) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   scale_color_manual(values = group_colors) +
@@ -634,7 +623,7 @@ Examine the relationship between hair mass and strand count across subjects.
 ```{r morphology}
 # Calculate mass per strand statistics
 morphology_summary <- strand_data %>%
-  group_by(Person_clean) %>%
+  group_by(Subject) %>%
   summarise(
     n = n(),
     mean_mass_per_strand = mean(mass_per_strand, na.rm = TRUE),
@@ -652,7 +641,7 @@ morphology_summary %>%
 ```{r plot-morphology, fig.height=6}
 # Plot mass vs strand count relationship
 p8 <- strand_data %>%
-  ggplot(aes(x = Num_strands, y = Weight_mg, color = Person_clean)) +
+  ggplot(aes(x = Num_strands, y = Weight_mg, color = Subject)) +
   geom_point(size = 3, alpha = 0.7) +
   geom_smooth(method = "lm", se = TRUE, alpha = 0.2) +
   scale_color_manual(values = group_colors) +
@@ -670,7 +659,7 @@ print(p8)
 
 # Plot mass per strand distribution
 p9 <- strand_data %>%
-  ggplot(aes(x = Person_clean, y = mass_per_strand, fill = Person_clean)) +
+  ggplot(aes(x = Subject, y = mass_per_strand, fill = Subject)) +
   geom_boxplot(alpha = 0.6) +
   geom_jitter(width = 0.2, alpha = 0.4, size = 2) +
   scale_fill_manual(values = group_colors) +
@@ -683,6 +672,33 @@ p9 <- strand_data %>%
   theme(legend.position = "none")
 
 print(p9)
+
+# Conditional statistical test
+# separately for each subject
+strand_data %>%
+  group_by(Subject) %>%
+  summarise(
+    correlation = cor(Weight_mg, pg_per_mg),
+    p_value = cor.test(Weight_mg, pg_per_mg)$p.value
+  )
+
+# Only test in samples with thick hair (mass_per_strand > median)
+thick_hair <- strand_data %>% filter(mass_per_strand > median(mass_per_strand))
+cor.test(thick_hair$Weight_mg, thick_hair$Binding_perc)
+
+# Only test in samples with thin hair
+thin_hair <- strand_data %>% filter(mass_per_strand <= median(mass_per_strand))
+cor.test(thin_hair$Weight_mg, thin_hair$Binding_perc)
+
+# Does strand count matter ONLY when mass is low (<10mg)?
+low_mass <- strand_data %>% filter(Weight_mg < 10)
+lm(Binding_perc ~ Num_strands, data = low_mass)
+
+# Does it matter differently when mass is high (>15mg)?
+high_mass <- strand_data %>% filter(Weight_mg > 15)
+lm(Binding_perc ~ Num_strands, data = high_mass)
+
+
 ```
 
 # 5. Summary and Recommendations
@@ -717,8 +733,319 @@ cat("   Mass per strand differs by",
     "fold across subjects\n")
 ```
 
-# Session Info
+
+# 6. Testing Correction Approaches
+
+**Goal**: If weight-based normalization worked perfectly, all samples from the same Subject should yield identical pg/mg values. But they don't. Here we test different correction strategies to reduce within-subject variability.
+
+## Approach 1: Strand Count Adjustment
+
+**Logic**: Equal weight ≠ equal number of strands across samples. If two samples from the same Subject have different strand counts, they represent different amounts of "hair material" (different surface area, different cortisol content). 
+
+**Method**: Normalize each Subject's samples to their own mean strand count. If a sample has more strands than average, we're likely overestimating cortisol per unit of biological material, so we divide by the ratio.
+
+**Formula**: 
+```
+strand_adjustment = Num_strands / mean(Num_strands for that Subject)
+pg_per_mg_adjusted = pg_per_mg / strand_adjustment
+```
+
+**Example**: If Paloma's mean is 100 strands, and one sample has 150 strands:
+- `strand_adjustment = 150/100 = 1.5`
+- We divide the pg/mg value by 1.5 to account for having 50% more hair material
+```{r correction-strand}
+correction_strand <- strand_data %>%
+  group_by(Subject) %>%
+  mutate(
+    mean_strands = mean(Num_strands, na.rm = TRUE),
+    strand_adjustment = Num_strands / mean_strands,
+    pg_per_mg_strand_adj = pg_per_mg / strand_adjustment
+  ) %>%
+  ungroup()
+
+# Calculate within-subject CV for this approach
+cv_strand_adj <- correction_strand %>%
+  group_by(Subject) %>%
+  summarise(
+    n = n(),
+    mean_original = mean(pg_per_mg, na.rm = TRUE),
+    cv_original = (sd(pg_per_mg, na.rm = TRUE) / mean_original) * 100,
+    mean_adjusted = mean(pg_per_mg_strand_adj, na.rm = TRUE),
+    cv_adjusted = (sd(pg_per_mg_strand_adj, na.rm = TRUE) / mean_adjusted) * 100,
+    improvement = cv_original - cv_adjusted,
+    .groups = "drop"
+  )
+
+cv_strand_adj %>%
+  kable(digits = 2, caption = "Approach 1: Strand Count Adjustment") %>%
+  kable_styling(bootstrap_options = c("striped", "hover")) %>%
+  footnote(general = "Positive improvement = lower CV (more consistent values)")
+```
+
+## Approach 2: Mass-per-Strand Normalization
+
+**Logic**: Different people have different hair thickness. Paloma's 20mg might be 100 thick strands, while Tina's 20mg might be 300 thin strands. Instead of normalizing by mass alone, normalize by the actual amount of hair material present.
+
+**Method**: Divide cortisol by mass-per-strand rather than just mass. This accounts for morphological differences.
+
+**Formula**:
+```
+pg_per_unit_hair = (Conc_pg_ml * buffer * extraction_ratio * dilution) / (Weight_mg / Num_strands)
+                 = (Conc_pg_ml * buffer * extraction_ratio * dilution * Num_strands) / Weight_mg
+```
+
+This is essentially pg/mg multiplied by strand density.
+```{r correction-mass-per-strand}
+correction_mass_strand <- strand_data %>%
+  mutate(
+    pg_per_mass_per_strand = (Conc_pg_ml * Reconst_buffer_ml * Extraction_ratio * Dilution_factor_sample) / mass_per_strand
+  )
+
+cv_mass_strand <- correction_mass_strand %>%
+  group_by(Subject) %>%
+  summarise(
+    n = n(),
+    mean_original = mean(pg_per_mg, na.rm = TRUE),
+    cv_original = (sd(pg_per_mg, na.rm = TRUE) / mean_original) * 100,
+    mean_adjusted = mean(pg_per_mass_per_strand, na.rm = TRUE),
+    cv_adjusted = (sd(pg_per_mass_per_strand, na.rm = TRUE) / mean_adjusted) * 100,
+    improvement = cv_original - cv_adjusted,
+    .groups = "drop"
+  )
+
+cv_mass_strand %>%
+  kable(digits = 2, caption = "Approach 2: Mass-per-Strand Normalization") %>%
+  kable_styling(bootstrap_options = c("striped", "hover")) %>%
+  footnote(general = "Positive improvement = lower CV (more consistent values)")
+```
+
+## Approach 3: Reference Sample Calibration
+
+**Logic**: Pick one "reference" sample for each Subject (e.g., their 10mg sample) and use it to calibrate all other samples. This assumes that deviations from expected values are due to methodological artifacts that scale proportionally.
+
+**Method**: Calculate how much each sample deviates from what we'd expect based on the reference, then apply that calibration factor.
+
+**Formula**:
+```
+reference_value = pg/mg value at reference mass (e.g., 10mg)
+calibration_factor = observed_pg_per_mg / reference_value
+pg_per_mg_calibrated = reference_value  # (all samples adjusted to match reference)
+```
+
+**Caveat**: This assumes one sample is "correct" and others are biased versions of it.
+```{r correction-reference}
+# Use 10mg samples as reference (or closest available mass)
+correction_reference <- strand_data %>%
+  group_by(Subject) %>%
+  arrange(abs(Weight_mg - 10)) %>%  # Find sample closest to 10mg
+  mutate(
+    reference_pg_mg = first(pg_per_mg),  # Use the first one (closest to 10mg) as reference
+    calibration_factor = pg_per_mg / reference_pg_mg,
+    pg_per_mg_calibrated = reference_pg_mg  # All samples get same value
+  ) %>%
+  ungroup()
+
+cv_reference <- correction_reference %>%
+  group_by(Subject) %>%
+  summarise(
+    n = n(),
+    mean_original = mean(pg_per_mg, na.rm = TRUE),
+    cv_original = (sd(pg_per_mg, na.rm = TRUE) / mean_original) * 100,
+    mean_adjusted = mean(pg_per_mg_calibrated, na.rm = TRUE),
+    cv_adjusted = (sd(pg_per_mg_calibrated, na.rm = TRUE) / mean_adjusted) * 100,
+    improvement = cv_original - cv_adjusted,
+    .groups = "drop"
+  )
+
+cv_reference %>%
+  kable(digits = 2, caption = "Approach 3: Reference Sample Calibration") %>%
+  kable_styling(bootstrap_options = c("striped", "hover")) %>%
+  footnote(general = "CV should be 0 by design (all samples forced to reference value)")
+```
+
+## Approach 4: Mass-Dependent Extraction Efficiency Correction
+
+**Logic**: Your methods note that larger samples don't pulverize as well and may have uneven methanol exposure. This suggests extraction efficiency decreases with mass. If we can model this relationship, we can correct for it.
+
+**Method**: 
+1. Assume extraction efficiency follows: `efficiency = 1 / (1 + k * Weight_mg)` where k is estimated
+2. Or use empirical data: fit a curve to how pg/mg changes with mass
+3. Divide observed values by the predicted efficiency loss
+
+**Formula**:
+```
+# Empirical approach: use the slope from mass vs pg/mg regression
+expected_bias = slope * (Weight_mg - mean_Weight_mg)
+pg_per_mg_corrected = pg_per_mg - expected_bias
+```
+```{r correction-extraction}
+correction_extraction <- strand_data %>%
+  group_by(Subject) %>%
+  mutate(
+    mean_mass = mean(Weight_mg, na.rm = TRUE),
+    # Fit Subject-specific slope
+    mass_slope = coef(lm(pg_per_mg ~ Weight_mg))[2],
+    # Estimate bias based on deviation from mean mass
+    estimated_bias = mass_slope * (Weight_mg - mean_mass),
+    # Correct by removing the bias
+    pg_per_mg_extraction_corr = pg_per_mg - estimated_bias
+  ) %>%
+  ungroup()
+
+cv_extraction <- correction_extraction %>%
+  group_by(Subject) %>%
+  summarise(
+    n = n(),
+    mean_original = mean(pg_per_mg, na.rm = TRUE),
+    cv_original = (sd(pg_per_mg, na.rm = TRUE) / mean_original) * 100,
+    mean_adjusted = mean(pg_per_mg_extraction_corr, na.rm = TRUE),
+    cv_adjusted = (sd(pg_per_mg_extraction_corr, na.rm = TRUE) / mean_adjusted) * 100,
+    improvement = cv_original - cv_adjusted,
+    .groups = "drop"
+  )
+
+cv_extraction %>%
+  kable(digits = 2, caption = "Approach 4: Mass-Dependent Extraction Efficiency Correction") %>%
+  kable_styling(bootstrap_options = c("striped", "hover")) %>%
+  footnote(general = "Positive improvement = lower CV (more consistent values)")
+```
+
+## Approach 5: Combined Correction (Strand + Extraction)
+
+**Logic**: Both strand count AND extraction efficiency matter. Combine both corrections.
+
+**Method**: Apply both strand adjustment and extraction efficiency correction sequentially.
+```{r correction-combined}
+correction_combined <- strand_data %>%
+  group_by(Subject) %>%
+  mutate(
+    # Step 1: Strand adjustment
+    mean_strands = mean(Num_strands, na.rm = TRUE),
+    strand_adjustment = Num_strands / mean_strands,
+    pg_per_mg_strand_adj = pg_per_mg / strand_adjustment,
+    # Step 2: Extraction efficiency correction
+    mean_mass = mean(Weight_mg, na.rm = TRUE),
+    mass_slope = coef(lm(pg_per_mg_strand_adj ~ Weight_mg))[2],
+    estimated_bias = mass_slope * (Weight_mg - mean_mass),
+    pg_per_mg_combined = pg_per_mg_strand_adj - estimated_bias
+  ) %>%
+  ungroup()
+
+cv_combined <- correction_combined %>%
+  group_by(Subject) %>%
+  summarise(
+    n = n(),
+    mean_original = mean(pg_per_mg, na.rm = TRUE),
+    cv_original = (sd(pg_per_mg, na.rm = TRUE) / mean_original) * 100,
+    mean_adjusted = mean(pg_per_mg_combined, na.rm = TRUE),
+    cv_adjusted = (sd(pg_per_mg_combined, na.rm = TRUE) / mean_adjusted) * 100,
+    improvement = cv_original - cv_adjusted,
+    .groups = "drop"
+  )
+
+cv_combined %>%
+  kable(digits = 2, caption = "Approach 5: Combined Correction (Strand + Extraction)") %>%
+  kable_styling(bootstrap_options = c("striped", "hover")) %>%
+  footnote(general = "Positive improvement = lower CV (more consistent values)")
+```
+
+## Visual Comparison of Correction Approaches
+```{r plot-corrections, fig.height=10}
+# Combine all approaches for plotting
+plot_corrections <- bind_rows(
+  correction_strand %>% 
+    select(Subject, Weight_mg, Value = pg_per_mg_strand_adj) %>% 
+    mutate(Approach = "Strand Adjustment"),
+  correction_mass_strand %>% 
+    select(Subject, Weight_mg, Value = pg_per_mass_per_strand) %>% 
+    mutate(Approach = "Mass-per-Strand"),
+  correction_reference %>% 
+    select(Subject, Weight_mg, Value = pg_per_mg_calibrated) %>% 
+    mutate(Approach = "Reference Calibration"),
+  correction_extraction %>% 
+    select(Subject, Weight_mg, Value = pg_per_mg_extraction_corr) %>% 
+    mutate(Approach = "Extraction Efficiency"),
+  correction_combined %>% 
+    select(Subject, Weight_mg, Value = pg_per_mg_combined) %>% 
+    mutate(Approach = "Combined"),
+  strand_data %>% 
+    select(Subject, Weight_mg, Value = pg_per_mg) %>% 
+    mutate(Approach = "Original (weight only)")
+)
+
+# Create ordered samples for x-axis
+plot_corrections <- plot_corrections %>%
+  arrange(Subject, Weight_mg) %>%
+  group_by(Subject, Approach) %>%
+  mutate(Sample_ID = paste0(Subject, "_", row_number())) %>%
+  ungroup() %>%
+  mutate(
+    Sample_ID = fct_inorder(Sample_ID),
+    Approach = factor(Approach, levels = c("Original (weight only)", 
+                                            "Strand Adjustment",
+                                            "Mass-per-Strand",
+                                            "Reference Calibration",
+                                            "Extraction Efficiency",
+                                            "Combined"))
+  )
+
+p_corrections <- plot_corrections %>%
+  ggplot(aes(x = Sample_ID, y = Value, color = Subject)) +
+  geom_point(size = 2, alpha = 0.7) +
+  geom_line(aes(group = Subject), alpha = 0.5) +
+  scale_color_manual(values = group_colors) +
+  facet_grid(Approach ~ Subject, scales = "free") +
+  labs(
+    title = "Comparison of Correction Approaches",
+    subtitle = "Flatter lines = better within-subject consistency",
+    x = "Samples (sorted by weight)",
+    y = "Cortisol Concentration"
+  ) +
+  theme_bw() +
+  theme(
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    legend.position = "none"
+  )
+
+print(p_corrections)
+```
+
+## Summary of Correction Approaches
+```{r correction-summary}
+# Combine all CV results
+all_cv <- bind_rows(
+  cv_strand_adj %>% mutate(Approach = "Strand Adjustment"),
+  cv_mass_strand %>% mutate(Approach = "Mass-per-Strand"),
+  cv_reference %>% mutate(Approach = "Reference Calibration"),
+  cv_extraction %>% mutate(Approach = "Extraction Efficiency"),
+  cv_combined %>% mutate(Approach = "Combined")
+)
+
+# Average improvement across subjects
+approach_summary <- all_cv %>%
+  group_by(Approach) %>%
+  summarise(
+    mean_cv_original = mean(cv_original, na.rm = TRUE),
+    mean_cv_adjusted = mean(cv_adjusted, na.rm = TRUE),
+    mean_improvement = mean(improvement, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(mean_improvement))
+
+approach_summary %>%
+  kable(digits = 2, caption = "Average Performance of Each Correction Approach") %>%
+  kable_styling(bootstrap_options = c("striped", "hover")) %>%
+  footnote(general = "Higher improvement = better approach for reducing within-subject variability")
+
+cat("\n=== INTERPRETATION ===\n")
+cat("Best performing approach:", approach_summary$Approach[1], "\n")
+cat("Mean CV reduction:", round(approach_summary$mean_improvement[1], 2), "%\n")
+```
+```
+
 
 ```{r session-info}
 sessionInfo()
 ```
+
