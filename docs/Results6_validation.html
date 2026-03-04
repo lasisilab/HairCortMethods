@@ -429,18 +429,21 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
-<span class="glyphicon glyphicon-ok text-success"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
-</a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguptodate"
+<div id="strongRMarkdownfilestronguncommittedchanges"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>Great! Since the R Markdown file has been committed to the Git
-repository, you know the exact version of the code that produced these
-results.</p>
+<p>The R Markdown file has unstaged changes. To know which version of
+the R Markdown file created these results, you’ll want to first commit
+it to the Git repo. If you’re still working on the analysis, you can
+ignore this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
 </div>
 </div>
 </div>
@@ -516,56 +519,30 @@ run.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongFilepathsstrongabsolute">
-<span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> <strong>File paths:</strong> absolute </a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongFilepathsstrongrelative">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>File paths:</strong> relative </a>
 </p>
 </div>
-<div id="strongFilepathsstrongabsolute" class="panel-collapse collapse">
+<div id="strongFilepathsstrongrelative" class="panel-collapse collapse">
 <div class="panel-body">
-<p>
-Using absolute paths to the files within your workflowr project makes it
-difficult for you and others to run your code on a different machine.
-Change the absolute path(s) below to the suggested relative path(s) to
-make your code more reproducible.
-</p>
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th style="text-align:left;">
-absolute
-</th>
-<th style="text-align:left;">
-relative
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left;">
-/Users/palomacz/Documents/GitHub/HairCortMethods/data/Merged_ELISA_results_ALLPLATES.csv
-</td>
-<td style="text-align:left;">
-data/Merged_ELISA_results_ALLPLATES.csv
-</td>
-</tr>
-</tbody>
-</table>
+<p>Great job! Using relative paths to the files within your workflowr
+project makes it easier to run your code on other machines.</p>
 </div>
 </div>
 </div>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree71002f9687abf8e11487c679c1e88d37a6edfc68targetblank71002f9a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree6f6376d2d9c5b32505d9a225c44d50d78139df29targetblank6f6376da">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/lasisilab/HairCortMethods/tree/71002f9687abf8e11487c679c1e88d37a6edfc68" target="_blank">71002f9</a>
+<a href="https://github.com/lasisilab/HairCortMethods/tree/6f6376d2d9c5b32505d9a225c44d50d78139df29" target="_blank">6f6376d</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree71002f9687abf8e11487c679c1e88d37a6edfc68targetblank71002f9a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree6f6376d2d9c5b32505d9a225c44d50d78139df29targetblank6f6376da"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -575,7 +552,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/lasisilab/HairCortMethods/tree/71002f9687abf8e11487c679c1e88d37a6edfc68" target="_blank">71002f9</a>.
+<a href="https://github.com/lasisilab/HairCortMethods/tree/6f6376d2d9c5b32505d9a225c44d50d78139df29" target="_blank">6f6376d</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -595,6 +572,9 @@ Ignored files:
     Ignored:    .Rproj.user/
     Ignored:    analysis/.DS_Store
     Ignored:    analysis/.Rhistory
+
+Unstaged changes:
+    Modified:   analysis/Results6_validation.Rmd
 
 </code></pre>
 <p>
@@ -639,6 +619,23 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/lasisilab/HairCortMethods/6f6376d2d9c5b32505d9a225c44d50d78139df29/docs/Results6_validation.html" target="_blank">6f6376d</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-04
+</td>
+<td>
+Build site.
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -1411,7 +1408,7 @@ Model 2: Binding_perc_ave ~ log(Dilution_factor_sample) * Category
 <div id="recovery" class="section level1">
 <h1>Recovery</h1>
 <pre class="r"><code># Load the data
-data &lt;- read_csv(&quot;/Users/palomacz/Documents/GitHub/HairCortMethods/data/Merged_ELISA_results_ALLPLATES.csv&quot;)</code></pre>
+data &lt;- read_csv(&quot;./data/Merged_ELISA_results_ALLPLATES.csv&quot;)</code></pre>
 <div id="data-preparation-1" class="section level2">
 <h2>Data Preparation</h2>
 <p>Samples were spiked (standard 4, 400 pg/mL).</p>
@@ -1670,7 +1667,7 @@ cat(&quot;r =&quot;, r, &quot;, p =&quot;, p, &quot;\n&quot;)</code></pre>
 <div id="precision" class="section level1">
 <h1>Precision</h1>
 <pre class="r"><code># Load the data
-data &lt;- read_csv(&quot;/Users/palomacz/Documents/GitHub/HairCortMethods/data/Merged_ELISA_results_ALLPLATES.csv&quot;)</code></pre>
+data &lt;- read_csv(&quot;./data/Merged_ELISA_results_ALLPLATES.csv&quot;)</code></pre>
 <div id="data-preparation-2" class="section level2">
 <h2>Data Preparation</h2>
 <p>Samples were spiked (standard 4, 400 pg/mL).</p>

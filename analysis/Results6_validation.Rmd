@@ -172,7 +172,7 @@ cat("this demonstrates that P20 has better parallelism")
 
 ```{r load-data-recov}
 # Load the data
-data <- read_csv("/Users/palomacz/Documents/GitHub/HairCortMethods/data/Merged_ELISA_results_ALLPLATES.csv")
+data <- read_csv("./data/Merged_ELISA_results_ALLPLATES.csv")
 ```
 
 ## Data Preparation
@@ -325,7 +325,7 @@ cat("Recovery:", mean_recovery, "±", sd_recovery, "%\n")
 # Precision
 ```{r load-data}
 # Load the data
-data <- read_csv("/Users/palomacz/Documents/GitHub/HairCortMethods/data/Merged_ELISA_results_ALLPLATES.csv")
+data <- read_csv("./data/Merged_ELISA_results_ALLPLATES.csv")
 ```
 
 ## Data Preparation
