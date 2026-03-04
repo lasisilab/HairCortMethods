@@ -76,6 +76,7 @@ strand_data <- analysis_data %>%
   filter(!is.na(Num_strands), !is.na(Weight_mg), Subject != "Standard") %>%
   # Calculate normalized values from Conc_pg_ml
   mutate(
+    Conc_pg_ml = as.numeric(Conc_pg_ml),
     # pg per mg (weight normalization)
     pg_per_mg = (Conc_pg_ml * Reconst_buffer_ml * Extraction_ratio * Dilution_factor_sample) / Weight_mg,
     # pg per strand (strand count normalization)
@@ -1042,10 +1043,3 @@ cat("\n=== INTERPRETATION ===\n")
 cat("Best performing approach:", approach_summary$Approach[1], "\n")
 cat("Mean CV reduction:", round(approach_summary$mean_improvement[1], 2), "%\n")
 ```
-```
-
-
-```{r session-info}
-sessionInfo()
-```
-

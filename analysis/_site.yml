@@ -17,6 +17,10 @@ navbar:
     href: Results4_temp.html
   - text: Result5
     href: Results5_temp.html
+  - text: Validation
+    href: Results6_validation.html
+
+
 
 output:
   workflowr::wflow_html:

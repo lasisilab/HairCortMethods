@@ -373,7 +373,7 @@ div.tocify {
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
 <span class="glyphicon glyphicon-list" aria-hidden="true"></span>
-workflowr <span class="glyphicon glyphicon-ok text-success"
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
 aria-hidden="true"></span>
 </button>
 </p>
@@ -384,8 +384,8 @@ aria-hidden="true"></span>
 </li>
 <li>
 <a data-toggle="tab" href="#checks"> Checks <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
-</a>
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
 </li>
 <li>
 <a data-toggle="tab" href="#versions">Past versions</a>
@@ -394,13 +394,13 @@ class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-02-12
+<strong>Last updated:</strong> 2026-03-04
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 7
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 0
+aria-hidden="true"></span> 1
 </p>
 <p>
 <strong>Knit directory:</strong> <code>HairCortMethods/</code> <span
@@ -423,18 +423,21 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
-<span class="glyphicon glyphicon-ok text-success"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
-</a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguptodate"
+<div id="strongRMarkdownfilestronguncommittedchanges"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>Great! Since the R Markdown file has been committed to the Git
-repository, you know the exact version of the code that produced these
-results.</p>
+<p>The R Markdown file has unstaged changes. To know which version of
+the R Markdown file created these results, you’ll want to first commit
+it to the Git repo. If you’re still working on the analysis, you can
+ignore this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
 </div>
 </div>
 </div>
@@ -525,15 +528,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree39fcfbf71b46257e431cab9f3d390303348bf834targetblank39fcfbfa">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree68d5ac4e97c9482e23d1e7bca8b5332c71bc650atargetblank68d5ac4a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/lasisilab/HairCortMethods/tree/39fcfbf71b46257e431cab9f3d390303348bf834" target="_blank">39fcfbf</a>
+<a href="https://github.com/lasisilab/HairCortMethods/tree/68d5ac4e97c9482e23d1e7bca8b5332c71bc650a" target="_blank">68d5ac4</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree39fcfbf71b46257e431cab9f3d390303348bf834targetblank39fcfbfa"
+id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree68d5ac4e97c9482e23d1e7bca8b5332c71bc650atargetblank68d5ac4a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -543,7 +546,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/lasisilab/HairCortMethods/tree/39fcfbf71b46257e431cab9f3d390303348bf834" target="_blank">39fcfbf</a>.
+<a href="https://github.com/lasisilab/HairCortMethods/tree/68d5ac4e97c9482e23d1e7bca8b5332c71bc650a" target="_blank">68d5ac4</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -564,8 +567,19 @@ Ignored files:
     Ignored:    analysis/.DS_Store
     Ignored:    analysis/.Rhistory
 
+Untracked files:
+    Untracked:  analysis/Results6_parallelism.Rmd
+    Untracked:  analysis/Results6_precision.Rmd
+    Untracked:  analysis/Results6_recovery.Rmd
+    Untracked:  data/Recovery_data.csv
+    Untracked:  data/data_parallelism_plate7.csv
+
 Unstaged changes:
-    Modified:   analysis/_site.yml
+    Modified:   analysis/Results1.Rmd
+    Modified:   analysis/Results2.Rmd
+    Modified:   analysis/Results4_temp.Rmd
+    Modified:   code/plot_config.R
+    Modified:   data/Merged_ELISA_results_ALLPLATES.csv
 
 </code></pre>
 <p>
@@ -610,6 +624,23 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/lasisilab/HairCortMethods/c4fe41d06ce6ee2555ba97d660b8456021b7192a/docs/Results4_temp.html" target="_blank">c4fe41d</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-02-12
+</td>
+<td>
+Build site.
+</td>
+</tr>
 <tr>
 <td>
 html
@@ -2164,502 +2195,7 @@ summary_table &lt;- precision_comparison %&gt;%
     )
   )
 
-print(summary_table)</code></pre>
-<pre><code>&lt;div id=&quot;dnxniqroiu&quot; style=&quot;padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;&quot;&gt;
-  &lt;style&gt;#dnxniqroiu table {
-  font-family: system-ui, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif, &#39;Apple Color Emoji&#39;, &#39;Segoe UI Emoji&#39;, &#39;Segoe UI Symbol&#39;, &#39;Noto Color Emoji&#39;;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-#dnxniqroiu thead, #dnxniqroiu tbody, #dnxniqroiu tfoot, #dnxniqroiu tr, #dnxniqroiu td, #dnxniqroiu th {
-  border-style: none;
-}
-
-#dnxniqroiu p {
-  margin: 0;
-  padding: 0;
-}
-
-#dnxniqroiu .gt_table {
-  display: table;
-  border-collapse: collapse;
-  line-height: normal;
-  margin-left: auto;
-  margin-right: auto;
-  color: #333333;
-  font-size: 16px;
-  font-weight: normal;
-  font-style: normal;
-  background-color: #FFFFFF;
-  width: auto;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #A8A8A8;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #A8A8A8;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-}
-
-#dnxniqroiu .gt_caption {
-  padding-top: 4px;
-  padding-bottom: 4px;
-}
-
-#dnxniqroiu .gt_title {
-  color: #333333;
-  font-size: 125%;
-  font-weight: initial;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-color: #FFFFFF;
-  border-bottom-width: 0;
-}
-
-#dnxniqroiu .gt_subtitle {
-  color: #333333;
-  font-size: 85%;
-  font-weight: initial;
-  padding-top: 3px;
-  padding-bottom: 5px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-top-color: #FFFFFF;
-  border-top-width: 0;
-}
-
-#dnxniqroiu .gt_heading {
-  background-color: #FFFFFF;
-  text-align: center;
-  border-bottom-color: #FFFFFF;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-}
-
-#dnxniqroiu .gt_bottom_border {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#dnxniqroiu .gt_col_headings {
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-}
-
-#dnxniqroiu .gt_col_heading {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: normal;
-  text-transform: inherit;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: bottom;
-  padding-top: 5px;
-  padding-bottom: 6px;
-  padding-left: 5px;
-  padding-right: 5px;
-  overflow-x: hidden;
-}
-
-#dnxniqroiu .gt_column_spanner_outer {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: normal;
-  text-transform: inherit;
-  padding-top: 0;
-  padding-bottom: 0;
-  padding-left: 4px;
-  padding-right: 4px;
-}
-
-#dnxniqroiu .gt_column_spanner_outer:first-child {
-  padding-left: 0;
-}
-
-#dnxniqroiu .gt_column_spanner_outer:last-child {
-  padding-right: 0;
-}
-
-#dnxniqroiu .gt_column_spanner {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  vertical-align: bottom;
-  padding-top: 5px;
-  padding-bottom: 5px;
-  overflow-x: hidden;
-  display: inline-block;
-  width: 100%;
-}
-
-#dnxniqroiu .gt_spanner_row {
-  border-bottom-style: hidden;
-}
-
-#dnxniqroiu .gt_group_heading {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: middle;
-  text-align: left;
-}
-
-#dnxniqroiu .gt_empty_group_heading {
-  padding: 0.5px;
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  vertical-align: middle;
-}
-
-#dnxniqroiu .gt_from_md &gt; :first-child {
-  margin-top: 0;
-}
-
-#dnxniqroiu .gt_from_md &gt; :last-child {
-  margin-bottom: 0;
-}
-
-#dnxniqroiu .gt_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  margin: 10px;
-  border-top-style: solid;
-  border-top-width: 1px;
-  border-top-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 1px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 1px;
-  border-right-color: #D3D3D3;
-  vertical-align: middle;
-  overflow-x: hidden;
-}
-
-#dnxniqroiu .gt_stub {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-right-style: solid;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#dnxniqroiu .gt_stub_row_group {
-  color: #333333;
-  background-color: #FFFFFF;
-  font-size: 100%;
-  font-weight: initial;
-  text-transform: inherit;
-  border-right-style: solid;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-  padding-left: 5px;
-  padding-right: 5px;
-  vertical-align: top;
-}
-
-#dnxniqroiu .gt_row_group_first td {
-  border-top-width: 2px;
-}
-
-#dnxniqroiu .gt_row_group_first th {
-  border-top-width: 2px;
-}
-
-#dnxniqroiu .gt_summary_row {
-  color: #333333;
-  background-color: #FFFFFF;
-  text-transform: inherit;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#dnxniqroiu .gt_first_summary_row {
-  border-top-style: solid;
-  border-top-color: #D3D3D3;
-}
-
-#dnxniqroiu .gt_first_summary_row.thick {
-  border-top-width: 2px;
-}
-
-#dnxniqroiu .gt_last_summary_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#dnxniqroiu .gt_grand_summary_row {
-  color: #333333;
-  background-color: #FFFFFF;
-  text-transform: inherit;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#dnxniqroiu .gt_first_grand_summary_row {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-top-style: double;
-  border-top-width: 6px;
-  border-top-color: #D3D3D3;
-}
-
-#dnxniqroiu .gt_last_grand_summary_row_top {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  padding-left: 5px;
-  padding-right: 5px;
-  border-bottom-style: double;
-  border-bottom-width: 6px;
-  border-bottom-color: #D3D3D3;
-}
-
-#dnxniqroiu .gt_striped {
-  background-color: rgba(128, 128, 128, 0.05);
-}
-
-#dnxniqroiu .gt_table_body {
-  border-top-style: solid;
-  border-top-width: 2px;
-  border-top-color: #D3D3D3;
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-}
-
-#dnxniqroiu .gt_footnotes {
-  color: #333333;
-  background-color: #FFFFFF;
-  border-bottom-style: none;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-}
-
-#dnxniqroiu .gt_footnote {
-  margin: 0px;
-  font-size: 90%;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#dnxniqroiu .gt_sourcenotes {
-  color: #333333;
-  background-color: #FFFFFF;
-  border-bottom-style: none;
-  border-bottom-width: 2px;
-  border-bottom-color: #D3D3D3;
-  border-left-style: none;
-  border-left-width: 2px;
-  border-left-color: #D3D3D3;
-  border-right-style: none;
-  border-right-width: 2px;
-  border-right-color: #D3D3D3;
-}
-
-#dnxniqroiu .gt_sourcenote {
-  font-size: 90%;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 5px;
-  padding-right: 5px;
-}
-
-#dnxniqroiu .gt_left {
-  text-align: left;
-}
-
-#dnxniqroiu .gt_center {
-  text-align: center;
-}
-
-#dnxniqroiu .gt_right {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-#dnxniqroiu .gt_font_normal {
-  font-weight: normal;
-}
-
-#dnxniqroiu .gt_font_bold {
-  font-weight: bold;
-}
-
-#dnxniqroiu .gt_font_italic {
-  font-style: italic;
-}
-
-#dnxniqroiu .gt_super {
-  font-size: 65%;
-}
-
-#dnxniqroiu .gt_footnote_marks {
-  font-size: 75%;
-  vertical-align: 0.4em;
-  position: initial;
-}
-
-#dnxniqroiu .gt_asterisk {
-  font-size: 100%;
-  vertical-align: 0;
-}
-
-#dnxniqroiu .gt_indent_1 {
-  text-indent: 5px;
-}
-
-#dnxniqroiu .gt_indent_2 {
-  text-indent: 10px;
-}
-
-#dnxniqroiu .gt_indent_3 {
-  text-indent: 15px;
-}
-
-#dnxniqroiu .gt_indent_4 {
-  text-indent: 20px;
-}
-
-#dnxniqroiu .gt_indent_5 {
-  text-indent: 25px;
-}
-
-#dnxniqroiu .katex-display {
-  display: inline-flex !important;
-  margin-bottom: 0.75em !important;
-}
-
-#dnxniqroiu div.Reactable &gt; div.rt-table &gt; div.rt-thead &gt; div.rt-tr.rt-tr-group-header &gt; div.rt-th-group:after {
-  height: 0px !important;
-}
-&lt;/style&gt;
-  &lt;table class=&quot;gt_table&quot; data-quarto-disable-processing=&quot;false&quot; data-quarto-bootstrap=&quot;false&quot;&gt;
-  &lt;thead&gt;
-    &lt;tr class=&quot;gt_heading&quot;&gt;
-      &lt;td colspan=&quot;5&quot; class=&quot;gt_heading gt_title gt_font_normal&quot; style&gt;Standardization Method Comparison&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr class=&quot;gt_heading&quot;&gt;
-      &lt;td colspan=&quot;5&quot; class=&quot;gt_heading gt_subtitle gt_font_normal gt_bottom_border&quot; style&gt;Final cortisol concentrations by subject&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr class=&quot;gt_col_headings gt_spanner_row&quot;&gt;
-      &lt;th class=&quot;gt_col_heading gt_columns_bottom_border gt_center&quot; rowspan=&quot;2&quot; colspan=&quot;1&quot; scope=&quot;col&quot; id=&quot;Category&quot;&gt;Subject&lt;/th&gt;
-      &lt;th class=&quot;gt_center gt_columns_top_border gt_column_spanner_outer&quot; rowspan=&quot;1&quot; colspan=&quot;2&quot; scope=&quot;colgroup&quot; id=&quot;Weight Standardization (pg/mg)&quot;&gt;
-        &lt;div class=&quot;gt_column_spanner&quot;&gt;Weight Standardization (pg/mg)&lt;/div&gt;
-      &lt;/th&gt;
-      &lt;th class=&quot;gt_center gt_columns_top_border gt_column_spanner_outer&quot; rowspan=&quot;1&quot; colspan=&quot;2&quot; scope=&quot;colgroup&quot; id=&quot;Strand Count Standardization (pg/strand)&quot;&gt;
-        &lt;div class=&quot;gt_column_spanner&quot;&gt;Strand Count Standardization (pg/strand)&lt;/div&gt;
-      &lt;/th&gt;
-    &lt;/tr&gt;
-    &lt;tr class=&quot;gt_col_headings&quot;&gt;
-      &lt;th class=&quot;gt_col_heading gt_columns_bottom_border gt_right&quot; rowspan=&quot;1&quot; colspan=&quot;1&quot; scope=&quot;col&quot; id=&quot;Mean_per_mg&quot;&gt;Mean&lt;/th&gt;
-      &lt;th class=&quot;gt_col_heading gt_columns_bottom_border gt_right&quot; rowspan=&quot;1&quot; colspan=&quot;1&quot; scope=&quot;col&quot; id=&quot;CV_per_mg&quot;&gt;CV (%)&lt;/th&gt;
-      &lt;th class=&quot;gt_col_heading gt_columns_bottom_border gt_right&quot; rowspan=&quot;1&quot; colspan=&quot;1&quot; scope=&quot;col&quot; id=&quot;Mean_per_strand&quot;&gt;Mean&lt;/th&gt;
-      &lt;th class=&quot;gt_col_heading gt_columns_bottom_border gt_right&quot; rowspan=&quot;1&quot; colspan=&quot;1&quot; scope=&quot;col&quot; id=&quot;CV_per_strand&quot;&gt;CV (%)&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody class=&quot;gt_table_body&quot;&gt;
-    &lt;tr&gt;&lt;td headers=&quot;Category&quot; class=&quot;gt_row gt_center&quot;&gt;Paloma&lt;/td&gt;
-&lt;td headers=&quot;Mean_per_mg&quot; class=&quot;gt_row gt_right&quot;&gt;9.49&lt;/td&gt;
-&lt;td headers=&quot;CV_per_mg&quot; class=&quot;gt_row gt_right&quot;&gt;26.5&lt;/td&gt;
-&lt;td headers=&quot;Mean_per_strand&quot; class=&quot;gt_row gt_right&quot;&gt;1.72&lt;/td&gt;
-&lt;td headers=&quot;CV_per_strand&quot; class=&quot;gt_row gt_right&quot; style=&quot;background-color: #E8F5E9;&quot;&gt;21.5&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td headers=&quot;Category&quot; class=&quot;gt_row gt_center&quot;&gt;Shannon&lt;/td&gt;
-&lt;td headers=&quot;Mean_per_mg&quot; class=&quot;gt_row gt_right&quot;&gt;13.57&lt;/td&gt;
-&lt;td headers=&quot;CV_per_mg&quot; class=&quot;gt_row gt_right&quot;&gt;17.1&lt;/td&gt;
-&lt;td headers=&quot;Mean_per_strand&quot; class=&quot;gt_row gt_right&quot;&gt;2.16&lt;/td&gt;
-&lt;td headers=&quot;CV_per_strand&quot; class=&quot;gt_row gt_right&quot; style=&quot;background-color: #E8F5E9;&quot;&gt;13.1&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr&gt;&lt;td headers=&quot;Category&quot; class=&quot;gt_row gt_center&quot;&gt;Tina&lt;/td&gt;
-&lt;td headers=&quot;Mean_per_mg&quot; class=&quot;gt_row gt_right&quot;&gt;20.54&lt;/td&gt;
-&lt;td headers=&quot;CV_per_mg&quot; class=&quot;gt_row gt_right&quot; style=&quot;background-color: #FFF3E0;&quot;&gt;15.4&lt;/td&gt;
-&lt;td headers=&quot;Mean_per_strand&quot; class=&quot;gt_row gt_right&quot;&gt;2.57&lt;/td&gt;
-&lt;td headers=&quot;CV_per_strand&quot; class=&quot;gt_row gt_right&quot;&gt;26.5&lt;/td&gt;&lt;/tr&gt;
-  &lt;/tbody&gt;
-  
-  
-&lt;/table&gt;
-&lt;/div&gt;</code></pre>
-<pre class="r"><code># 9. COMBINED FIGURE FOR PUBLICATION
+# 9. COMBINED FIGURE FOR PUBLICATION
 # ============================================================================
 
 
@@ -2774,7 +2310,7 @@ Session information
 <pre class="r"><code>sessionInfo()</code></pre>
 <pre><code>R version 4.5.2 (2025-10-31)
 Platform: aarch64-apple-darwin20
-Running under: macOS Tahoe 26.2
+Running under: macOS Tahoe 26.3
 
 Matrix products: default
 BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 

@@ -7,7 +7,7 @@
 # Define colors for different experimental groups
 group_colors <- c(
   "Std" = "#e5e4e4",
-  "Std-B" = "#e5e4e4",
+  "Std-B" = "gray30",
   "Standard" = "gray",
   "P10-SP-expect" = "#787a7b",
   "Paloma" = "#a0cbe8",
@@ -15,6 +15,7 @@ group_colors <- c(
   "Subject 1" = "#a0cbe8",
   "Subject1-Spiked" = "#42c1d9",
   "P10-SP" = "#42c1d9",
+  "P10" = "#d0cbe8",
   "P20-SP" = "#4793dd",
 
   "Tina" = "#59a14f",

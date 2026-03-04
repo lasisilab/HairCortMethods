@@ -901,9 +901,6 @@ summary_table <- precision_comparison %>%
     )
   )
 
-print(summary_table)
-
-
 # 9. COMBINED FIGURE FOR PUBLICATION
 # ============================================================================
 
@@ -942,15 +939,6 @@ cat("  - standardization_precision_summary.csv\n")
 
 
 
-```{r echo = FALSE}
-
-
-# wflow_build()
-# wflow_publish(message = " ", files = "analysis/*", all = TRUE, republish = TRUE, update = TRUE)
-```
-
-
-
 ```{r}
 # Key principle: If your method is correct, cortisol concentration 
 # should be THE SAME regardless of how much hair you use
@@ -977,3 +965,7 @@ print(consistency_check)
 
 ```
 
+```{r echo = FALSE}
+# wflow_build()
+# wflow_publish(message = " ", files = "analysis/*", all = TRUE, republish = TRUE, update = TRUE)
+```

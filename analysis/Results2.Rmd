@@ -371,68 +371,6 @@ data <- results %>%
   filter(Subcategory != "HairCount")
 ```
 
-```{r fig2b_plate8a, echo = FALSE, message = FALSE, warning = FALSE}
-
-# Averaging replicates and adding SEM
-data_ave <- data %>%
-  group_by(Sample, Category) %>%
- summarise(
-   Ave_conc_pg_ml = mean(Conc_pg_ml, na.rm = TRUE),
-   Ave_binding_perc = mean(Binding_perc, na.rm = TRUE),
-## ADD SEM (Standard error of the mean)
-   Sd_binding = sd(Binding_perc, na.rm = TRUE),
-   N = n(),
-   Sem_binding = Sd_binding / sqrt(N)
-  )
-
-ggplot(data_ave, aes(x = Sample, 
-                 y = Ave_binding_perc, 
-                 color = Category)) +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
-           alpha = 0.2, fill = "gray70") +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
-           alpha = 0.2, fill = "gray70") +
-  geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
-                    ymax = Ave_binding_perc + Sem_binding),
-                width = 0.2, linewidth = 0.5, color = "gray40") +
-  geom_point(size = 2.5) +
-  #geom_text(aes(label = Sample), 
-   #         size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
-  geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
-  geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
-  labs(title = "Averaged Binding % by Sample",
-       subtitle = "Non-corrected values (for weight, dilution), good quality samples only. Bars show SEM",
-       x = "Sample ID", y = "Binding Percentage") +
-  theme_minimal() +
-   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
-  scale_y_continuous(n.breaks = 10) 
- 
-```
-
-## All replicates
-```{r fig2b_plate8b, echo = FALSE, message = FALSE, warning = FALSE}
-
-ggplot(data, aes(x = Sample, 
-                 y = Binding_perc, 
-                 color = Category)) +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
-           alpha = 0.2, fill = "gray70") +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
-           alpha = 0.2, fill = "gray70") +
-  geom_point(size = 2) +
-   geom_text(aes(label = Well), 
-            size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
-  geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
-  geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
-  labs(title = "Averaged Binding % by Sample",
-       subtitle = "Non-corrected values (for weight, dilution)",
-       x = "Sample ID", y = "Binding Percentage") +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
-  scale_y_continuous(n.breaks = 10) 
-
-```
-
 ## Average value by dilution factor
 ```{r fig2a_plate8c, echo = FALSE, message = FALSE, warning = FALSE}
 # Averaging replicates and adding SEM
