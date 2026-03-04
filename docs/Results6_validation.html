@@ -438,10 +438,10 @@ changes </a>
 <div id="strongRMarkdownfilestronguncommittedchanges"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>The R Markdown is untracked by Git. To know which version of the R
-Markdown file created these results, you’ll want to first commit it to
-the Git repo. If you’re still working on the analysis, you can ignore
-this warning. When you’re finished, you can run
+<p>The R Markdown file has unstaged changes. To know which version of
+the R Markdown file created these results, you’ll want to first commit
+it to the Git repo. If you’re still working on the analysis, you can
+ignore this warning. When you’re finished, you can run
 <code>wflow_publish</code> to commit the R Markdown file and build the
 HTML.</p>
 </div>
@@ -560,15 +560,15 @@ data/Merged_ELISA_results_ALLPLATES.csv
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree68d5ac4e97c9482e23d1e7bca8b5332c71bc650atargetblank68d5ac4a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree32788e6f15d2fee2879f5274e8e146a1f704fd67targetblank32788e6a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/lasisilab/HairCortMethods/tree/68d5ac4e97c9482e23d1e7bca8b5332c71bc650a" target="_blank">68d5ac4</a>
+<a href="https://github.com/lasisilab/HairCortMethods/tree/32788e6f15d2fee2879f5274e8e146a1f704fd67" target="_blank">32788e6</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree68d5ac4e97c9482e23d1e7bca8b5332c71bc650atargetblank68d5ac4a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree32788e6f15d2fee2879f5274e8e146a1f704fd67targetblank32788e6a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -578,7 +578,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/lasisilab/HairCortMethods/tree/68d5ac4e97c9482e23d1e7bca8b5332c71bc650a" target="_blank">68d5ac4</a>.
+<a href="https://github.com/lasisilab/HairCortMethods/tree/32788e6f15d2fee2879f5274e8e146a1f704fd67" target="_blank">32788e6</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -599,20 +599,9 @@ Ignored files:
     Ignored:    analysis/.DS_Store
     Ignored:    analysis/.Rhistory
 
-Untracked files:
-    Untracked:  analysis/Results6_precision.Rmd
-    Untracked:  analysis/Results6_recovery.Rmd
-    Untracked:  analysis/Results6_validation.Rmd
-    Untracked:  data/Recovery_data.csv
-    Untracked:  data/data_parallelism_plate7.csv
-
 Unstaged changes:
-    Modified:   analysis/Results1.Rmd
-    Modified:   analysis/Results2.Rmd
-    Modified:   analysis/Results4_temp.Rmd
-    Modified:   analysis/_site.yml
-    Modified:   code/plot_config.R
-    Modified:   data/Merged_ELISA_results_ALLPLATES.csv
+    Modified:   analysis/Results5_temp.Rmd
+    Modified:   analysis/Results6_validation.Rmd
 
 </code></pre>
 <p>
@@ -628,9 +617,72 @@ have uncommitted changes.
 </div>
 <div id="versions" class="tab-pane fade">
 <p>
-There are no past versions. Publish this analysis with
-<code>wflow_publish()</code> to start tracking its development.
+These are the previous versions of the repository in which changes were
+made to the R Markdown (<code>analysis/Results6_validation.Rmd</code>)
+and HTML (<code>docs/Results6_validation.html</code>) files. If you’ve
+configured a remote Git repository (see <code>?wflow_git_remote</code>),
+click on the hyperlinks in the table below to view the files as they
+were in that past version.
 </p>
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+File
+</th>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+<th>
+Message
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/analysis/Results6_validation.Rmd" target="_blank">32788e6</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-04
+</td>
+<td>
+fig6_validation
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/lasisilab/HairCortMethods/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/Results6_validation.html" target="_blank">32788e6</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-04
+</td>
+<td>
+fig6_validation
+</td>
+</tr>
+</tbody>
+</table>
+</div>
 <hr>
 </div>
 </div>
@@ -638,7 +690,7 @@ There are no past versions. Publish this analysis with
 <div id="parallelism" class="section level1">
 <h1>Parallelism</h1>
 <pre class="r"><code># Load the data
-data &lt;- read_csv(&quot;/Users/palomacz/Documents/GitHub/HairCortMethods/data/Merged_ELISA_results_ALLPLATES.csv&quot;)</code></pre>
+data &lt;- read_csv(&quot;./data/Merged_ELISA_results_ALLPLATES.csv&quot;)</code></pre>
 <div id="data-preparation" class="section level2">
 <h2>Data Preparation</h2>
 <pre class="r"><code># Filter and prepare data
@@ -1156,6 +1208,43 @@ ggplot(new_data, aes(x = log(Dilution_factor_sample),
   theme_minimal(base_size = 11) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))</code></pre>
 <p><img src="figure/Results6_validation.Rmd/unnamed-chunk-1-1.png" width="960" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-1-1">
+Past versions of unnamed-chunk-1-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-1-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-1-1.png" target="_blank">32788e6</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>sample_data_A &lt;- new_data %&gt;%   filter(Category == &quot;P10&quot; )
 sample_data_B &lt;- new_data %&gt;%   filter(Category == &quot;P20&quot; )
 
@@ -1209,6 +1298,43 @@ coef(lm_sample_A)[2]  # sample slope</code></pre>
            alpha = 0.15, fill = &quot;gray70&quot;) +
   theme_minimal()</code></pre>
 <p><img src="figure/Results6_validation.Rmd/unnamed-chunk-1-2.png" width="960" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-1-2">
+Past versions of unnamed-chunk-1-2.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-1-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-1-2.png" target="_blank">32788e6</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>combined_data &lt;- new_data %&gt;%
   filter(Category == &quot;P10&quot; | Category == &quot;Std-B&quot;) 
   
@@ -1344,6 +1470,43 @@ ggplot(recovery_plot, aes(x = Dilution_label, y = recovery_perc)) +
   theme_minimal() +
   scale_y_continuous(limits = c(50, 150))</code></pre>
 <p><img src="figure/Results6_validation.Rmd/unnamed-chunk-2-1.png" width="960" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-2-1">
+Past versions of unnamed-chunk-2-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-2-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-2-1.png" target="_blank">32788e6</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code># Calculate R2
 model &lt;- lm(Expected ~ Observed, data = recovery_plot)
 r2 &lt;- round(summary(model)$r.squared, 3)
@@ -1362,6 +1525,43 @@ ggplot(recovery_plot, aes(x = Observed, y = Expected)) +
     plot.title = element_text(size = 16)
   )</code></pre>
 <p><img src="figure/Results6_validation.Rmd/unnamed-chunk-2-2.png" width="960" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-2-2">
+Past versions of unnamed-chunk-2-2.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-2-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-2-2.png" target="_blank">32788e6</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>recovery_long &lt;- recovery_plot %&gt;%
   select(Dilution_label, Observed, Expected) %&gt;%
   pivot_longer(cols = c(Observed, Expected), 
@@ -1375,6 +1575,43 @@ ggplot(recovery_long, aes(x = Dilution_label, y = Concentration,
        title = &quot;Observed vs Expected - P20&quot;, color = &quot;&quot;) +
   theme_minimal()</code></pre>
 <p><img src="figure/Results6_validation.Rmd/unnamed-chunk-2-3.png" width="960" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-2-3">
+Past versions of unnamed-chunk-2-3.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-2-3" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-2-3.png" target="_blank">32788e6</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code># Correlation
 cor_test &lt;- cor.test(recovery_plot$Observed, recovery_plot$Expected)
 r &lt;- round(cor_test$estimate, 3)
@@ -1492,6 +1729,43 @@ ggplot(recovery_plot, aes(x = Dilution_label, y = recovery_perc)) +
   theme_minimal() +
   scale_y_continuous(limits = c(50, 150))</code></pre>
 <p><img src="figure/Results6_validation.Rmd/unnamed-chunk-4-1.png" width="960" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-1">
+Past versions of unnamed-chunk-4-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-4-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-4-1.png" target="_blank">32788e6</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code># Calculate R2
 model &lt;- lm(Expected ~ Observed, data = recovery_plot)
 r2 &lt;- round(summary(model)$r.squared, 3)
@@ -1510,6 +1784,43 @@ ggplot(recovery_plot, aes(x = Observed, y = Expected)) +
     plot.title = element_text(size = 16)
   )</code></pre>
 <p><img src="figure/Results6_validation.Rmd/unnamed-chunk-4-2.png" width="960" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-2">
+Past versions of unnamed-chunk-4-2.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-4-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-4-2.png" target="_blank">32788e6</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>recovery_long &lt;- recovery_plot %&gt;%
   select(Dilution_label, Observed, Expected) %&gt;%
   pivot_longer(cols = c(Observed, Expected), 
@@ -1523,6 +1834,43 @@ ggplot(recovery_long, aes(x = Dilution_label, y = Concentration,
        title = &quot;Observed vs Expected - P20&quot;, color = &quot;&quot;) +
   theme_minimal()</code></pre>
 <p><img src="figure/Results6_validation.Rmd/unnamed-chunk-4-3.png" width="960" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-3">
+Past versions of unnamed-chunk-4-3.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-4-3" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-4-3.png" target="_blank">32788e6</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-04
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code># Correlation
 cor_test &lt;- cor.test(recovery_plot$Observed, recovery_plot$Expected)
 r &lt;- round(cor_test$estimate, 3)
