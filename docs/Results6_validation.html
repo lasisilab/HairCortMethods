@@ -534,15 +534,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree6f6376d2d9c5b32505d9a225c44d50d78139df29targetblank6f6376da">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree431ccccc7f11512867ff82d9c3493ce703281c50targetblank431cccca">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/lasisilab/HairCortMethods/tree/6f6376d2d9c5b32505d9a225c44d50d78139df29" target="_blank">6f6376d</a>
+<a href="https://github.com/lasisilab/HairCortMethods/tree/431ccccc7f11512867ff82d9c3493ce703281c50" target="_blank">431cccc</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree6f6376d2d9c5b32505d9a225c44d50d78139df29targetblank6f6376da"
+id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree431ccccc7f11512867ff82d9c3493ce703281c50targetblank431cccca"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -552,7 +552,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/lasisilab/HairCortMethods/tree/6f6376d2d9c5b32505d9a225c44d50d78139df29" target="_blank">6f6376d</a>.
+<a href="https://github.com/lasisilab/HairCortMethods/tree/431ccccc7f11512867ff82d9c3493ce703281c50" target="_blank">431cccc</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -619,6 +619,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/431ccccc7f11512867ff82d9c3493ce703281c50/analysis/Results6_validation.Rmd" target="_blank">431cccc</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-04
+</td>
+<td>
+validation
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/lasisilab/HairCortMethods/431ccccc7f11512867ff82d9c3493ce703281c50/docs/Results6_validation.html" target="_blank">431cccc</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-04
+</td>
+<td>
+validation
+</td>
+</tr>
 <tr>
 <td>
 html
@@ -1670,257 +1704,7 @@ cat(&quot;r =&quot;, r, &quot;, p =&quot;, p, &quot;\n&quot;)</code></pre>
 data &lt;- read_csv(&quot;./data/Merged_ELISA_results_ALLPLATES.csv&quot;)</code></pre>
 <div id="data-preparation-2" class="section level2">
 <h2>Data Preparation</h2>
-<p>Samples were spiked (standard 4, 400 pg/mL).</p>
-<pre class="r"><code>data &lt;- data %&gt;% 
-  filter(Plate_num == 9) %&gt;%
-    select(Plate_num, Sample, Category, Spike, Binding_perc, 
-         Weight_mg, Conc_pg_ml, Well, Dilution_factor_sample, Order) %&gt;%
-  filter(!(Plate_num == 9 &amp; Well %in% c(&quot;E6&quot;, &quot;H6&quot;, &quot;D7&quot;,
-                                        &quot;D4&quot;, &quot;D5&quot;, &quot;D6&quot;, 
-                                        &quot;A7&quot;))) %&gt;%
-  filter(Category %in% c(&quot;P10-NS&quot;, &quot;P10-SP&quot;, &quot;P20-NS&quot;, &quot;P20-SP&quot;, &quot;Spike&quot;,
-                         &quot;P20&quot;)) 
-
-data &lt;- data[order(data$Order), ]
-data$Sample &lt;- factor(data$Sample, levels = unique(data$Sample))
-
-
-#---------------------------------------------------------
-# Calculate averages and standard error of the mean (SEM)
-# for technical replicates
-#---------------------------------------------------------
-data_ave &lt;- data %&gt;%
-  group_by(Sample, Category, Spike, Dilution_factor_sample) %&gt;%
-  summarise(
-    Ave_conc_pg_ml = mean(as.numeric(Conc_pg_ml), na.rm = TRUE),
-    Ave_binding_perc = mean(Binding_perc, na.rm = TRUE),
-    Sd_binding = sd(Binding_perc, na.rm = TRUE),
-    N = n(),
-    Sem_binding = Sd_binding / sqrt(N),
-    .groups = &quot;drop&quot;
-  )
-
-true_sp  &lt;- data_ave[data_ave$Sample == &quot;Spike1:2&quot;, 5]
-true_p20 &lt;- data_ave[data_ave$Sample == &quot;P20-No-Spike&quot;, 5]
-p20_dil2 &lt;- data_ave[data_ave$Sample == &quot;P20-1:2&quot;, 5]
-p20_dil4 &lt;- data_ave[data_ave$Sample == &quot;P20-1:4&quot;, 5]
-p20_dil8 &lt;- data_ave[data_ave$Sample == &quot;P20-1:8&quot;, 5]
-
-p20_combined &lt;- bind_rows(
-  p20_dil2 %&gt;% mutate(Dilution_factor_sample = &quot;2&quot;),
-  p20_dil4 %&gt;% mutate(Dilution_factor_sample = &quot;4&quot;),
-  p20_dil8 %&gt;% mutate(Dilution_factor_sample = &quot;8&quot;),
-)
-
-p20_combined$Expected &lt;- p20_combined$Ave_conc_pg_ml/2 + true_sp$Ave_conc_pg_ml
-
-
-p20_combined &lt;- p20_combined %&gt;% 
-  bind_rows(true_p20 %&gt;% mutate(Dilution_factor_sample = &quot;1&quot;, 
-                                  Expected = true_p20$Ave_conc_pg_ml + true_sp$Ave_conc_pg_ml))
-  
-
-p20_spike &lt;- data_ave %&gt;%
-  filter(Spike == 1 &amp; Category == &quot;P20-SP&quot;) %&gt;%
-  select(Dilution_factor_sample, Ave_conc_pg_ml)
-
-colnames(p20_spike)&lt;-c(&quot;Dilution_factor_sample&quot;, &quot;Observed&quot;)
-
-m &lt;- merge(p20_combined, p20_spike, by = &quot;Dilution_factor_sample&quot;)
-
-recovery &lt;- m %&gt;% 
- mutate(
-    recovery_perc = (Observed / Expected) * 100
-  ) 
-
-recovery</code></pre>
-<pre><code>  Dilution_factor_sample Ave_conc_pg_ml  Expected Observed recovery_perc
-1                      1       940.3833 1175.6167  1132.00      96.28989
-2                      2       645.2000  557.8333   561.80     100.71108
-3                      4       304.1500  387.3083   357.35      92.26499
-4                      8       166.0000  318.2333   237.30      74.56793</code></pre>
-<pre class="r"><code>recovery_plot &lt;- recovery %&gt;%
-  mutate(Dilution_label = paste0(&quot;1:&quot;, Dilution_factor_sample))
-
-ggplot(recovery_plot, aes(x = Dilution_label, y = recovery_perc)) +
-  geom_point(size = 3) +
-  geom_hline(yintercept = 80, linetype = &quot;dashed&quot;, color = &quot;gray50&quot;) +
-  geom_hline(yintercept = 120, linetype = &quot;dashed&quot;, color = &quot;gray50&quot;) +
-  geom_hline(yintercept = 100, linetype = &quot;dotted&quot;, color = &quot;black&quot;) +
-  annotate(&quot;rect&quot;, xmin = -Inf, xmax = Inf, ymin = 80, ymax = 120, 
-           alpha = 0.1, fill = &quot;green&quot;) +
-  labs(x = &quot;Dilution&quot;, y = &quot;Recovery %&quot;, title = &quot;Spike Recovery (20 mg)&quot;) +
-  theme_minimal() +
-  scale_y_continuous(limits = c(50, 150))</code></pre>
-<p><img src="figure/Results6_validation.Rmd/unnamed-chunk-4-1.png" width="960" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-1">
-Past versions of unnamed-chunk-4-1.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-4-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-4-1.png" target="_blank">32788e6</a>
-</td>
-<td>
-Paloma
-</td>
-<td>
-2026-03-04
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<pre class="r"><code># Calculate R2
-model &lt;- lm(Expected ~ Observed, data = recovery_plot)
-r2 &lt;- round(summary(model)$r.squared, 3)
-
-ggplot(recovery_plot, aes(x = Observed, y = Expected)) +
-  geom_point(size = 3) +
-  geom_abline(slope = 1, intercept = 0, linetype = &quot;dashed&quot;, color = &quot;gray50&quot;) +  # 1:1 line
-  geom_smooth(method = &quot;lm&quot;, se = FALSE, color = &quot;purple3&quot;, linewidth = 0.5) +  # observed relationship
-  annotate(&quot;text&quot;, x = Inf, y = -Inf, hjust = 1.1, vjust = -1,
-           label = paste0(&quot;R² = &quot;, r2)) +
-  labs(x = &quot;Observed (pg/ml)&quot;, y = &quot;Expected (pg/ml)&quot;, title = &quot;Spike Recovery (20 mg)&quot;) +
-  theme_minimal() +
- theme(
-    axis.title = element_text(size = 14),
-    axis.text = element_text(size = 12),
-    plot.title = element_text(size = 16)
-  )</code></pre>
-<p><img src="figure/Results6_validation.Rmd/unnamed-chunk-4-2.png" width="960" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-2">
-Past versions of unnamed-chunk-4-2.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-4-2" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-4-2.png" target="_blank">32788e6</a>
-</td>
-<td>
-Paloma
-</td>
-<td>
-2026-03-04
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<pre class="r"><code>recovery_long &lt;- recovery_plot %&gt;%
-  select(Dilution_label, Observed, Expected) %&gt;%
-  pivot_longer(cols = c(Observed, Expected), 
-               names_to = &quot;Type&quot;, values_to = &quot;Concentration&quot;)
-
-ggplot(recovery_long, aes(x = Dilution_label, y = Concentration, 
-                          color = Type, group = Type)) +
-  geom_point(size = 3) +
-  geom_line() +
-  labs(x = &quot;Dilution&quot;, y = &quot;Concentration (pg/mL)&quot;, 
-       title = &quot;Observed vs Expected - P20&quot;, color = &quot;&quot;) +
-  theme_minimal()</code></pre>
-<p><img src="figure/Results6_validation.Rmd/unnamed-chunk-4-3.png" width="960" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-3">
-Past versions of unnamed-chunk-4-3.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-4-3" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-4-3.png" target="_blank">32788e6</a>
-</td>
-<td>
-Paloma
-</td>
-<td>
-2026-03-04
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<pre class="r"><code># Correlation
-cor_test &lt;- cor.test(recovery_plot$Observed, recovery_plot$Expected)
-r &lt;- round(cor_test$estimate, 3)
-p &lt;- round(cor_test$p.value, 3)
-
-# Mean and SD recovery
-mean_recovery &lt;- round(mean(recovery_plot$recovery_perc), 2)
-sd_recovery &lt;- round(sd(recovery_plot$recovery_perc), 2)
-
-cat(&quot;r =&quot;, r, &quot;, p =&quot;, p, &quot;\n&quot;)</code></pre>
-<pre><code>r = 0.996 , p = 0.004 </code></pre>
-<pre class="r"><code>cat(&quot;Recovery:&quot;, mean_recovery, &quot;±&quot;, sd_recovery, &quot;%\n&quot;)</code></pre>
-<pre><code>Recovery: 90.96 ± 11.46 %</code></pre>
-<pre class="r"><code># Correlation
-cor_test &lt;- cor.test(recovery_plot$Observed, recovery_plot$Expected)
-r &lt;- round(cor_test$estimate, 3)
-p &lt;- round(cor_test$p.value, 3)
-
-# Mean and SD recovery
-mean_recovery &lt;- round(mean(recovery_plot$recovery_perc), 2)
-sd_recovery &lt;- round(sd(recovery_plot$recovery_perc), 2)
-
-cat(&quot;r =&quot;, r, &quot;, p =&quot;, p, &quot;\n&quot;)</code></pre>
-<pre><code>r = 0.996 , p = 0.004 </code></pre>
-<pre class="r"><code>cat(&quot;Recovery:&quot;, mean_recovery, &quot;±&quot;, sd_recovery, &quot;%\n&quot;)</code></pre>
-<pre><code>Recovery: 90.96 ± 11.46 %</code></pre>
+<p>PENDING</p>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
