@@ -148,7 +148,7 @@ ggplot(data_ave, aes(x = BaseSample, y = Ave_binding_perc,
   geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
                     ymax = Ave_binding_perc + Sem_binding),
                 width = 0.2, linewidth = 0.5, color = "gray40", alpha = 0.15) +
-  geom_point(size = 2.6) +
+  geom_point(size = point_size) +
   geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
   geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
   labs(title = "Binding Percentage by Sample",
@@ -174,14 +174,14 @@ p1 <- data_hc %>%
              fill = Category, 
              color = Category,
              group = Category)) +
-  geom_smooth(method = "lm", se = TRUE, linewidth = 0.4, alpha = 0.15) +
+  geom_smooth(method = "lm", se = TRUE, linewidth = line_width, alpha = 0.15) +
   geom_text(aes(label = Sample), size = 2.5, vjust = 0, 
             hjust = -0.2, color = "gray40") +
   geom_jitter(shape = 23, size = 3, alpha = 0.15, width = 0.3) +
   labs(title = "Plates 8 & 10: Hair Count vs Weight",
        x = "Hair count (strands)", 
        y = "Weight (mg)") +
-  theme_minimal(base_size = 11) +
+  theme_minimal(base_size = font_size) +
   scale_color_manual(values = group_colors) +  
   scale_fill_manual(values = group_colors) 
 
@@ -194,12 +194,12 @@ p2 <- data_hc %>%
              fill = Category, 
              color = Category,
              group = Category)) +
-  geom_smooth(method = "lm", se = TRUE, linewidth = 0.4, alpha = 0.15) +
+  geom_smooth(method = "lm", se = TRUE, linewidth = line_width, alpha = 0.15) +
   geom_text(aes(label = Sample), size = 2.5, vjust = 0, 
             hjust = -0.2, color = "gray40") +
   geom_jitter(shape = 23, size = 3, alpha = 0.7, width = 0.3) +
   labs(title = "Plate 8", x = "Hair count", y = "Weight (mg)") +
-  theme_minimal(base_size = 11) +
+  theme_minimal(base_size = font_size) +
   scale_color_manual(values = group_colors) +  
   scale_fill_manual(values = group_colors) +
    theme(legend.position = "none")
@@ -211,12 +211,12 @@ p3 <- data_hc %>%
              fill = Category, 
              color = Category,
              group = Category)) +
-  geom_smooth(method = "lm", se = TRUE, linewidth = 0.4, alpha = 0.09) +
+  geom_smooth(method = "lm", se = TRUE, linewidth = line_width, alpha = smooth_alpha) +
   geom_text(aes(label = Sample), size = 2.5, vjust = 0, 
             hjust = -0.2, color = "gray40") +
-  geom_jitter(shape = 23, size = 3, alpha = 0.7, width = 0.3) +
+  geom_jitter(shape = 23, size = 3, alpha = point_alpha, width = 0.3) +
   labs(title = "Plate 10", x = "Hair count", y = "Weight (mg)") +
-  theme_minimal(base_size = 11) +
+  theme_minimal(base_size = font_size) +
   scale_color_manual(values = group_colors) +  
   scale_fill_manual(values = group_colors)
 
@@ -251,7 +251,7 @@ ggplot(melted, aes(Var1, Var2, fill = value)) +
   geom_tile() +
   geom_text(aes(label = round(value, 2)), color = "white") +
   scale_fill_gradient2(low = "blue", high = "red", mid = "white", midpoint = 0) +
-  theme_minimal() +
+  theme_minimal(base_size = font_size) +
   labs(title = "Correlation between Weight, Hair Strands, and Binding %") 
 ```
 
@@ -282,6 +282,8 @@ data_avg_plate10_no_std <- data_avg_plate10 %>%
 
 data_avg_plate10_rmY <- data_avg_plate10_no_std %>%
   filter(Category != "Y")
+
+
 ```
 
 ```{r helper-function, echo=FALSE}
@@ -290,21 +292,23 @@ make_scatter_sem_plot <- function(data, x_var, y_var, sem_var = NULL,
                                   x_title = NULL, y_title = NULL,
                                   title = NULL, subtitle = NULL,
                                   y_limits = NULL, x_limits = NULL,
-                                  label_var = Sample, color_var = Category,
-                                  point_alpha = 0.7, point_size = 2,
+                                  label_var = label, color_var = Category,
+                                  point_alpha = 0.7, point_size = 2.5,
                                   err_width = 0.15, err_alpha = 0.7,
                                   method = "lm") {
   
   p <- ggplot(data, aes(x = {{ x_var }}, y = {{ y_var }}, color = {{ color_var }}, fill = {{ color_var }})) +
+    geom_text(aes(label = {{ label_var }}),
+              size = font_label_size,  vjust = -0.9, hjust = 0.5, color = "gray70") +
     geom_point(alpha = point_alpha, size = point_size) +
     scale_color_manual(values = group_colors) +
     scale_fill_manual(values = group_colors) +
-    geom_text(aes(label = {{ label_var }}),
-              size = 2.5, vjust = 0, hjust = -0.3, color = "gray40") +
-    geom_smooth(method = method, se = TRUE, linewidth = 0.4, alpha = 0.1) +
+    geom_smooth(method = method, se = TRUE, linewidth = line_width, alpha = smooth_alpha) +
     labs(title = title, subtitle = subtitle, x = x_title, y = y_title) +
-    theme_minimal(base_size = 11) +
-    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+    base_theme +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+    block_out_low +
+    block_out_high + line_high
   
   # Add error bars if SEM provided
   if (!is.null(rlang::enquo(sem_var)) && !rlang::quo_is_null(rlang::enquo(sem_var))) {
@@ -327,22 +331,40 @@ make_scatter_sem_plot <- function(data, x_var, y_var, sem_var = NULL,
 
 Using linear regression to model the relationship between sample metrics and binding percentage.
 
-```{r binding-comparisons-linear, echo=FALSE, fig.width=10, fig.height=8}
+```{r binding-comparisons-linear, echo=FALSE}
+
+sample_chr <- as.character(data_avg_plate10$Sample)
+
+data_avg_plate10$label <- ifelse(
+  grepl("^st", sample_chr, ignore.case = TRUE),
+  sample_chr,
+  gsub("[A-Za-z]+", "", sample_chr)
+)
+
+
 p_bind_weight <- make_scatter_sem_plot(
   data = data_avg_plate10,
   x_var = mean_weight,
   y_var = mean_binding,
   x_title = "Sample mass (mg)",
-  y_title = "Binding percentage",
+  y_title = "Binding (%)",
   color_var = Category,
-  y_limits = c(0, 90),
-  method = "lm",
-  subtitle = "Shaded regions indicate limits of detection (>80% and <20%)"
-) +   # Background aesthetics
-  block_out_low + line_low +
-  block_out_high + line_high 
+  y_limits = c(0, 100),
+  method = "lm"
+#  subtitle = "S"
+) 
 
 p_bind_weight
+
+sample_chr <- as.character(data_avg_plate10_no_std$Sample)
+
+data_avg_plate10_no_std$label <- ifelse(
+  grepl("^st", sample_chr, ignore.case = TRUE),
+  sample_chr,
+  gsub("[A-Za-z]+", "", sample_chr)
+)
+
+
 p_bind_numstrands <- make_scatter_sem_plot(
   data = data_avg_plate10_no_std,
   x_var = mean_hair,
@@ -350,26 +372,43 @@ p_bind_numstrands <- make_scatter_sem_plot(
   x_title = "Hair count (strands)",
   y_title = "Binding percentage",
   color_var = Category,
-  y_limits = c(0, 90),
+  y_limits = c(0, 100),
   method = "lm",
   x_limits = c(min(data_avg_plate10_no_std$mean_hair),
-              max(data_avg_plate10_no_std$mean_hair) + 7.4)
-) +   # Background aesthetics
-  block_out_low + line_low +
-  block_out_high + line_high 
+              max(data_avg_plate10_no_std$mean_hair) + 4)
+) 
 
 
 # Combined plot
-(p_bind_weight + block_out_low + block_out_high +
-   theme(legend.position = "none", plot.margin = margin(0, 3, 0, 0)) |
- p_bind_numstrands  + block_out_low + block_out_high +
+combined <-(p_bind_weight + 
+   theme(legend.position = "none", plot.margin = margin(0, 4, 0, 0)) + line_low |
+ p_bind_numstrands  + 
    theme(axis.title.y = element_blank(),
          axis.text.y  = element_blank(),
          axis.ticks.y = element_blank(),
          axis.line.y = element_blank(),
-         plot.margin = margin(0, 0, 0, 0))) +
-  plot_annotation(title = "Binding % vs Sample Metrics (Plate 10)")
-      #            subtitle = "Linear fit shows clearer trends with strand count")
+         plot.margin = margin(0, -1, 0, 0), 
+   legend.position = "right",
+   legend.margin = margin(-10,-2,-10,-3),
+   legend.box.margin = margin(-10,-2,-10,-3))) +
+  line_low +
+  plot_annotation(
+    title = "Figure 3A: Binding % vs Sample Metrics", 
+    theme = theme(
+      plot.title = element_text(
+        hjust = 0,        # left-aligned (set to 0.5 for centered)
+        face = "bold",
+        size = font_size
+        )
+      )
+    )
+
+combined
+# Save the figure
+ggsave("./docs/figure3A.png",
+      width = fig_width_double,
+      height = fig_height_single,
+      dpi = fig_dpi)
 ```
 
 
@@ -396,9 +435,18 @@ data_avg_plate10_conc <- data_plate10_conc %>%
 
 data_avg_plate10_conc_rmY <- data_avg_plate10_conc %>%
   filter(Category != "Subject 4")
+
+
+sample_chr <- as.character(data_avg_plate10_conc_rmY$Sample)
+
+data_avg_plate10_conc_rmY$label <- ifelse(
+  grepl("^st", sample_chr, ignore.case = TRUE),
+  sample_chr,
+  gsub("[A-Za-z]+", "", sample_chr))
+
 ```
 
-```{r cortisol-comparisons, echo=FALSE, fig.width=10, fig.height=8}
+```{r cortisol-comparisons, echo=FALSE}
 p_cort_weight <- make_scatter_sem_plot(
   data = data_avg_plate10_conc_rmY,
   x_var = mean_weight,
@@ -407,10 +455,10 @@ p_cort_weight <- make_scatter_sem_plot(
   x_title = "Sample mass (mg)",
   y_title = "Cortisol concentration (pg/ml)",
   color_var = Category,
-  y_limits = c(5, 27),
+  y_limits = c(5, 25),
   method = "lm",
  x_limits = c(min(data_avg_plate10_conc_rmY$mean_weight),
-              max(data_avg_plate10_conc_rmY$mean_weight) + 2)
+              max(data_avg_plate10_conc_rmY$mean_weight))
 )
 
 p_cort_hair_count <- make_scatter_sem_plot(
@@ -421,21 +469,40 @@ p_cort_hair_count <- make_scatter_sem_plot(
   x_title = "Hair count (strands)",
   y_title = "Cortisol concentration (pg/ml)",
   color_var = Category,
-  y_limits = c(5, 27),
+  y_limits = c(5, 25),
   method = "lm",
  x_limits = c(min(data_avg_plate10_conc_rmY$mean_hair),
-              max(data_avg_plate10_conc_rmY$mean_hair) + 7)
+              max(data_avg_plate10_conc_rmY$mean_hair)+1)
 )
 
-(p_cort_weight +
-   theme(legend.position = "none", plot.margin = margin(0, 2, 0, 0)) |
+plot3B <- (p_cort_weight +
+   theme(legend.position = "none", plot.margin = margin(0, 4, 0, 0)) |
  p_cort_hair_count +
    theme(axis.title.y = element_blank(),
          axis.text.y  = element_blank(),
          axis.ticks.y = element_blank(),
          axis.line.y = element_blank(),
-         plot.margin = margin(0, 0, 0, 0))) +
-  plot_annotation(title = "Cortisol Concentration vs Sample Metrics",                  subtitle = "Removed Subject4")
+         plot.margin = margin(0, -1, 0, 0), 
+   legend.position = "right",
+   legend.margin = margin(-10,-2,-10,-3),
+        legend.box.margin = margin(-10,-2,-10,-3))) +
+  plot_annotation(title = "Figure 3B: Cortisol Concentration vs Sample Metrics", 
+    theme = theme(
+      plot.title = element_text(
+        hjust = 0,        # left-aligned (set to 0.5 for centered)
+        face = "bold",
+        size = font_size
+        )
+      )
+    )
+plot3B
+
+# Save the figure
+ggsave("./docs/figure3B.png",
+       width = fig_width_double,
+       height = fig_height_single,
+       dpi = fig_dpi)
+
 ```
 
 ## LOESS Fit (Exploring Non-linearity)
@@ -443,6 +510,7 @@ p_cort_hair_count <- make_scatter_sem_plot(
 Using LOESS to capture potential non-linear relationships.
 
 ```{r binding-comparisons-loess, echo=FALSE, fig.width=10, fig.height=8}
+
 p_bind_weight_loess <- make_scatter_sem_plot(
   data = data_avg_plate10_no_std,
   x_var = mean_weight,
@@ -503,14 +571,14 @@ print(pairs(slopes_avg))
 slopes_df <- as.data.frame(slopes_avg)
 
 ggplot(slopes_df, aes(x = Category, y = mean_hair.trend, color = Category)) +
-  geom_point(size = 3) +
+  geom_point(size = point_size) +
   geom_errorbar(aes(ymin = lower.CL, ymax = upper.CL), width = 0.15) +
   labs(title = "Slope of Binding % vs Hair Count",
        subtitle = "One slope per individual (Plate 10)",
        x = "Category",
        y = "Slope estimate\n(Binding % change)") +
   scale_color_manual(values = group_colors) +
-  theme_minimal(base_size = 12)
+  theme_minimal(base_size = font_size)
 ```
 
 # Exploratory Analysis: Weight per Strand
@@ -611,8 +679,8 @@ all_slopes <- bind_rows(slopes_hair_df, slopes_weight_df)
 
 # Plot slopes with confidence intervals
 ggplot(all_slopes, aes(x = Category, y = slope, color = Category)) +
-  geom_point(size = 4) +
-  geom_errorbar(aes(ymin = lower.CL, ymax = upper.CL), width = 0.2, linewidth = 1) +
+  geom_point(size = point_size) +
+  geom_errorbar(aes(ymin = lower.CL, ymax = upper.CL), width = 0.2, linewidth = line_width) +
   geom_hline(yintercept = 0, linetype = "dashed", color = "gray50") +
   facet_wrap(~ Metric, scales = "free_y") +
   scale_color_manual(values = group_colors) +
@@ -620,7 +688,7 @@ ggplot(all_slopes, aes(x = Category, y = slope, color = Category)) +
        subtitle = "Error bars show 95% confidence intervals. Non-overlapping bars indicate significant differences.",
        x = "Subject",
        y = "Slope estimate\n(change in binding % per unit input)") +
-  theme_minimal(base_size = 12) +
+  theme_minimal(base_size = font_size) +
   theme(legend.position = "bottom")
 ```
 
@@ -630,25 +698,25 @@ ggplot(all_slopes, aes(x = Category, y = slope, color = Category)) +
 
 p1 <- ggplot(data_avg_plate10_no_std, 
              aes(x = mean_hair, y = mean_binding, color = Category)) +
-  geom_point(size = 3, alpha = 0.7) +
-  geom_smooth(method = "lm", se = TRUE, alpha = 0.15) +
+  geom_point(size = point_size, alpha = point_alpha) +
+  geom_smooth(method = "lm", se = TRUE, alpha = smooth_alpha) +
   scale_color_manual(values = group_colors) +
   labs(title = "Binding % vs Hair Count",
        subtitle = "Different slopes = different cortisol per strand",
        x = "Hair count (strands)",
        y = "Binding %") +
-  theme_minimal(base_size = 11)
+  theme_minimal(base_size = font_size)
 
 p2 <- ggplot(data_avg_plate10_no_std, 
              aes(x = mean_weight, y = mean_binding, color = Category)) +
-  geom_point(size = 3, alpha = 0.7) +
-  geom_smooth(method = "lm", se = TRUE, alpha = 0.15) +
+  geom_point(size = point_size, alpha = point_alpha) +
+  geom_smooth(method = "lm", se = TRUE, alpha = smooth_alpha) +
   scale_color_manual(values = group_colors) +
   labs(title = "Binding % vs Weight",
        subtitle = "Different slopes = different cortisol per mg",
        x = "Weight (mg)",
        y = "Binding %") +
-  theme_minimal(base_size = 11)
+  theme_minimal(base_size = font_size)
 
 p1 + p2 + plot_layout(guides = "collect") & theme(legend.position = "bottom")
 ```
@@ -822,6 +890,6 @@ data_comparison %>%
        subtitle = "Error bars = SE. Better method shows clearer separation + tighter error bars",
        x = "Subject",
        y = "Cortisol concentration (per unit hair)") +
-  theme_minimal(base_size = 12)
+  theme_minimal(base_size = font_size)
 ```
 

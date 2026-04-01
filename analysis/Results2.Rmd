@@ -133,7 +133,7 @@ Two qualitative observations are relevant here:
 
 Together, these observations suggest that hair morphology—specifically strand thickness and pulverization behavior—can substantially increase extraction efficiency and apparent cortisol yield per milligram of hair. For Tina, these morphological differences push the assay outside its calibrated range, even when nominal mass is held constant. This already indicates a limitation of weight-based input metrics and motivates a closer look at serial dilutions.
 
-```{r echo = FALSE}
+```{r fig2, echo = FALSE}
 # Modified Figure 2: Combined single panel
 # Distinguishes Plate 1 vs Plate 2 using shapes
 # Distinguishes individuals using colors
@@ -145,6 +145,16 @@ data_combined <- bind_rows(
   data8_2 %>% mutate(Individual = "Subject 2", Plate = "Plate 8")
 )
 
+name_map <- c(
+  "P" = "S1",
+  "S" = "S2",
+  "T" = "S3",
+  "Y" = "S4",
+  "Tina" = "S3"
+)
+
+# Apply it
+data_combined$Category <- name_map[gsub("[0-9]+[A-Za-z]*", "", as.character(data_combined$Category))]
 # Combine standard curves from both plates
 std_combined <- bind_rows(
   std7 %>% mutate(Plate = "Plate 7"),
@@ -159,10 +169,14 @@ plate_shapes <- c(
   "Plate 8" = 17   # Triangle
 )
 
+data_combined$Category[data_combined$Category == "Std-B"] <- "Std"
+std_combined$Category[std_combined$Category == "Std-B"] <- "Std"
+
+
 # Create the combined figure
 fig2_combined <- ggplot(data_combined,
                         aes(x = Dilution, y = Ave_binding_perc,
-                            color = Individual, shape = Plate,
+                            color = Category, shape = Plate,
                             group = interaction(Category, Plate))) +
   # Background aesthetics
   block_out_low + line_low +
@@ -170,23 +184,31 @@ fig2_combined <- ggplot(data_combined,
 
   # Standard curves (both plates)
   geom_point(data = std_combined, 
-             aes(x = Dilution, y = Ave_binding_perc, shape = Plate, color = Individual),
+             aes(x = Dilution, y = Ave_binding_perc, shape = Plate, color = Category),
              size = point_size, alpha = 0.6) +
   geom_smooth(data = std_combined,
-              aes(x = Dilution, y = Ave_binding_perc, group = Plate),
-              alpha = 0.2, linewidth = 0.4, method = "loess",
+              aes(x = Dilution, y = Ave_binding_perc, 
+                  group = Plate, color = Category),
+              alpha = 0.2, 
+              linewidth = line_width, 
+              method = "loess",
               span = 0.8, se = FALSE, linetype = "dotted") +
 
   # Main data points with error bars
   #geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
    #                 ymax = Ave_binding_perc + Sem_binding),
     #            width = 0.2, linewidth = 0.5, alpha = 0.5) +
-  geom_jitter(size = 3, alpha = 0.90, width = 0.1, height = 0.5) +
-  geom_smooth(alpha = 0.5, linewidth = 0.6, method = "loess",
+  geom_jitter(size = point_size, alpha = 0.90, width = 0.1, height = 0.5) +
+  geom_smooth(alpha = 0.5, linewidth = line_width, method = "loess",
               span = 0.8, se = FALSE) +
 
   # Scales and labels
-  scale_color_manual(values = group_colors, name = "") +
+  scale_color_manual(values = group_colors, 
+                     labels = c("S1" = "Subject 1", 
+                                "S3" = "Subject 3", 
+                                "Std" = "Standard"
+                                ),
+                     name = "") +
   scale_shape_manual(values = plate_shapes, name = "Plate") +
   scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) +
 
@@ -194,25 +216,27 @@ fig2_combined <- ggplot(data_combined,
   labs(
     title = "Figure 2: Individual variation in hair cortisol extraction",
     x = "Dilution",
-    y = "Binding (%)"
+    y = "Binding (%)",
+    size = font_size
   ) +
-  theme_classic(base_size = 12) +
+  theme_classic(base_size = font_size) +
   theme(
-    plot.title = element_text(face = "bold", size = 14, hjust = 0),
+    plot.title = element_text(face = "bold", hjust = 0, size = font_size),
     axis.text.x = element_text(angle = 45, hjust = 1),
     legend.position = "right",
     legend.box = "vertical",
-    legend.spacing.y = unit(0.3, "cm")
+    legend.spacing.y = unit(0.2, "cm")
   )
 
 # Display the plot
 fig2_combined
 
 # Save the figure
-ggsave("./docs/figure2_combined.png",
-      width = 8,
-      height = 6,
-      dpi = 300)
+ggsave("./docs/figure2.png",
+      width = fig_width_single,
+      height = fig_height_single,
+      dpi = fig_dpi)
+
 ```
 
 
@@ -228,7 +252,7 @@ ggplot(data, aes(x = Sample,
            alpha = 0.2, fill = "gray70") +
   annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
            alpha = 0.2, fill = "gray70") +
-  geom_point(size = 2) +
+  geom_point(size = point_size) +
   # geom_text(aes(label = Well), 
    #         size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
   geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
@@ -236,7 +260,7 @@ ggplot(data, aes(x = Sample,
   labs(title = "Binding % by Sample",
        subtitle = "Non-corrected values (for weight, dilution)",
        x = "Sample ID", y = "Binding Percentage") +
-  theme_minimal() +
+  theme_minimal(base_size = font_size) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
   scale_y_continuous(n.breaks = 10) 
 
@@ -268,13 +292,13 @@ ggplot(data_ave, aes(x = Sample,
   geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
                     ymax = Ave_binding_perc + Sem_binding),
                 width = 0.2, linewidth = 0.5, color = "gray40") +
-  geom_point(size = 2.5) +
+  geom_point(size = point_size) +
   geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
   geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
   labs(title = "Averaged Binding % by Sample",
        subtitle = "Non-corrected values (for weight, dilution), good quality samples only. Bars show SEM",
        x = "Sample ID", y = "Binding Percentage") +
-  theme_minimal() +
+  theme_minimal(base_size = font_size) +
    theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
    
   scale_y_continuous(n.breaks = 10) 
@@ -319,13 +343,13 @@ ggplot(data_ave, aes(x = log2(Dilution_factor_sample),
   geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
                     ymax = Ave_binding_perc + Sem_binding),
                 width = 0.2, linewidth = 0.5, color = "gray40") +
-  geom_point(size = 2.5) +
+  geom_point(size = point_size) +
   geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
   geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
   labs(title = "Averaged Binding % by dilution factor",
        subtitle = "Bars show SEM",
        x = "log2(Dilution factor)", y = "Binding Percentage") +
-  theme_minimal() +
+  theme_minimal(base_size = font_size) +
    theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
   scale_y_continuous(n.breaks = 10) 
  
@@ -341,7 +365,7 @@ ggplot(data, aes(x = Sample,
            alpha = 0.2, fill = "gray70") +
   annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
            alpha = 0.2, fill = "gray70") +
-  geom_point(size = 2) +
+  geom_point(size = point_size) +
   geom_text(aes(label = Well), 
             size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
   geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
@@ -349,7 +373,7 @@ ggplot(data, aes(x = Sample,
   labs(title = "Averaged Binding % by Sample",
        subtitle = "Non-corrected values (for weight, dilution)",
        x = "Sample ID", y = "Binding Percentage") +
-  theme_minimal() +
+  theme_minimal(base_size = font_size) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
   scale_y_continuous(n.breaks = 10) 
 
@@ -408,7 +432,7 @@ ggplot(data_ave, aes(x = log2(Dilution_factor_sample),
   geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
                     ymax = Ave_binding_perc + Sem_binding),
                 width = 0.2, linewidth = 0.5, color = "gray40") +
-  geom_point(size = 2.5) +
+  geom_point(size = point_size) +
   #geom_text(aes(label = Sample), 
    #         size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
   geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
@@ -416,7 +440,7 @@ ggplot(data_ave, aes(x = log2(Dilution_factor_sample),
   labs(title = "Averaged Binding % by Dilution factor",
        subtitle = " Bars show SEM",
        x = "log2(Dilution factor)", y = "Binding Percentage") +
-  theme_minimal() +
+  theme_minimal(base_size = font_size) +
    theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
   scale_y_continuous(n.breaks = 10) 
  

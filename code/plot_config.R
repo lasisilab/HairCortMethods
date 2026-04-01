@@ -6,12 +6,13 @@
 # Color palettes ----
 # Define colors for different experimental groups
 group_colors <- c(
-  "Std" = "#e5e4e4",
-  "Std-B" = "gray30",
+  "Std" = "gray",
+  "Std-B" = "gray",
   "Standard" = "gray",
   "P10-SP-expect" = "#787a7b",
   "Paloma" = "#a0cbe8",
   "P20" = "#a0cbe8",
+  "S1" = "#a0cbe8",
   "Subject 1" = "#a0cbe8",
   "Subject1-Spiked" = "#42c1d9",
   "P10-SP" = "#42c1d9",
@@ -19,15 +20,18 @@ group_colors <- c(
   "P20-SP" = "#4793dd",
 
   "Tina" = "#59a14f",
+  "S3" = "#59a14f",
   "Subject 3" = "#59a14f",
   "T20" = "#59a14f",
  # "T20" = "#59a14f",
   "T10" = "#21aa4f",
+
   "Subject 2" = "#d37295",
   "Shannon" = "#d37295",
-  "S" = "#d37295",
+  "S2" = "#d37295",
   "Yemko" = "#f28e2b",
  "Subject 4" = "#f28e2b",
+ "S4" = "#f28e2b",
   "Y" = "#f28e2b",
   "Spike_ref8" = "#f08210",   #
   "Spike_ref9" = "#f1a911"
@@ -61,10 +65,14 @@ group_linetypes <- c(
 )
 
 # Size definitions ----
-point_size <- 3
-line_width <- 1
+point_size <- 2.5
+line_width <- 0.3
 error_bar_width <- 0.2
 alpha_set <- 0.15
+font_size <-11
+font_label_size <- 3
+smooth_alpha <- 0.2
+point_alpha <- 0.7
 
 # Out of curve blocks ----
 block_out_low <-
@@ -80,35 +88,22 @@ line_low <- geom_hline(yintercept = 20, linetype = "dashed", color = "gray80", l
 
 
 
-
 # Theme settings ----
 # Base theme for all plots
-base_theme <- theme_minimal() +
-  theme(
-    axis.title = element_text(size = 12, face = "bold"),
-    axis.text = element_text(size = 10),
-    legend.title = element_text(size = 11, face = "bold"),
-    legend.text = element_text(size = 10),
-    panel.grid.minor = element_blank(),
-    strip.text = element_text(size = 11, face = "bold")
-  )
-
-# Publication-ready theme (higher DPI, specific dimensions)
-pub_theme <- theme_classic() +
-  theme(
-    axis.title = element_text(size = 14, face = "bold"),
-    axis.text = element_text(size = 12),
-    legend.title = element_text(size = 13, face = "bold"),
-    legend.text = element_text(size = 11),
-    legend.position = "right",
-    strip.background = element_blank(),
-    strip.text = element_text(size = 13, face = "bold")
-  )
+base_theme <- theme_classic(base_size = font_size) #+
+  #theme(
+   # axis.title = element_text(size = 15),
+  #  axis.text = element_text(size = 15),
+   # legend.title = element_text(size = 15),
+   # legend.text = element_text(size = 15),
+  #  panel.grid.minor = element_blank(),
+  #  strip.text = element_text(size = 15, face = "bold")
 
 # Figure dimensions for saving ----
-fig_width_single <- 4  # inches (single column)
-fig_width_double <- 8    # inches (double column)
-fig_height <- 7          # inches
+fig_width_single <- 5.5  # inches (single column)
+fig_width_double <- 6.4    # inches (double column)
+fig_height_single <- 4.5
+fig_height_double <- 6.4          # inches
 fig_dpi <- 300           # resolution for publication
 
 

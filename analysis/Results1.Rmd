@@ -45,7 +45,7 @@ p <- function(...) file.path(data_root, ...)
 output_path <- p(paste0("Results1.csv"))
 
 # Load data
-results  <- read.csv(p(paste0("Merged_ELISA_results_ALLPLATES.csv")),
+results  <- read.csv(p(paste0("Merged_ELISA_results_ALLPLATES_V2.csv")),
                      stringsAsFactors = TRUE,
                      na.strings = c("", " ", "NA"))
 
@@ -118,7 +118,7 @@ data_ave <- data %>%
 
 # FIGURE 1
 
-```{r figure-1, echo=FALSE, fig.width=10, fig.height=9}
+```{r figure-1, echo=FALSE}
 #---------------------------------------------------------
 # FIGURE 1: Six-panel figure showing spike-and-subtraction results
 # Layout: 2 columns × 3 rows
@@ -135,8 +135,8 @@ std_dil <- c("1:1", "1:2", "1:4", "1:8", "1:16", "1:32", "1:64")
 std_curve_plate8 <- results %>%
   filter(Plate_num == 8, Category == "Std") %>%
   group_by(Sample, Conc_pg_ml) %>%
+    arrange(desc(as.numeric(as.character(Conc_pg_ml)))) %>% 
   summarise(Ave_binding_perc = mean(Binding_perc, na.rm = TRUE), .groups = "drop") %>%
-  arrange(desc(Conc_pg_ml)) %>% 
   mutate(
     Dilution = factor(std_dil, levels = std_dil),
     Category = "Standard"
@@ -148,7 +148,7 @@ std_curve_plate9 <- results %>%
   filter(Plate_num == 9, Category == "Std") %>%
   group_by(Sample, Conc_pg_ml) %>%
   summarise(Ave_binding_perc = mean(Binding_perc, na.rm = TRUE), .groups = "drop") %>%
-  arrange(desc(Conc_pg_ml)) %>% 
+  arrange(desc(as.numeric(as.character(Conc_pg_ml)))) %>% 
   mutate(
     Dilution = factor(std_dil, levels = std_dil),
     Category = "Standard"
@@ -287,17 +287,22 @@ make_left_stdplot <- function(ref) {
   ggplot(ref, aes(x = Sample, y = Ave_binding_perc, group = 1)) +
     block_out_low + line_low +
     block_out_high + line_high +
-    geom_point(aes(color = Category), size = point_size) +
+    geom_point(aes(color = Category), 
+               size = point_size) +
     geom_text(aes(label = Sample), 
-              size = 2.5, vjust = 0, hjust = -0.2, color = "gray50") +
+              size = font_label_size, 
+              vjust = -0.9, hjust = 0.5, 
+              color = "gray50") +
     labs(title = NULL, x = NULL, y = "Binding (%)") +
-    theme_classic(base_size = 12) +
+    theme_classic(base_size = font_size) +
     theme(
  #     legend.position = "none",
       plot.margin = margin(0, 3, 0, 0),
-      axis.text.x = element_text(angle = 45, hjust = 1),
+      axis.text.x = element_text(angle = 45, 
+                                 hjust = 1),
   ) + 
-    scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20))
+    scale_y_continuous(limits = c(0, 100), 
+                       breaks = seq(0, 100, 20))
 }
 
 # Right panel: shows serial dilution curves
@@ -307,21 +312,25 @@ make_right_serialplot <- function(dat) {
     block_out_low + line_low +
     block_out_high + line_high +
      # Add data points and smoothed trend lines
-    geom_point(size = point_size, alpha = 0.95) +
-    geom_smooth(alpha = 0.6, linewidth = 0.4, se = FALSE) +
+    geom_point(size = point_size) +
+    geom_smooth(alpha = 0.6, 
+                linewidth = line_width, 
+                se = FALSE) +
    # shared_color_scale +
     labs(title = NULL, x = NULL, y = NULL) +
-    theme_classic(base_size = 12) +
+    theme_classic(base_size = font_size) +
     theme(
     #  legend.position = "none",
       axis.title.y = element_blank(),
       axis.text.y  = element_blank(),
       axis.ticks.y = element_blank(),
       axis.line.y = element_blank(),
-      axis.text.x = element_text(angle = 45, hjust = 1),  
-      plot.margin = margin(0, 4, 0, 1)
+      axis.text.x = element_text(angle = 45, 
+                                 hjust = 1),  
+      plot.margin = margin(0, 4, 0, 0)
     ) +
-    scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) +
+    scale_y_continuous(limits = c(0, 100), 
+                       breaks = seq(0, 100, 20)) +
     scale_x_discrete(
       limits = c("1:1", "1:2", "1:4", "1:8", "1:16", "1:32"),
       drop = FALSE
@@ -335,7 +344,7 @@ right_side_title <- function(label) {
     full = textGrob(
       label,
       rot = 0,
-      gp = gpar(fontface = "bold", fontsize = 10)
+      gp = gpar(fontface = "bold", fontsize = font_size)
     )
   )
 }
@@ -345,16 +354,21 @@ right_side_title <- function(label) {
 #---------------------------------------------------------
 
 # Define column widths: title | left plot | right plot
-w <- c(0.6, 0.3, 1.2)
+w <- c(0.45, 0.35, 1.21)
 
  # Row 1: Expected results
 p_row1 <- (right_side_title("a) Expected") |
        make_left_stdplot(ref1) +
+         theme(legend.position = "right",
+        legend.margin = margin(-10,-8,-10,-11),
+        legend.box.margin = margin(-10,-8,-10,-11)) +
             scale_color_manual(values = group_colors, 
                      name = ""
                      ) | 
        make_right_serialplot(dat_row1)) + 
-  theme(legend.position = "right") +
+  theme(legend.position = "right",
+        legend.margin = margin(-10,-8,-10,-11),
+        legend.box.margin = margin(-10,-8,-10,-11)) +
   scale_color_manual(values = group_colors, 
                      breaks = c("Expected", "Standard"),
                      name = "" 
@@ -384,7 +398,9 @@ p_row3 <- (right_side_title("c) Spiked\nusing std 4") |
                      ) | 
         (make_right_serialplot(dat_row3) + 
             labs(x = "Dilution")))  + 
-  theme(legend.position = "right") +
+  theme(legend.position = "right", 
+        legend.margin = margin(-10,-8,-10,-11),
+        legend.box.margin = margin(-10,-8,-10,-11)) +
   scale_color_manual(values = group_colors, 
                      breaks = c("10 mg Spiked", "20 mg Spiked"),
                      name = "" 
@@ -400,7 +416,7 @@ final_plot <- (p_row1 / p_row2 / p_row3) +
       plot.title = element_text(
         hjust = 0,        # left-aligned (set to 0.5 for centered)
         face = "bold",
-        size = 12
+        size = font_size
       )
     )
   )
@@ -410,7 +426,7 @@ final_plot
 # Save high-resolution figure for publication
 ggsave("./docs/figure1.png",
        width = fig_width_double,
-       height = fig_height,
+       height = fig_height_double+0.5,
        dpi = fig_dpi)
 ```
 
@@ -453,7 +469,7 @@ ggplot(data, aes(x = Sample,
            alpha = 0.2, fill = "gray70") +
   annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
            alpha = 0.2, fill = "gray70") +
-  geom_point(size = 2) +
+  geom_point(size = point_size) +
    geom_text(aes(label = Well), 
             size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
   geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
@@ -492,7 +508,7 @@ ggplot(data_ave, aes(x = Sample,
   geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
                     ymax = Ave_binding_perc + Sem_binding),
                 width = 0.2, linewidth = 0.5, color = "gray40") +
-  geom_point(size = 2.5) +
+  geom_point(size = point_size) +
   #geom_text(aes(label = Sample), 
    #         size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
   geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
@@ -533,7 +549,7 @@ ggplot(data_ave, aes(x = Sample,
   geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
                     ymax = Ave_binding_perc + Sem_binding),
                 width = 0.2, linewidth = 0.5, color = "gray40") +
-  geom_point(size = 2.5) +
+  geom_point(size = point_size) +
 #  geom_text(aes(label = Sample), 
  #           size = 2.5, vjust = 0, hjust = -0.2, color = "gray40") +
   geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
@@ -581,7 +597,7 @@ ggplot(data_ave, aes(x = log(Ave_conc_pg_ml),
   geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
                     ymax = Ave_binding_perc + Sem_binding),
                 width = 0.1, linewidth = 0.5, color = "gray40") +
-  geom_point(size = 2.5) +
+  geom_point(size = point_size) +
        labs(title = "Averaged Binding %",
        subtitle = "Plate 8. Non-corrected values (for weight, dilution), 
        good quality samples only. Bars show SEM",

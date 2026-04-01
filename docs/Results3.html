@@ -15,7 +15,7 @@
 
 <title>Results3: Hair weight versus hair count as predictors of cortisol yield</title>
 
-<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/header-attrs-2.30/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
@@ -385,7 +385,7 @@ predictors of cortisol yield</h1>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
 <span class="glyphicon glyphicon-list" aria-hidden="true"></span>
-workflowr <span class="glyphicon glyphicon-ok text-success"
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
 aria-hidden="true"></span>
 </button>
 </p>
@@ -396,8 +396,8 @@ aria-hidden="true"></span>
 </li>
 <li>
 <a data-toggle="tab" href="#checks"> Checks <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
-</a>
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
 </li>
 <li>
 <a data-toggle="tab" href="#versions">Past versions</a>
@@ -406,13 +406,13 @@ class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-03-04
+<strong>Last updated:</strong> 2026-04-01
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 7
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 0
+aria-hidden="true"></span> 1
 </p>
 <p>
 <strong>Knit directory:</strong> <code>HairCortMethods/</code> <span
@@ -435,18 +435,21 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
-<span class="glyphicon glyphicon-ok text-success"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
-</a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguptodate"
+<div id="strongRMarkdownfilestronguncommittedchanges"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>Great! Since the R Markdown file has been committed to the Git
-repository, you know the exact version of the code that produced these
-results.</p>
+<p>The R Markdown file has unstaged changes. To know which version of
+the R Markdown file created these results, you’ll want to first commit
+it to the Git repo. If you’re still working on the analysis, you can
+ignore this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
 </div>
 </div>
 </div>
@@ -537,15 +540,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree71002f9687abf8e11487c679c1e88d37a6edfc68targetblank71002f9a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree4b0d711ed5fda5a14ab68e644eee78e3c70362a2targetblank4b0d711a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/lasisilab/HairCortMethods/tree/71002f9687abf8e11487c679c1e88d37a6edfc68" target="_blank">71002f9</a>
+<a href="https://github.com/lasisilab/HairCortMethods/tree/4b0d711ed5fda5a14ab68e644eee78e3c70362a2" target="_blank">4b0d711</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree71002f9687abf8e11487c679c1e88d37a6edfc68targetblank71002f9a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree4b0d711ed5fda5a14ab68e644eee78e3c70362a2targetblank4b0d711a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -555,7 +558,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/lasisilab/HairCortMethods/tree/71002f9687abf8e11487c679c1e88d37a6edfc68" target="_blank">71002f9</a>.
+<a href="https://github.com/lasisilab/HairCortMethods/tree/4b0d711ed5fda5a14ab68e644eee78e3c70362a2" target="_blank">4b0d711</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -575,6 +578,17 @@ Ignored files:
     Ignored:    .Rproj.user/
     Ignored:    analysis/.DS_Store
     Ignored:    analysis/.Rhistory
+
+Untracked files:
+    Untracked:  data/Merged_ELISA_results_ALLPLATES_V2.csv
+    Untracked:  data/strand_weights_plate10.csv
+
+Unstaged changes:
+    Modified:   analysis/Results1.Rmd
+    Modified:   analysis/Results2.Rmd
+    Modified:   analysis/Results3.Rmd
+    Modified:   analysis/Results5_temp.Rmd
+    Modified:   code/plot_config.R
 
 </code></pre>
 <p>
@@ -619,6 +633,23 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/lasisilab/HairCortMethods/6f6376d2d9c5b32505d9a225c44d50d78139df29/docs/Results3.html" target="_blank">6f6376d</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-04
+</td>
+<td>
+Build site.
+</td>
+</tr>
 <tr>
 <td>
 html
@@ -1249,7 +1280,7 @@ Paloma
 </div>
 </div>
 <div class="plotly html-widget html-fill-item" id="htmlwidget-7a1ac6aa034d97ed68d0" style="width:672px;height:480px;"></div>
-<script type="application/json" data-for="htmlwidget-7a1ac6aa034d97ed68d0">{"x":{"visdat":{"16a3611b09325":["function () ","plotlyVisDat"]},"cur_data":"16a3611b09325","attrs":{"16a3611b09325":{"x":{},"y":{},"z":{},"mode":"markers","color":{},"colors":["#e5e4e4","gray30","gray","#787a7b","#a0cbe8","#a0cbe8","#a0cbe8","#42c1d9","#42c1d9","#d0cbe8","#4793dd","#59a14f","#59a14f","#59a14f","#21aa4f","#d37295","#d37295","#d37295","#f28e2b","#f28e2b","#f28e2b","#f08210","#f1a911"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter3d"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"scene":{"xaxis":{"title":"Weight_mg"},"yaxis":{"title":"Num_strands"},"zaxis":{"title":"Binding_perc"}},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[46,152,46,23,76,152,3,3,23,11.5,76,38,3,3,11.5,5.75,38,19,3,3,5.75,19,3,3,2.875,2.875,9.5,9.5,3,3,1.4375,1.4375,4.75,4.75,3,3,0.71875,0.71875,2.375,2.375,3,3],"y":[400,800,400,200,400,800,23,23,200,100,400,200,23,23,100,50,200,100,23,23,50,100,23,23,25,25,50,50,23,23,12.5,12.5,25,25,23,23,6.25,6.25,12.5,12.5,23,23],"z":[15.300000000000001,15.300000000000001,16.699999999999999,27.399999999999999,27.399999999999999,16.699999999999999,17.199999999999999,16.399999999999999,27.600000000000001,43.899999999999999,27.600000000000001,43.899999999999999,30.199999999999999,28.300000000000001,40.700000000000003,64.5,40.700000000000003,64.5,42.799999999999997,44.700000000000003,59,59,71,62.100000000000001,81.200000000000003,78.099999999999994,81.200000000000003,78.099999999999994,75.900000000000006,76.799999999999997,90.700000000000003,88.200000000000003,90.700000000000003,88.200000000000003,89.700000000000003,86.599999999999994,94.5,95.400000000000006,94.5,95.400000000000006,94.900000000000006,93.400000000000006],"mode":"markers","type":"scatter3d","name":"Standard","marker":{"color":"rgba(190,190,190,1)","line":{"color":"rgba(190,190,190,1)"}},"textfont":{"color":"rgba(190,190,190,1)"},"error_y":{"color":"rgba(190,190,190,1)"},"error_x":{"color":"rgba(190,190,190,1)"},"line":{"color":"rgba(190,190,190,1)"},"frame":null},{"x":[38,38,17,17,11,11,18,18,19,19,19,19,15,15,8,8,9,9,9,9,4,4],"y":[200,200,100,100,50,50,100,100,100,100,100,100,75,75,50,50,50,50,50,50,25,25],"z":[38.200000000000003,38.100000000000001,56.899999999999999,56.700000000000003,71.700000000000003,71.700000000000003,49,45.600000000000001,60.200000000000003,62.100000000000001,66.299999999999997,61.799999999999997,62.5,61.799999999999997,73.599999999999994,69,63.899999999999999,69.900000000000006,79.799999999999997,71.200000000000003,82.200000000000003,78.400000000000006],"mode":"markers","type":"scatter3d","name":"Subject 1","marker":{"color":"rgba(160,203,232,1)","line":{"color":"rgba(160,203,232,1)"}},"textfont":{"color":"rgba(160,203,232,1)"},"error_y":{"color":"rgba(160,203,232,1)"},"error_x":{"color":"rgba(160,203,232,1)"},"line":{"color":"rgba(160,203,232,1)"},"frame":null},{"x":[15,15,16,16,16,16,15,15,11.5,11.5,9,9,8.5,8.5,8.5,8.5,8.5,8.5,4,4],"y":[100,100,100,100,100,100,100,100,75,75,50,50,50,50,50,50,50,50,25,25],"z":[48.399999999999999,46,51.600000000000001,51.399999999999999,57.200000000000003,50.100000000000001,49.5,49,50.5,50.799999999999997,69,67.599999999999994,74.5,68.599999999999994,68.5,67.400000000000006,68.900000000000006,66.799999999999997,79.700000000000003,79],"mode":"markers","type":"scatter3d","name":"Subject 2","marker":{"color":"rgba(211,114,149,1)","line":{"color":"rgba(211,114,149,1)"}},"textfont":{"color":"rgba(211,114,149,1)"},"error_y":{"color":"rgba(211,114,149,1)"},"error_x":{"color":"rgba(211,114,149,1)"},"line":{"color":"rgba(211,114,149,1)"},"frame":null},{"x":[15,15,23,23,16,16,12,12,4,4,2,2,10.5,10.5,7,7,7,7,4,4],"y":[100,100,200,200,100,100,100,100,50,50,25,25,75,75,50,50,50,50,25,25],"z":[39.5,42.700000000000003,25.300000000000001,25.600000000000001,42.100000000000001,43.399999999999999,41.5,39.799999999999997,70.599999999999994,69.599999999999994,90.700000000000003,89.900000000000006,45.399999999999999,45.200000000000003,57.799999999999997,56.100000000000001,63.200000000000003,59.5,73.200000000000003,70.299999999999997],"mode":"markers","type":"scatter3d","name":"Subject 3","marker":{"color":"rgba(89,161,79,1)","line":{"color":"rgba(89,161,79,1)"}},"textfont":{"color":"rgba(89,161,79,1)"},"error_y":{"color":"rgba(89,161,79,1)"},"error_x":{"color":"rgba(89,161,79,1)"},"line":{"color":"rgba(89,161,79,1)"},"frame":null},{"x":[22,22,22,17.5,17.5,17.5,10,10,10,11,11,11],"y":[100,100,100,75,75,75,50,50,50,50,50,50],"z":[5.3399999999999999,5.5999999999999996,5.8600000000000003,5.4699999999999998,5.9900000000000002,6.3799999999999999,12,12,13.5,7.29,7.29,6.25],"mode":"markers","type":"scatter3d","name":"Subject 4","marker":{"color":"rgba(242,142,43,1)","line":{"color":"rgba(242,142,43,1)"}},"textfont":{"color":"rgba(242,142,43,1)"},"error_y":{"color":"rgba(242,142,43,1)"},"error_x":{"color":"rgba(242,142,43,1)"},"line":{"color":"rgba(242,142,43,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<script type="application/json" data-for="htmlwidget-7a1ac6aa034d97ed68d0">{"x":{"visdat":{"47a6e9ff3e1":["function () ","plotlyVisDat"]},"cur_data":"47a6e9ff3e1","attrs":{"47a6e9ff3e1":{"x":{},"y":{},"z":{},"mode":"markers","color":{},"colors":["gray","gray","gray","#787a7b","#a0cbe8","#a0cbe8","#a0cbe8","#a0cbe8","#42c1d9","#42c1d9","#d0cbe8","#4793dd","#59a14f","#59a14f","#59a14f","#59a14f","#21aa4f","#d37295","#d37295","#d37295","#f28e2b","#f28e2b","#f28e2b","#f28e2b","#f08210","#f1a911"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter3d"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"scene":{"xaxis":{"title":"Weight_mg"},"yaxis":{"title":"Num_strands"},"zaxis":{"title":"Binding_perc"}},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[46,152,46,23,76,152,3,3,23,11.5,76,38,3,3,11.5,5.75,38,19,3,3,5.75,19,3,3,2.875,2.875,9.5,9.5,3,3,1.4375,1.4375,4.75,4.75,3,3,0.71875,0.71875,2.375,2.375,3,3],"y":[400,800,400,200,400,800,23,23,200,100,400,200,23,23,100,50,200,100,23,23,50,100,23,23,25,25,50,50,23,23,12.5,12.5,25,25,23,23,6.25,6.25,12.5,12.5,23,23],"z":[15.300000000000001,15.300000000000001,16.699999999999999,27.399999999999999,27.399999999999999,16.699999999999999,17.199999999999999,16.399999999999999,27.600000000000001,43.899999999999999,27.600000000000001,43.899999999999999,30.199999999999999,28.300000000000001,40.700000000000003,64.5,40.700000000000003,64.5,42.799999999999997,44.700000000000003,59,59,71,62.100000000000001,81.200000000000003,78.099999999999994,81.200000000000003,78.099999999999994,75.900000000000006,76.799999999999997,90.700000000000003,88.200000000000003,90.700000000000003,88.200000000000003,89.700000000000003,86.599999999999994,94.5,95.400000000000006,94.5,95.400000000000006,94.900000000000006,93.400000000000006],"mode":"markers","type":"scatter3d","name":"Standard","marker":{"color":"rgba(190,190,190,1)","line":{"color":"rgba(190,190,190,1)"}},"textfont":{"color":"rgba(190,190,190,1)"},"error_y":{"color":"rgba(190,190,190,1)"},"error_x":{"color":"rgba(190,190,190,1)"},"line":{"color":"rgba(190,190,190,1)"},"frame":null},{"x":[38,38,17,17,11,11,18,18,19,19,19,19,15,15,8,8,9,9,9,9,4,4],"y":[200,200,100,100,50,50,100,100,100,100,100,100,75,75,50,50,50,50,50,50,25,25],"z":[38.200000000000003,38.100000000000001,56.899999999999999,56.700000000000003,71.700000000000003,71.700000000000003,49,45.600000000000001,60.200000000000003,62.100000000000001,66.299999999999997,61.799999999999997,62.5,61.799999999999997,73.599999999999994,69,63.899999999999999,69.900000000000006,79.799999999999997,71.200000000000003,82.200000000000003,78.400000000000006],"mode":"markers","type":"scatter3d","name":"Subject 1","marker":{"color":"rgba(160,203,232,1)","line":{"color":"rgba(160,203,232,1)"}},"textfont":{"color":"rgba(160,203,232,1)"},"error_y":{"color":"rgba(160,203,232,1)"},"error_x":{"color":"rgba(160,203,232,1)"},"line":{"color":"rgba(160,203,232,1)"},"frame":null},{"x":[15,15,16,16,16,16,15,15,11.5,11.5,9,9,8.5,8.5,8.5,8.5,8.5,8.5,4,4],"y":[100,100,100,100,100,100,100,100,75,75,50,50,50,50,50,50,50,50,25,25],"z":[48.399999999999999,46,51.600000000000001,51.399999999999999,57.200000000000003,50.100000000000001,49.5,49,50.5,50.799999999999997,69,67.599999999999994,74.5,68.599999999999994,68.5,67.400000000000006,68.900000000000006,66.799999999999997,79.700000000000003,79],"mode":"markers","type":"scatter3d","name":"Subject 2","marker":{"color":"rgba(211,114,149,1)","line":{"color":"rgba(211,114,149,1)"}},"textfont":{"color":"rgba(211,114,149,1)"},"error_y":{"color":"rgba(211,114,149,1)"},"error_x":{"color":"rgba(211,114,149,1)"},"line":{"color":"rgba(211,114,149,1)"},"frame":null},{"x":[15,15,23,23,16,16,12,12,4,4,2,2,10.5,10.5,7,7,7,7,4,4],"y":[100,100,200,200,100,100,100,100,50,50,25,25,75,75,50,50,50,50,25,25],"z":[39.5,42.700000000000003,25.300000000000001,25.600000000000001,42.100000000000001,43.399999999999999,41.5,39.799999999999997,70.599999999999994,69.599999999999994,90.700000000000003,89.900000000000006,45.399999999999999,45.200000000000003,57.799999999999997,56.100000000000001,63.200000000000003,59.5,73.200000000000003,70.299999999999997],"mode":"markers","type":"scatter3d","name":"Subject 3","marker":{"color":"rgba(89,161,79,1)","line":{"color":"rgba(89,161,79,1)"}},"textfont":{"color":"rgba(89,161,79,1)"},"error_y":{"color":"rgba(89,161,79,1)"},"error_x":{"color":"rgba(89,161,79,1)"},"line":{"color":"rgba(89,161,79,1)"},"frame":null},{"x":[22,22,22,17.5,17.5,17.5,10,10,10,11,11,11],"y":[100,100,100,75,75,75,50,50,50,50,50,50],"z":[5.3399999999999999,5.5999999999999996,5.8600000000000003,5.4699999999999998,5.9900000000000002,6.3799999999999999,12,12,13.5,7.29,7.29,6.25],"mode":"markers","type":"scatter3d","name":"Subject 4","marker":{"color":"rgba(242,142,43,1)","line":{"color":"rgba(242,142,43,1)"}},"textfont":{"color":"rgba(242,142,43,1)"},"error_y":{"color":"rgba(242,142,43,1)"},"error_x":{"color":"rgba(242,142,43,1)"},"line":{"color":"rgba(242,142,43,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 <p><img src="figure/Results3.Rmd/count,weight,binding-3.png" width="672" style="display: block; margin: auto;" /></p>
 <p>
 <button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-count,weight,binding-3">
@@ -1315,7 +1346,7 @@ Paloma
 <h1>Fig 3A: Binding vs Sample Metrics</h1>
 <p>Using linear regression to model the relationship between sample
 metrics and binding percentage.</p>
-<p><img src="figure/Results3.Rmd/binding-comparisons-linear-1.png" width="960" style="display: block; margin: auto;" /></p>
+<p><img src="figure/Results3.Rmd/binding-comparisons-linear-1.png" width="672" style="display: block; margin: auto;" /></p>
 <p>
 <button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-binding-comparisons-linear-1">
 Past versions of binding-comparisons-linear-1.png
@@ -1375,7 +1406,7 @@ Paloma
 </table>
 </div>
 </div>
-<p><img src="figure/Results3.Rmd/binding-comparisons-linear-2.png" width="960" style="display: block; margin: auto;" /></p>
+<p><img src="figure/Results3.Rmd/binding-comparisons-linear-2.png" width="672" style="display: block; margin: auto;" /></p>
 <p>
 <button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-binding-comparisons-linear-2">
 Past versions of binding-comparisons-linear-2.png
@@ -1419,7 +1450,7 @@ class="section level1">
 <h1>Fig 3B: Cort concentration vs Sample Metrics</h1>
 <p>Examining the relationship between calculated cortisol concentration
 and sample weight vs strand count.</p>
-<p><img src="figure/Results3.Rmd/cortisol-comparisons-1.png" width="960" style="display: block; margin: auto;" /></p>
+<p><img src="figure/Results3.Rmd/cortisol-comparisons-1.png" width="672" style="display: block; margin: auto;" /></p>
 <p>
 <button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-cortisol-comparisons-1">
 Past versions of cortisol-comparisons-1.png
@@ -2561,7 +2592,7 @@ data_comparison %&gt;%
        subtitle = &quot;Error bars = SE. Better method shows clearer separation + tighter error bars&quot;,
        x = &quot;Subject&quot;,
        y = &quot;Cortisol concentration (per unit hair)&quot;) +
-  theme_minimal(base_size = 12)</code></pre>
+  theme_minimal(base_size = font_size)</code></pre>
 <p><img src="figure/Results3.Rmd/unnamed-chunk-3-1.png" width="672" style="display: block; margin: auto;" /></p>
 <p>
 <button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-3-1">
@@ -2620,12 +2651,12 @@ Session information
 </p>
 <div id="workflowr-sessioninfo" class="collapse">
 <pre class="r"><code>sessionInfo()</code></pre>
-<pre><code>R version 4.5.2 (2025-10-31)
+<pre><code>R version 4.5.3 (2026-03-11)
 Platform: aarch64-apple-darwin20
-Running under: macOS Tahoe 26.3
+Running under: macOS Tahoe 26.4
 
 Matrix products: default
-BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib 
 LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
 
 locale:
@@ -2639,34 +2670,34 @@ attached base packages:
 [8] base     
 
 other attached packages:
- [1] plotly_4.10.4   reshape2_1.4.4  relaimpo_2.2-7  mitools_2.4    
- [5] survey_4.4-8    survival_3.8-3  Matrix_1.7-4    boot_1.3-32    
+ [1] plotly_4.10.4   reshape2_1.4.5  relaimpo_2.2-7  mitools_2.4    
+ [5] survey_4.4-8    survival_3.8-6  Matrix_1.7-4    boot_1.3-32    
  [9] MASS_7.3-65     emmeans_2.0.0   gt_1.0.0        GGally_2.4.0   
 [13] patchwork_1.3.1 gridExtra_2.3   lubridate_1.9.4 forcats_1.0.0  
-[17] stringr_1.5.1   dplyr_1.1.4     purrr_1.0.4     readr_2.1.5    
+[17] stringr_1.5.1   dplyr_1.2.0     purrr_1.0.4     readr_2.1.5    
 [21] tidyr_1.3.1     tibble_3.2.1    ggplot2_4.0.0   tidyverse_2.0.0
-[25] knitr_1.50      workflowr_1.7.1
+[25] knitr_1.50     
 
 loaded via a namespace (and not attached):
  [1] tidyselect_1.2.1   viridisLite_0.4.2  farver_2.1.2       S7_0.2.0          
- [5] lazyeval_0.2.2     fastmap_1.2.0      TH.data_1.1-3      promises_1.3.2    
- [9] digest_0.6.37      estimability_1.5.1 timechange_0.3.0   lifecycle_1.0.4   
-[13] processx_3.8.6     magrittr_2.0.3     compiler_4.5.2     rlang_1.1.6       
-[17] sass_0.4.10        tools_4.5.2        utf8_1.2.4         yaml_2.3.10       
-[21] data.table_1.17.0  labeling_0.4.3     htmlwidgets_1.6.4  plyr_1.8.9        
-[25] xml2_1.3.8         RColorBrewer_1.1-3 multcomp_1.4-28    withr_3.0.2       
-[29] git2r_0.36.2       xtable_1.8-4       scales_1.4.0       cli_3.6.4         
-[33] mvtnorm_1.3-3      rmarkdown_2.29     generics_0.1.3     rstudioapi_0.17.1 
-[37] httr_1.4.7         tzdb_0.5.0         DBI_1.2.3          cachem_1.1.0      
-[41] splines_4.5.2      vctrs_0.6.5        sandwich_3.1-1     jsonlite_2.0.0    
-[45] callr_3.7.6        hms_1.1.3          crosstalk_1.2.1    jquerylib_0.1.4   
-[49] glue_1.8.0         ggstats_0.11.0     codetools_0.2-20   ps_1.9.1          
+ [5] fastmap_1.2.0      lazyeval_0.2.2     TH.data_1.1-3      promises_1.3.2    
+ [9] digest_0.6.37      estimability_1.5.1 timechange_0.3.0   lifecycle_1.0.5   
+[13] magrittr_2.0.3     compiler_4.5.3     rlang_1.1.7        sass_0.4.10       
+[17] tools_4.5.3        utf8_1.2.4         yaml_2.3.10        data.table_1.17.0 
+[21] labeling_0.4.3     htmlwidgets_1.6.4  plyr_1.8.9         xml2_1.3.8        
+[25] RColorBrewer_1.1-3 multcomp_1.4-28    workflowr_1.7.1    withr_3.0.2       
+[29] git2r_0.36.2       xtable_1.8-4       scales_1.4.0       cli_3.6.5         
+[33] mvtnorm_1.3-3      rmarkdown_2.30     ragg_1.4.0         generics_0.1.3    
+[37] rstudioapi_0.17.1  httr_1.4.7         tzdb_0.5.0         DBI_1.2.3         
+[41] cachem_1.1.0       splines_4.5.3      vctrs_0.7.1        sandwich_3.1-1    
+[45] jsonlite_2.0.0     hms_1.1.3          systemfonts_1.3.2  crosstalk_1.2.1   
+[49] jquerylib_0.1.4    glue_1.8.0         ggstats_0.11.0     codetools_0.2-20  
 [53] stringi_1.8.7      gtable_0.3.6       later_1.4.2        pillar_1.10.2     
-[57] htmltools_0.5.8.1  R6_2.6.1           rprojroot_2.1.1    evaluate_1.0.3    
-[61] lattice_0.22-7     corpcor_1.6.10     httpuv_1.6.16      bslib_0.9.0       
-[65] Rcpp_1.0.14        nlme_3.1-168       coda_0.19-4.1      mgcv_1.9-3        
-[69] whisker_0.4.1      xfun_0.52          fs_1.6.6           zoo_1.8-14        
-[73] getPass_0.2-4      pkgconfig_2.0.3   </code></pre>
+[57] htmltools_0.5.8.1  R6_2.6.1           textshaping_1.0.0  rprojroot_2.1.1   
+[61] evaluate_1.0.3     lattice_0.22-9     corpcor_1.6.10     httpuv_1.6.16     
+[65] bslib_0.9.0        Rcpp_1.0.14        nlme_3.1-168       coda_0.19-4.1     
+[69] mgcv_1.9-4         whisker_0.4.1      xfun_0.52          fs_1.6.6          
+[73] zoo_1.8-14         pkgconfig_2.0.3   </code></pre>
 </div>
 </div>
 </div>

@@ -19,6 +19,8 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.width =
 library(tidyverse)
 library(broom)
 library(knitr)
+library(gridExtra)
+library(patchwork)
 library(kableExtra)
 # Define color palette for subjects
 source("./code/plot_config.R")
@@ -63,6 +65,15 @@ analysis_data <- data %>%
       TRUE ~ "Good"
     ),
   )
+analysis_data <- analysis_data %>% 
+   mutate(
+      Category = case_when(
+        Category == "Paloma" ~ "Subject 1",
+        Category == "Shannon"       ~ "Subject 2",
+        Category == "Tina"  ~ "Subject 3",
+        Category == "Yemko"          ~ "Subject 4",
+        Category == "Std"          ~ "Standard",
+      TRUE ~ Category))
 
 # Quality summary
 analysis_data %>%
@@ -89,6 +100,18 @@ strand_data <- analysis_data %>%
 # Summary of available data
 cat("Total samples with strand count data:", nrow(strand_data), "\n")
 cat("Subjects with strand count data:", paste(unique(strand_data$Subject), collapse = ",")) # "\n\n"
+
+name_map <- c(
+  "Paloma" = "S1",
+  "Shannon" = "S2",
+  "Tina" = "S3",
+  "Yemko" = "S4"
+)
+
+# Apply it
+strand_data$Subject <- name_map[gsub("[0-9]+[A-Za-z]*", "", as.character(strand_data$Subject))]
+
+
 ```
 
 # 1. Within-Subject Consistency
@@ -119,79 +142,94 @@ within_subject_summary %>%
 
 ## Visualization: Weight Normalization
 
-```{r plot-weight-norm, fig.height=8}
+```{r plot-weight-norm}
 # Create sample labels sorted by weight
 plot_data_weight <- strand_data %>%
-  arrange(Subject, Weight_mg) %>%
-  group_by(Subject) %>%
-  mutate(Sample_ID = paste0(Subject, "_", row_number())) %>%
+  arrange(Category, Weight_mg) %>%
+  group_by(Category) %>%
+  mutate(Sample_ID = paste0(Category, "_", row_number())) %>%
   ungroup() %>%
   mutate(Sample_ID = fct_inorder(Sample_ID))
  
 
 p1 <- plot_data_weight %>%
-
-  ggplot(aes(x = mass_per_strand, y = pg_per_mg, color = Subject, fill = Subject, shape = Quality_flag)) +
-  geom_point(size = 3, alpha = 0.7) +
-  geom_smooth(aes(group = Subject), alpha = 0.3, method = "lm") +
+  ggplot(aes(x = mass_per_strand, y = pg_per_mg, color = Category, fill = Category)) +
+  geom_point(size = point_size, alpha = point_alpha) +
+  geom_smooth(alpha = smooth_alpha, method = "lm", linewidth = line_width) +
   scale_color_manual(values = group_colors) +
   scale_fill_manual(values = group_colors) +
-  scale_shape_manual(values = c("Good" = 16, "Low Quality" = 1, 
-                                "Under 20% binding" = 2, "Above 80% binding" = 6,
-                                "High CV (>15%)" = 4)) +
   labs(
-    title = "Within-Subject Consistency: Weight Normalization",
-    subtitle = "Flat line = good normalization (no mass-dependent bias). Samples sorted by weight.",
+    subtitle = "Weight Normalization",
     x = "Mass per strand (mg)",
-    y = "Cortisol Concentration (pg/mg)",
-    color = "Subject",
-    shape = "Quality"
+    y = "Cortisol Concentration (pg/mg)"
   ) +
-  theme_bw() +
+  base_theme +
   theme(
     legend.position = "bottom"
   )
 
 print(p1)
+
+
 ```
 
 ## Visualization: Strand Count Normalization
 
-```{r plot-strand-norm, fig.height=8}
+```{r plot-strand-norm}
 # Create sample labels sorted by weight
 plot_data_strand <- strand_data %>%
-  arrange(Subject, Weight_mg) %>%
-  group_by(Subject) %>%
-  mutate(Sample_ID = paste0(Subject, "_", row_number())) %>%
+  arrange(Category, Weight_mg) %>%
+  group_by(Category) %>%
+  mutate(Sample_ID = paste0(Category, "_", row_number())) %>%
   ungroup() %>%
   mutate(Sample_ID = fct_inorder(Sample_ID))
 
 p2 <- plot_data_strand %>%
-  ggplot(aes(x = mass_per_strand, y = pg_per_strand, color = Subject, shape = Quality_flag, fill = Subject)) +
-  geom_point(size = 3, alpha = 0.7) +
-  geom_smooth(aes(group = Subject), method = "lm", alpha = 0.3) +
+  ggplot(aes(x = mass_per_strand, y = pg_per_strand, color = Category, fill = Category)) +
+  geom_point(size = point_size, alpha = point_alpha) +
+  geom_smooth(aes(group = Category), method = "lm", alpha = smooth_alpha, linewidth = line_width) +
   scale_color_manual(values = group_colors) +
   scale_fill_manual(values = group_colors) +
-  scale_shape_manual(values = c("Good" = 16, "Low Quality" = 1, 
-                                "Under 20% binding" = 2, "Above 80% binding" = 6,
-                                "High CV (>15%)" = 4)) +
- # facet_wrap(~Subject, scales = "free", ncol = 2) +
-  labs(
-    title = "Within-Subject Consistency: Strand Count Normalization",
-    subtitle = "Flat line = good normalization (no strand count-dependent bias). Samples sorted by weight.",
-    x = "Mass per strand",
-    y = "Cortisol Concentration (pg/strand)",
-    color = "Subject",
-    shape = "Quality"
+   labs(
+    subtitle = "Strand count normalization",
+    x = "Mass per strand (mg)",
+    y = "Cortisol Concentration (pg/strand)"
   ) +
-  theme_bw() +
-  theme(
-    legend.position = "bottom",
-  #  axis.text.x = element_blank(),
- #   axis.ticks.x = element_blank()
-  )
+  base_theme 
 
-print(p2)
+p2
+# combined plot
+# 
+
+combined <-(p1 + 
+   theme(legend.position = "none", plot.margin = margin(0, 4, 0, 0))  |
+ p2  + 
+   theme(axis.title.y = element_blank(),
+         axis.text.y  = element_blank(),
+         axis.ticks.y = element_blank(),
+         axis.line.y = element_blank(),
+         plot.margin = margin(0, 0, 0, 0),
+         legend.position = "right",
+         legend.margin = margin(-10,-2,-10,-4),
+         legend.box.margin = margin(-10,-2,-10,-4)) 
+          |
+  plot_annotation(
+    title = "Figure 4", 
+    theme = theme(
+      plot.title = element_text(
+        hjust = 0,    
+        face = "bold",
+        size = font_size
+        )
+      )
+    )
+)
+combined
+
+ggsave("./docs/figure4.png",
+       width = fig_width_double,
+       height = fig_height_single,
+       dpi = fig_dpi)
 ```
 
 ## Barplots by num of strands
@@ -424,7 +462,7 @@ cat("Mean CV across subjects (strand normalization):",
 # Plot CV by input level
 p3 <- between_subject_weight %>%
   ggplot(aes(x = Weight_mg, y = cv_pg_per_mg)) +
-  geom_point(size = 3, color = "darkblue") +
+  geom_point(size = point_size, color = "darkblue") +
   geom_line(color = "darkblue", alpha = 0.5) +
   geom_hline(yintercept = 15, linetype = "dashed", color = "red") +
   labs(
@@ -437,7 +475,7 @@ p3 <- between_subject_weight %>%
 
 p4 <- between_subject_strand %>%
   ggplot(aes(x = Num_strands, y = cv_pg_per_strand)) +
-  geom_point(size = 3, color = "darkgreen") +
+  geom_point(size = point_size, color = "darkgreen") +
   geom_line(color = "darkgreen", alpha = 0.5) +
   geom_hline(yintercept = 15, linetype = "dashed", color = "red") +
   labs(
@@ -578,7 +616,7 @@ model_data_with_resid  <- model_data %>%
 # Plot residuals
 p5 <- model_data_with_resid  %>%
   ggplot(aes(x = Weight_mg, y = resid_mass, color = Subject)) +
-  geom_point(size = 2, alpha = 0.6) +
+  geom_point(size = point_size, alpha = 0.6) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   scale_color_manual(values = group_colors) +
   labs(
@@ -590,7 +628,7 @@ p5 <- model_data_with_resid  %>%
 
 p6 <- model_data_with_resid  %>%
   ggplot(aes(x = Num_strands, y = resid_strand, color = Subject)) +
-  geom_point(size = 2, alpha = 0.6) +
+  geom_point(size = point_size, alpha = 0.6) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   scale_color_manual(values = group_colors) +
   labs(
@@ -602,7 +640,7 @@ p6 <- model_data_with_resid  %>%
 
 p7 <- model_data_with_resid  %>%
   ggplot(aes(x = fitted(model_both), y = resid_both, color = Subject)) +
-  geom_point(size = 2, alpha = 0.6) +
+  geom_point(size = point_size, alpha = 0.6) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   scale_color_manual(values = group_colors) +
   labs(
@@ -643,7 +681,7 @@ morphology_summary %>%
 # Plot mass vs strand count relationship
 p8 <- strand_data %>%
   ggplot(aes(x = Num_strands, y = Weight_mg, color = Subject)) +
-  geom_point(size = 3, alpha = 0.7) +
+  geom_point(size = point_size, alpha = 0.7) +
   geom_smooth(method = "lm", se = TRUE, alpha = 0.2) +
   scale_color_manual(values = group_colors) +
   labs(
@@ -992,7 +1030,7 @@ plot_corrections <- plot_corrections %>%
 
 p_corrections <- plot_corrections %>%
   ggplot(aes(x = Sample_ID, y = Value, color = Subject)) +
-  geom_point(size = 2, alpha = 0.7) +
+  geom_point(size = point_size, alpha = 0.7) +
   geom_line(aes(group = Subject), alpha = 0.5) +
   scale_color_manual(values = group_colors) +
   facet_grid(Approach ~ Subject, scales = "free") +
