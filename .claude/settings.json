@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sort -k3)",
+      "Read(//Users/palomacz/Documents/GitHub/HairCortMethods/**)"
+    ]
+  }
+}

@@ -32,10 +32,7 @@ editor_options:
 knitr::opts_chunk$set(
   echo = TRUE,
   message = FALSE,
-  warning = FALSE,
-  fig.width = 7,
-  fig.height = 5,
-  fig.align = "center"
+  warning = FALSE
 )
 
 # Set paths
@@ -45,7 +42,7 @@ p <- function(...) file.path(data_root, ...)
 output_path <- p(paste0("Results1.csv"))
 
 # Load data
-results  <- read.csv(p(paste0("Merged_ELISA_results_ALLPLATES_V2.csv")),
+results  <- read.csv(p(paste0("Merged_ELISA_results_ALLPLATES.csv")),
                      stringsAsFactors = TRUE,
                      na.strings = c("", " ", "NA"))
 
@@ -592,7 +589,7 @@ ggplot(data_ave, aes(x = log(Ave_conc_pg_ml),
   #      geom_point(data = std, 
    #         aes(x = log(Conc_pg_ml), y = mean_bind), 
     #                 color = "gray") + 
-        pub_theme +
+        theme_minimal(base_size = font_size) +
   
   geom_errorbar(aes(ymin = Ave_binding_perc - Sem_binding,
                     ymax = Ave_binding_perc + Sem_binding),

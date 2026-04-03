@@ -11,11 +11,11 @@
 
 <meta name="author" content="Analysis" />
 
-<meta name="date" content="2026-03-04" />
+<meta name="date" content="2026-04-02" />
 
 <title>Hair Cortisol Normalization: Weight vs Strand Count</title>
 
-<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/header-attrs-2.30/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
@@ -371,7 +371,7 @@ div.tocify {
 <h1 class="title toc-ignore">Hair Cortisol Normalization: Weight vs
 Strand Count</h1>
 <h4 class="author">Analysis</h4>
-<h4 class="date">2026-03-04</h4>
+<h4 class="date">2026-04-02</h4>
 
 </div>
 
@@ -400,7 +400,7 @@ aria-hidden="true"></span> </a>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-03-04
+<strong>Last updated:</strong> 2026-04-02
 </p>
 <p>
 <strong>Checks:</strong> <span
@@ -534,15 +534,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree431ccccc7f11512867ff82d9c3493ce703281c50targetblank431cccca">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree43efa1d687f4be61c33e17cdccbf187f4743b270targetblank43efa1da">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/lasisilab/HairCortMethods/tree/431ccccc7f11512867ff82d9c3493ce703281c50" target="_blank">431cccc</a>
+<a href="https://github.com/lasisilab/HairCortMethods/tree/43efa1d687f4be61c33e17cdccbf187f4743b270" target="_blank">43efa1d</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree431ccccc7f11512867ff82d9c3493ce703281c50targetblank431cccca"
+id="strongRepositoryversionstrongahrefhttpsgithubcomlasisilabHairCortMethodstree43efa1d687f4be61c33e17cdccbf187f4743b270targetblank43efa1da"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -552,7 +552,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/lasisilab/HairCortMethods/tree/431ccccc7f11512867ff82d9c3493ce703281c50" target="_blank">431cccc</a>.
+<a href="https://github.com/lasisilab/HairCortMethods/tree/43efa1d687f4be61c33e17cdccbf187f4743b270" target="_blank">43efa1d</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -572,9 +572,17 @@ Ignored files:
     Ignored:    .Rproj.user/
     Ignored:    analysis/.DS_Store
     Ignored:    analysis/.Rhistory
+    Ignored:    data/.DS_Store
+
+Untracked files:
+    Untracked:  .claude/
+    Untracked:  data/CV_experiment_data.csv
+    Untracked:  data/CV_inter_assay.csv
 
 Unstaged changes:
+    Modified:   analysis/Results1.Rmd
     Modified:   analysis/Results6_validation.Rmd
+    Modified:   data/Merged_ELISA_results_ALLPLATES_V2.csv
 
 </code></pre>
 <p>
@@ -619,6 +627,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/lasisilab/HairCortMethods/blob/4b0d711ed5fda5a14ab68e644eee78e3c70362a2/analysis/Results6_validation.Rmd" target="_blank">4b0d711</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-05
+</td>
+<td>
+temp
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/lasisilab/HairCortMethods/4b0d711ed5fda5a14ab68e644eee78e3c70362a2/docs/Results6_validation.html" target="_blank">4b0d711</a>
+</td>
+<td>
+Paloma
+</td>
+<td>
+2026-03-05
+</td>
+<td>
+temp
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -1252,57 +1294,21 @@ new_data &lt;- new_data %&gt;%
   group_by(Sample, Dilution_factor_sample, Category) %&gt;%
   summarise(Binding_perc_ave = mean(Binding_perc)) %&gt;%
   filter(Dilution_factor_sample != 64) %&gt;%
-  filter(Dilution_factor_sample != 32) 
+  filter(Dilution_factor_sample != 32) %&gt;%
+  mutate(Sample = str_replace(Sample, &quot;b&quot;, &quot;d&quot;))
 
 ggplot(new_data, aes(x = log(Dilution_factor_sample), 
                      y = as.numeric(Binding_perc_ave), 
                      color = Category)) +
-  geom_point(size = 2.6) +
+  geom_point(size = point_size, alpha = point_alpha) +
    labs(title = &quot;Binding percentage by log dilution factor&quot;,
        subtitle = &quot;.&quot;,
        x = &quot;Log(Dilution factor)&quot;,
        y = &quot;Binding %&quot;) +
   scale_color_manual(values = group_colors) +
-  theme_minimal(base_size = 11) +
+  base_theme +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))</code></pre>
-<p><img src="figure/Results6_validation.Rmd/unnamed-chunk-1-1.png" width="960" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-1-1">
-Past versions of unnamed-chunk-1-1.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-1-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-1-1.png" target="_blank">32788e6</a>
-</td>
-<td>
-Paloma
-</td>
-<td>
-2026-03-04
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p><img src="figure/Results6_validation.Rmd/parallelism-analysis-1.png" width="960" style="display: block; margin: auto;" /></p>
 <pre class="r"><code>sample_data_A &lt;- new_data %&gt;%   filter(Category == &quot;P10&quot; )
 sample_data_B &lt;- new_data %&gt;%   filter(Category == &quot;P20&quot; )
 
@@ -1324,76 +1330,48 @@ coef(lm_sample_A)[2]  # sample slope</code></pre>
 <pre class="r"><code>coef(lm_std)[2]     # standard slope</code></pre>
 <pre><code>log(Dilution_factor_sample) 
                    21.26532 </code></pre>
-<pre class="r"><code>ggplot() +
-  geom_line(data = sample_data_A, aes(x = log(Dilution_factor_sample), 
+<pre class="r"><code>fig_s1 &lt;- ggplot() +
+  geom_line(data = sample_data_A, aes(x = log(Dilution_factor_sample),
                                     y = Binding_perc_ave, color = Category)) +
-  geom_line(data = sample_data_B, aes(x = log(Dilution_factor_sample), 
+  geom_line(data = sample_data_B, aes(x = log(Dilution_factor_sample),
                                     y = Binding_perc_ave, color = Category)) +
-  geom_line(data = std_data,    aes(x = log(Dilution_factor_sample), 
+  geom_line(data = std_data,    aes(x = log(Dilution_factor_sample),
                                     y = Binding_perc_ave, color = Category)) +
-  geom_point(data = sample_data_A, aes(x = log(Dilution_factor_sample), 
+  geom_point(data = sample_data_A, aes(x = log(Dilution_factor_sample),
                                     y = Binding_perc_ave, color = Category)) +
-  geom_point(data = sample_data_B, aes(x = log(Dilution_factor_sample), 
+  geom_point(data = sample_data_B, aes(x = log(Dilution_factor_sample),
                                     y = Binding_perc_ave, color = Category)) +
-  geom_point(data = std_data,    aes(x = log(Dilution_factor_sample), 
+  geom_point(data = std_data,    aes(x = log(Dilution_factor_sample),
                                     y = Binding_perc_ave, color = Category)) +
-  geom_text(data = std_data, aes(x = log(Dilution_factor_sample), 
-                                    y = Binding_perc_ave,
-                                    label = Sample), hjust = -0.2, size = 3) +
-  geom_text(data = sample_data_A, aes(x = log(Dilution_factor_sample), 
-                                    y = Binding_perc_ave,
-                                    label = Sample), hjust = -0.2, size = 3) +
-  geom_text(data = sample_data_B, aes(x = log(Dilution_factor_sample), 
-                                    y = Binding_perc_ave,
-                                    label = Sample), hjust = -0.2, size = 3) +
+  geom_text_repel(data = std_data, aes(x = log(Dilution_factor_sample),
+                                    y = Binding_perc_ave, color = &quot;gray40&quot;,
+                                    label = Sample), size = font_label_size) +
+  geom_text_repel(data = sample_data_A, aes(x = log(Dilution_factor_sample),
+                                    y = Binding_perc_ave, color = &quot;gray40&quot;,
+                                    label = Sample), size = font_label_size) +
+  geom_text_repel(data = sample_data_B, aes(x = log(Dilution_factor_sample),
+                                    y = Binding_perc_ave, color = &quot;gray40&quot;,
+                                    label = Sample), size = font_label_size) +
   scale_color_manual(values = group_colors) +
-  labs(x = &quot;log(Dilution Factor)&quot;, y = &quot;Binding %&quot;, color = &quot;&quot;) + 
+  scale_y_continuous(limits = c(0,100)) +
+  labs(title = &quot;Figure S1: Parallelism&quot;, x = &quot;log(Dilution Factor)&quot;, y = &quot;Binding %&quot;, color = &quot;&quot;) +
   geom_hline(yintercept = 80, linetype = &quot;dashed&quot;, color = &quot;gray&quot;, linewidth = 0.8) +
   geom_hline(yintercept = 20, linetype = &quot;dashed&quot;, color = &quot;gray&quot;, linewidth = 0.8) +
   annotate(&quot;rect&quot;, xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
            alpha = 0.15, fill = &quot;gray70&quot;) +
   annotate(&quot;rect&quot;, xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
            alpha = 0.15, fill = &quot;gray70&quot;) +
-  theme_minimal()</code></pre>
-<p><img src="figure/Results6_validation.Rmd/unnamed-chunk-1-2.png" width="960" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-1-2">
-Past versions of unnamed-chunk-1-2.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-1-2" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-1-2.png" target="_blank">32788e6</a>
-</td>
-<td>
-Paloma
-</td>
-<td>
-2026-03-04
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<pre class="r"><code>combined_data &lt;- new_data %&gt;%
+  base_theme
+
+fig_s1</code></pre>
+<p><img src="figure/Results6_validation.Rmd/parallelism-analysis-2.png" width="960" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>ggsave(&quot;./docs/figureS1_parallelism.png&quot;,
+       width = fig_width_double,
+       height = fig_height_single,
+       dpi = fig_dpi)
+
+
+combined_data &lt;- new_data %&gt;%
   filter(Category == &quot;P10&quot; | Category == &quot;Std-B&quot;) 
   
 
@@ -1446,7 +1424,7 @@ data &lt;- read_csv(&quot;./data/Merged_ELISA_results_ALLPLATES.csv&quot;)</code
 <div id="data-preparation-1" class="section level2">
 <h2>Data Preparation</h2>
 <p>Samples were spiked (standard 4, 400 pg/mL).</p>
-<pre class="r"><code>data &lt;- data %&gt;% 
+<pre class="r"><code>data &lt;- data %&gt;%
   filter(Plate_num == 9) %&gt;%
     select(Plate_num, Sample, Category, Spike, Binding_perc, 
          Weight_mg, Conc_pg_ml, Well, Dilution_factor_sample, Order) %&gt;%
@@ -1518,158 +1496,51 @@ recovery</code></pre>
   mutate(Dilution_label = paste0(&quot;1:&quot;, Dilution_factor_sample))
 
 ggplot(recovery_plot, aes(x = Dilution_label, y = recovery_perc)) +
-  geom_point(size = 3) +
+  geom_point(size = point_size, alpha = point_alpha) +
   geom_hline(yintercept = 80, linetype = &quot;dashed&quot;, color = &quot;gray50&quot;) +
   geom_hline(yintercept = 120, linetype = &quot;dashed&quot;, color = &quot;gray50&quot;) +
   geom_hline(yintercept = 100, linetype = &quot;dotted&quot;, color = &quot;black&quot;) +
-  annotate(&quot;rect&quot;, xmin = -Inf, xmax = Inf, ymin = 80, ymax = 120, 
+  annotate(&quot;rect&quot;, xmin = -Inf, xmax = Inf, ymin = 80, ymax = 120,
            alpha = 0.1, fill = &quot;green&quot;) +
-  labs(x = &quot;Dilution&quot;, y = &quot;Recovery %&quot;, title = &quot;Spike Recovery (20 mg)&quot;) +
-  theme_minimal() +
+  labs(x = &quot;Dilution&quot;, y = &quot;Recovery %&quot;, title = &quot;Recovery&quot;) +
   scale_y_continuous(limits = c(50, 150))</code></pre>
-<p><img src="figure/Results6_validation.Rmd/unnamed-chunk-2-1.png" width="960" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-2-1">
-Past versions of unnamed-chunk-2-1.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-2-1" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-2-1.png" target="_blank">32788e6</a>
-</td>
-<td>
-Paloma
-</td>
-<td>
-2026-03-04
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p><img src="figure/Results6_validation.Rmd/recovery-analysis-1.png" width="960" style="display: block; margin: auto;" /></p>
 <pre class="r"><code># Calculate R2
 model &lt;- lm(Expected ~ Observed, data = recovery_plot)
 r2 &lt;- round(summary(model)$r.squared, 3)
 
-ggplot(recovery_plot, aes(x = Observed, y = Expected)) +
-  geom_point(size = 3) +
+fig_s2 &lt;- ggplot(recovery_plot, aes(x = Observed, y = Expected)) +
   geom_abline(slope = 1, intercept = 0, linetype = &quot;dashed&quot;, color = &quot;gray50&quot;) +  # 1:1 line
-  geom_smooth(method = &quot;lm&quot;, se = FALSE, color = &quot;purple3&quot;, linewidth = 0.5) +  # observed relationship
+  geom_point(size = point_size, alpha = point_alpha+20) +
+  geom_smooth(method = &quot;lm&quot;, se = FALSE, color = &quot;purple3&quot;, linewidth = line_width) +  # observed relationship
   annotate(&quot;text&quot;, x = Inf, y = -Inf, hjust = 1.1, vjust = -1,
            label = paste0(&quot;R² = &quot;, r2)) +
-  labs(x = &quot;Observed (pg/ml)&quot;, y = &quot;Expected (pg/ml)&quot;, title = &quot;Spike Recovery (20 mg)&quot;) +
-  theme_minimal() +
- theme(
-    axis.title = element_text(size = 14),
-    axis.text = element_text(size = 12),
-    plot.title = element_text(size = 16)
-  )</code></pre>
-<p><img src="figure/Results6_validation.Rmd/unnamed-chunk-2-2.png" width="960" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-2-2">
-Past versions of unnamed-chunk-2-2.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-2-2" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-2-2.png" target="_blank">32788e6</a>
-</td>
-<td>
-Paloma
-</td>
-<td>
-2026-03-04
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<pre class="r"><code>recovery_long &lt;- recovery_plot %&gt;%
+  scale_x_continuous(limits = c(0, max(recovery_plot$Observed) * 1.1)) +
+  scale_y_continuous(limits = c(0, max(recovery_plot$Observed) * 1.1)) +
+  labs(x = &quot;Observed (pg/ml)&quot;, y = &quot;Expected (pg/ml)&quot;, title = &quot;Figure S2: Recovery&quot;) +
+  base_theme
+
+fig_s2</code></pre>
+<p><img src="figure/Results6_validation.Rmd/recovery-analysis-2.png" width="960" style="display: block; margin: auto;" /></p>
+<pre class="r"><code>ggsave(&quot;./docs/figureS2_recovery.png&quot;,
+       width = fig_width_single-1.5,
+       height = fig_height_single-1.5,
+       dpi = fig_dpi)
+
+
+recovery_long &lt;- recovery_plot %&gt;%
   select(Dilution_label, Observed, Expected) %&gt;%
   pivot_longer(cols = c(Observed, Expected), 
                names_to = &quot;Type&quot;, values_to = &quot;Concentration&quot;)
 
-ggplot(recovery_long, aes(x = Dilution_label, y = Concentration, 
+ggplot(recovery_long, aes(x = Dilution_label, y = Concentration,
                           color = Type, group = Type)) +
-  geom_point(size = 3) +
-  geom_line() +
-  labs(x = &quot;Dilution&quot;, y = &quot;Concentration (pg/mL)&quot;, 
+  geom_point(size = point_size, alpha = point_alpha) +
+  geom_line(linewidth = line_width) +
+  labs(x = &quot;Dilution&quot;, y = &quot;Concentration (pg/mL)&quot;,
        title = &quot;Observed vs Expected - P20&quot;, color = &quot;&quot;) +
-  theme_minimal()</code></pre>
-<p><img src="figure/Results6_validation.Rmd/unnamed-chunk-2-3.png" width="960" style="display: block; margin: auto;" /></p>
-<p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-2-3">
-Past versions of unnamed-chunk-2-3.png
-</button>
-</p>
-<div id="fig-unnamed-chunk-2-3" class="collapse">
-<div class="table-responsive">
-<table class="table table-condensed table-hover">
-<thead>
-<tr>
-<th>
-Version
-</th>
-<th>
-Author
-</th>
-<th>
-Date
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<a href="https://github.com/lasisilab/HairCortMethods/blob/32788e6f15d2fee2879f5274e8e146a1f704fd67/docs/figure/Results6_validation.Rmd/unnamed-chunk-2-3.png" target="_blank">32788e6</a>
-</td>
-<td>
-Paloma
-</td>
-<td>
-2026-03-04
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+  base_theme</code></pre>
+<p><img src="figure/Results6_validation.Rmd/recovery-analysis-3.png" width="960" style="display: block; margin: auto;" /></p>
 <pre class="r"><code># Correlation
 cor_test &lt;- cor.test(recovery_plot$Observed, recovery_plot$Expected)
 r &lt;- round(cor_test$estimate, 3)
@@ -1705,6 +1576,1203 @@ data &lt;- read_csv(&quot;./data/Merged_ELISA_results_ALLPLATES.csv&quot;)</code
 <div id="data-preparation-2" class="section level2">
 <h2>Data Preparation</h2>
 <p>PENDING</p>
+</div>
+</div>
+<div id="intra-assay-cv" class="section level1">
+<h1>Intra-assay CV</h1>
+<pre class="r"><code>cv_data &lt;- read.csv(&quot;./data/CV_experiment_data.csv&quot;)
+
+cv_by_sample &lt;- cv_data %&gt;%
+  filter(Sample != &quot;&quot;) %&gt;%
+  group_by(Plate_num, Sample) %&gt;%
+  summarise(
+    Mean_OD = mean(OD, na.rm = TRUE),
+    SD_OD   = sd(OD, na.rm = TRUE),
+    N       = n(),
+    CV_perc = (SD_OD / Mean_OD) * 100,
+    .groups = &quot;drop&quot;
+  )
+
+mean_cv &lt;- round(mean(cv_by_sample$CV_perc, na.rm = TRUE), 2)
+
+cv_by_sample %&gt;%
+  mutate(across(where(is.numeric), ~round(.x, 3))) %&gt;%
+  kable(caption = paste0(&quot;Intra-assay CV by sample (average CV = &quot;, mean_cv, &quot;%)&quot;)) %&gt;%
+  kable_styling(bootstrap_options = c(&quot;striped&quot;, &quot;hover&quot;))</code></pre>
+<table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;">
+<caption>
+Intra-assay CV by sample (average CV = 2.63%)
+</caption>
+<thead>
+<tr>
+<th style="text-align:right;">
+Plate_num
+</th>
+<th style="text-align:left;">
+Sample
+</th>
+<th style="text-align:right;">
+Mean_OD
+</th>
+<th style="text-align:right;">
+SD_OD
+</th>
+<th style="text-align:right;">
+N
+</th>
+<th style="text-align:right;">
+CV_perc
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:left;">
+P20
+</td>
+<td style="text-align:right;">
+0.182
+</td>
+<td style="text-align:right;">
+0.004
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+1.937
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:left;">
+P20-2
+</td>
+<td style="text-align:right;">
+0.307
+</td>
+<td style="text-align:right;">
+0.004
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+1.382
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:left;">
+P20-3
+</td>
+<td style="text-align:right;">
+0.516
+</td>
+<td style="text-align:right;">
+0.001
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.137
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:left;">
+P20-4
+</td>
+<td style="text-align:right;">
+0.681
+</td>
+<td style="text-align:right;">
+0.001
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.208
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:left;">
+P20-5
+</td>
+<td style="text-align:right;">
+0.758
+</td>
+<td style="text-align:right;">
+0.037
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+4.851
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:left;">
+P20-6
+</td>
+<td style="text-align:right;">
+0.795
+</td>
+<td style="text-align:right;">
+0.001
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.178
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:left;">
+P-No-Spike
+</td>
+<td style="text-align:right;">
+0.763
+</td>
+<td style="text-align:right;">
+0.024
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+3.129
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:left;">
+P1:16-SP
+</td>
+<td style="text-align:right;">
+0.302
+</td>
+<td style="text-align:right;">
+0.026
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+8.678
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:left;">
+P1:2-SP
+</td>
+<td style="text-align:right;">
+0.302
+</td>
+<td style="text-align:right;">
+0.002
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.704
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:left;">
+P1:32-SP
+</td>
+<td style="text-align:right;">
+0.302
+</td>
+<td style="text-align:right;">
+0.001
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.235
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:left;">
+P1:4-SP
+</td>
+<td style="text-align:right;">
+0.317
+</td>
+<td style="text-align:right;">
+0.001
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.446
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:left;">
+P1:8-SP
+</td>
+<td style="text-align:right;">
+0.292
+</td>
+<td style="text-align:right;">
+0.006
+</td>
+<td style="text-align:right;">
+4
+</td>
+<td style="text-align:right;">
+1.984
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:left;">
+SPIKE
+</td>
+<td style="text-align:right;">
+0.300
+</td>
+<td style="text-align:right;">
+0.010
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+3.233
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:left;">
+T1:256
+</td>
+<td style="text-align:right;">
+0.286
+</td>
+<td style="text-align:right;">
+0.008
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+2.715
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:left;">
+P10-No-Spike
+</td>
+<td style="text-align:right;">
+0.547
+</td>
+<td style="text-align:right;">
+0.019
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+3.552
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:left;">
+P10-SP1:16
+</td>
+<td style="text-align:right;">
+0.623
+</td>
+<td style="text-align:right;">
+0.008
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+1.250
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:left;">
+P10-SP1:2
+</td>
+<td style="text-align:right;">
+0.569
+</td>
+<td style="text-align:right;">
+0.005
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.869
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:left;">
+P10-SP1:32
+</td>
+<td style="text-align:right;">
+0.629
+</td>
+<td style="text-align:right;">
+0.005
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.788
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:left;">
+P10-SP1:4
+</td>
+<td style="text-align:right;">
+0.606
+</td>
+<td style="text-align:right;">
+0.003
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.467
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:left;">
+P10-SP1:8
+</td>
+<td style="text-align:right;">
+0.650
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+NA
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:left;">
+P10-SPneat
+</td>
+<td style="text-align:right;">
+0.483
+</td>
+<td style="text-align:right;">
+0.013
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+2.635
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:left;">
+P20-SP1:16
+</td>
+<td style="text-align:right;">
+0.582
+</td>
+<td style="text-align:right;">
+0.008
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+1.458
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:left;">
+P20-SP1:2
+</td>
+<td style="text-align:right;">
+0.449
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+NA
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:left;">
+P20-SP1:32
+</td>
+<td style="text-align:right;">
+0.658
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+NA
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:left;">
+P20-SP1:4
+</td>
+<td style="text-align:right;">
+0.536
+</td>
+<td style="text-align:right;">
+0.016
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+3.031
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:left;">
+P20-SP1:8
+</td>
+<td style="text-align:right;">
+0.605
+</td>
+<td style="text-align:right;">
+0.021
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+3.387
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:left;">
+P20-SPneat
+</td>
+<td style="text-align:right;">
+0.316
+</td>
+<td style="text-align:right;">
+0.008
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+2.465
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:left;">
+Spike1:2
+</td>
+<td style="text-align:right;">
+0.589
+</td>
+<td style="text-align:right;">
+0.050
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+8.442
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+P100A
+</td>
+<td style="text-align:right;">
+0.413
+</td>
+<td style="text-align:right;">
+0.018
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+4.452
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+P100B
+</td>
+<td style="text-align:right;">
+0.520
+</td>
+<td style="text-align:right;">
+0.011
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+2.042
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+P100C
+</td>
+<td style="text-align:right;">
+0.542
+</td>
+<td style="text-align:right;">
+0.024
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+4.436
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+P25
+</td>
+<td style="text-align:right;">
+0.667
+</td>
+<td style="text-align:right;">
+0.021
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+3.077
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+P50A
+</td>
+<td style="text-align:right;">
+0.597
+</td>
+<td style="text-align:right;">
+0.025
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+4.142
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+P50B
+</td>
+<td style="text-align:right;">
+0.564
+</td>
+<td style="text-align:right;">
+0.033
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+5.767
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+P50C
+</td>
+<td style="text-align:right;">
+0.630
+</td>
+<td style="text-align:right;">
+0.047
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+7.408
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+P75
+</td>
+<td style="text-align:right;">
+0.528
+</td>
+<td style="text-align:right;">
+0.004
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.670
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+S100A
+</td>
+<td style="text-align:right;">
+0.412
+</td>
+<td style="text-align:right;">
+0.013
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+3.257
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+S100B
+</td>
+<td style="text-align:right;">
+0.446
+</td>
+<td style="text-align:right;">
+0.001
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.159
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+S100C
+</td>
+<td style="text-align:right;">
+0.462
+</td>
+<td style="text-align:right;">
+0.038
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+8.265
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+S100D
+</td>
+<td style="text-align:right;">
+0.428
+</td>
+<td style="text-align:right;">
+0.003
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.661
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+S25
+</td>
+<td style="text-align:right;">
+0.659
+</td>
+<td style="text-align:right;">
+0.004
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.536
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+S50A
+</td>
+<td style="text-align:right;">
+0.575
+</td>
+<td style="text-align:right;">
+0.008
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+1.354
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+S50BC
+</td>
+<td style="text-align:right;">
+0.581
+</td>
+<td style="text-align:right;">
+0.021
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+3.627
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+S75
+</td>
+<td style="text-align:right;">
+0.439
+</td>
+<td style="text-align:right;">
+0.001
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.322
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+T100A
+</td>
+<td style="text-align:right;">
+0.366
+</td>
+<td style="text-align:right;">
+0.018
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+4.837
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+T100B
+</td>
+<td style="text-align:right;">
+0.378
+</td>
+<td style="text-align:right;">
+0.007
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+1.871
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+T25
+</td>
+<td style="text-align:right;">
+0.601
+</td>
+<td style="text-align:right;">
+0.016
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+2.588
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+T50B
+</td>
+<td style="text-align:right;">
+0.488
+</td>
+<td style="text-align:right;">
+0.009
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+1.886
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+T50C
+</td>
+<td style="text-align:right;">
+0.521
+</td>
+<td style="text-align:right;">
+0.020
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+3.800
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:left;">
+T75
+</td>
+<td style="text-align:right;">
+0.398
+</td>
+<td style="text-align:right;">
+0.001
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.355
+</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code>range_cv &lt;- range(cv_by_sample$CV_perc, na.rm = TRUE)
+cat(&quot;Average CV across all samples:&quot;, mean_cv, &quot;%\n&quot;)</code></pre>
+<pre><code>Average CV across all samples: 2.63 %</code></pre>
+<pre class="r"><code>cat(&quot;Range of CV values:&quot;, range_cv[1], &quot;to&quot;, range_cv[2], &quot;%\n&quot;)</code></pre>
+<pre><code>Range of CV values: 0.1371691 to 8.677596 %</code></pre>
+</div>
+<div id="inter-assay-cv" class="section level1">
+<h1>Inter-assay CV</h1>
+<pre class="r"><code>cv_inter_data &lt;- read.csv(&quot;./data/CV_inter_assay.csv&quot;)
+
+cv_inter_by_sample &lt;- cv_inter_data |&gt;
+  filter(trimws(Sample) != &quot;&quot;) |&gt;
+  group_by(Sample, Plate_num) |&gt;
+  summarise(
+    Mean_OD = mean(OD, na.rm = TRUE),
+    SD_OD   = sd(OD, na.rm = TRUE),
+    N       = n(),
+    CV_perc = (SD_OD / Mean_OD) * 100,
+    .groups = &quot;drop&quot;
+  )
+
+mean_cv_inter &lt;- round(mean(cv_inter_by_sample$CV_perc, na.rm = TRUE), 2)
+
+caption_inter &lt;- paste0(
+  &quot;Inter-assay CV by sample (average CV = &quot;, mean_cv_inter, &quot;%)&quot;
+)
+
+cv_inter_by_sample |&gt;
+  mutate(across(where(is.numeric), ~round(.x, 3))) |&gt;
+  kable(caption = caption_inter) |&gt;
+  kable_styling(bootstrap_options = c(&quot;striped&quot;, &quot;hover&quot;))</code></pre>
+<table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;">
+<caption>
+Inter-assay CV by sample (average CV = 2.13%)
+</caption>
+<thead>
+<tr>
+<th style="text-align:left;">
+Sample
+</th>
+<th style="text-align:right;">
+Plate_num
+</th>
+<th style="text-align:right;">
+Mean_OD
+</th>
+<th style="text-align:right;">
+SD_OD
+</th>
+<th style="text-align:right;">
+N
+</th>
+<th style="text-align:right;">
+CV_perc
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Pool
+</td>
+<td style="text-align:right;">
+7
+</td>
+<td style="text-align:right;">
+0.501
+</td>
+<td style="text-align:right;">
+0.010
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+1.976
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pool
+</td>
+<td style="text-align:right;">
+9
+</td>
+<td style="text-align:right;">
+0.448
+</td>
+<td style="text-align:right;">
+0.021
+</td>
+<td style="text-align:right;">
+4
+</td>
+<td style="text-align:right;">
+4.739
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pool
+</td>
+<td style="text-align:right;">
+10
+</td>
+<td style="text-align:right;">
+0.463
+</td>
+<td style="text-align:right;">
+0.008
+</td>
+<td style="text-align:right;">
+4
+</td>
+<td style="text-align:right;">
+1.794
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pool
+</td>
+<td style="text-align:right;">
+8
+</td>
+<td style="text-align:right;">
+0.540
+</td>
+<td style="text-align:right;">
+0.000
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:right;">
+0.000
+</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code>range_cv_inter &lt;- range(cv_inter_by_sample$CV_perc, na.rm = TRUE)
+cat(&quot;Average CV across all samples:&quot;, mean_cv_inter, &quot;%\n&quot;)</code></pre>
+<pre><code>Average CV across all samples: 2.13 %</code></pre>
+<pre class="r"><code>cat(&quot;Range of CV values:&quot;, range_cv_inter[1], &quot;to&quot;, range_cv_inter[2], &quot;%\n&quot;)</code></pre>
+<pre><code>Range of CV values: 0 to 4.738562 %</code></pre>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
@@ -1714,16 +2782,16 @@ Session information
 </p>
 <div id="workflowr-sessioninfo" class="collapse">
 <pre class="r"><code>sessionInfo()</code></pre>
-<pre><code>R version 4.5.2 (2025-10-31)
+<pre><code>R version 4.5.3 (2026-03-11)
 Platform: aarch64-apple-darwin20
-Running under: macOS Tahoe 26.3
+Running under: macOS Tahoe 26.4
 
 Matrix products: default
-BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib 
 LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
 
 locale:
-[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
 
 time zone: America/Detroit
 tzcode source: internal
@@ -1732,30 +2800,28 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
- [1] kableExtra_1.4.0 knitr_1.50       broom_1.0.8      lubridate_1.9.4 
- [5] forcats_1.0.0    stringr_1.5.1    dplyr_1.1.4      purrr_1.0.4     
- [9] readr_2.1.5      tidyr_1.3.1      tibble_3.2.1     ggplot2_4.0.0   
-[13] tidyverse_2.0.0  workflowr_1.7.1 
+ [1] ggrepel_0.9.6    kableExtra_1.4.0 knitr_1.50       broom_1.0.12    
+ [5] lubridate_1.9.4  forcats_1.0.0    stringr_1.5.1    dplyr_1.2.0     
+ [9] purrr_1.0.4      readr_2.1.5      tidyr_1.3.1      tibble_3.2.1    
+[13] ggplot2_4.0.0    tidyverse_2.0.0 
 
 loaded via a namespace (and not attached):
- [1] gtable_0.3.6       xfun_0.52          bslib_0.9.0        processx_3.8.6    
- [5] lattice_0.22-7     callr_3.7.6        tzdb_0.5.0         vctrs_0.6.5       
- [9] tools_4.5.2        ps_1.9.1           generics_0.1.3     parallel_4.5.2    
-[13] pkgconfig_2.0.3    Matrix_1.7-4       RColorBrewer_1.1-3 S7_0.2.0          
-[17] lifecycle_1.0.4    compiler_4.5.2     farver_2.1.2       git2r_0.36.2      
-[21] textshaping_1.0.0  getPass_0.2-4      httpuv_1.6.16      htmltools_0.5.8.1 
-[25] sass_0.4.10        yaml_2.3.10        later_1.4.2        pillar_1.10.2     
-[29] crayon_1.5.3       jquerylib_0.1.4    whisker_0.4.1      cachem_1.1.0      
-[33] nlme_3.1-168       tidyselect_1.2.1   digest_0.6.37      stringi_1.8.7     
-[37] splines_4.5.2      labeling_0.4.3     rprojroot_2.1.1    fastmap_1.2.0     
-[41] grid_4.5.2         cli_3.6.4          magrittr_2.0.3     withr_3.0.2       
-[45] scales_1.4.0       promises_1.3.2     backports_1.5.0    bit64_4.6.0-1     
-[49] timechange_0.3.0   rmarkdown_2.29     httr_1.4.7         bit_4.6.0         
-[53] hms_1.1.3          evaluate_1.0.3     viridisLite_0.4.2  mgcv_1.9-3        
-[57] rlang_1.1.6        Rcpp_1.0.14        glue_1.8.0         xml2_1.3.8        
-[61] svglite_2.2.1      rstudioapi_0.17.1  vroom_1.6.5        jsonlite_2.0.0    
-[65] R6_2.6.1           systemfonts_1.2.3  fs_1.6.6          </code></pre>
-</div>
+ [1] gtable_0.3.6       xfun_0.52          bslib_0.9.0        lattice_0.22-9    
+ [5] tzdb_0.5.0         vctrs_0.7.1        tools_4.5.3        generics_0.1.3    
+ [9] parallel_4.5.3     pkgconfig_2.0.3    Matrix_1.7-4       RColorBrewer_1.1-3
+[13] S7_0.2.0           lifecycle_1.0.5    compiler_4.5.3     farver_2.1.2      
+[17] git2r_0.36.2       textshaping_1.0.0  httpuv_1.6.16      htmltools_0.5.8.1 
+[21] sass_0.4.10        yaml_2.3.10        later_1.4.2        pillar_1.10.2     
+[25] crayon_1.5.3       jquerylib_0.1.4    whisker_0.4.1      cachem_1.1.0      
+[29] nlme_3.1-168       tidyselect_1.2.1   digest_0.6.37      stringi_1.8.7     
+[33] splines_4.5.3      labeling_0.4.3     rprojroot_2.1.1    fastmap_1.2.0     
+[37] grid_4.5.3         cli_3.6.5          magrittr_2.0.3     withr_3.0.2       
+[41] scales_1.4.0       promises_1.3.2     backports_1.5.0    bit64_4.6.0-1     
+[45] timechange_0.3.0   rmarkdown_2.30     bit_4.6.0          workflowr_1.7.1   
+[49] ragg_1.4.0         hms_1.1.3          evaluate_1.0.3     viridisLite_0.4.2 
+[53] mgcv_1.9-4         rlang_1.1.7        Rcpp_1.0.14        glue_1.8.0        
+[57] xml2_1.3.8         svglite_2.2.1      rstudioapi_0.17.1  vroom_1.6.5       
+[61] jsonlite_2.0.0     R6_2.6.1           systemfonts_1.3.2  fs_1.6.6          </code></pre>
 </div>
 </div>
 </div>

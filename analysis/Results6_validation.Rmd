@@ -21,6 +21,7 @@ library(dplyr)
 library(broom)
 library(knitr)
 library(kableExtra)
+library(ggrepel)
 # Define color palette for subjects
 source("./code/plot_config.R")
 ```
@@ -64,25 +65,26 @@ analysis_data %>%
 
 ```
 
-```{r}
+```{r parallelism-analysis}
 new_data <-read.csv("./data/data_parallelism_plate7.csv")
 new_data <- new_data %>%
   mutate(Binding_perc = as.numeric(Binding_perc)) %>%
   group_by(Sample, Dilution_factor_sample, Category) %>%
   summarise(Binding_perc_ave = mean(Binding_perc)) %>%
   filter(Dilution_factor_sample != 64) %>%
-  filter(Dilution_factor_sample != 32) 
+  filter(Dilution_factor_sample != 32) %>%
+  mutate(Sample = str_replace(Sample, "b", "d"))
 
 ggplot(new_data, aes(x = log(Dilution_factor_sample), 
                      y = as.numeric(Binding_perc_ave), 
                      color = Category)) +
-  geom_point(size = 2.6) +
+  geom_point(size = point_size, alpha = point_alpha) +
    labs(title = "Binding percentage by log dilution factor",
        subtitle = ".",
        x = "Log(Dilution factor)",
        y = "Binding %") +
   scale_color_manual(values = group_colors) +
-  theme_minimal(base_size = 11) +
+  base_theme +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 sample_data_A <- new_data %>%   filter(Category == "P10" )
@@ -102,37 +104,44 @@ coef(lm_sample_B)[2]  # sample slope
 coef(lm_std)[2]     # standard slope
 
 
-ggplot() +
-  geom_line(data = sample_data_A, aes(x = log(Dilution_factor_sample), 
+fig_s1 <- ggplot() +
+  geom_line(data = sample_data_A, aes(x = log(Dilution_factor_sample),
                                     y = Binding_perc_ave, color = Category)) +
-  geom_line(data = sample_data_B, aes(x = log(Dilution_factor_sample), 
+  geom_line(data = sample_data_B, aes(x = log(Dilution_factor_sample),
                                     y = Binding_perc_ave, color = Category)) +
-  geom_line(data = std_data,    aes(x = log(Dilution_factor_sample), 
+  geom_line(data = std_data,    aes(x = log(Dilution_factor_sample),
                                     y = Binding_perc_ave, color = Category)) +
-  geom_point(data = sample_data_A, aes(x = log(Dilution_factor_sample), 
+  geom_point(data = sample_data_A, aes(x = log(Dilution_factor_sample),
                                     y = Binding_perc_ave, color = Category)) +
-  geom_point(data = sample_data_B, aes(x = log(Dilution_factor_sample), 
+  geom_point(data = sample_data_B, aes(x = log(Dilution_factor_sample),
                                     y = Binding_perc_ave, color = Category)) +
-  geom_point(data = std_data,    aes(x = log(Dilution_factor_sample), 
+  geom_point(data = std_data,    aes(x = log(Dilution_factor_sample),
                                     y = Binding_perc_ave, color = Category)) +
-  geom_text(data = std_data, aes(x = log(Dilution_factor_sample), 
-                                    y = Binding_perc_ave,
-                                    label = Sample), hjust = -0.2, size = 3) +
-  geom_text(data = sample_data_A, aes(x = log(Dilution_factor_sample), 
-                                    y = Binding_perc_ave,
-                                    label = Sample), hjust = -0.2, size = 3) +
-  geom_text(data = sample_data_B, aes(x = log(Dilution_factor_sample), 
-                                    y = Binding_perc_ave,
-                                    label = Sample), hjust = -0.2, size = 3) +
+  geom_text_repel(data = std_data, aes(x = log(Dilution_factor_sample),
+                                    y = Binding_perc_ave, color = "gray40",
+                                    label = Sample), size = font_label_size) +
+  geom_text_repel(data = sample_data_A, aes(x = log(Dilution_factor_sample),
+                                    y = Binding_perc_ave, color = "gray40",
+                                    label = Sample), size = font_label_size) +
+  geom_text_repel(data = sample_data_B, aes(x = log(Dilution_factor_sample),
+                                    y = Binding_perc_ave, color = "gray40",
+                                    label = Sample), size = font_label_size) +
   scale_color_manual(values = group_colors) +
-  labs(x = "log(Dilution Factor)", y = "Binding %", color = "") + 
+  scale_y_continuous(limits = c(0,100)) +
+  labs(title = "Figure S1: Parallelism", x = "log(Dilution Factor)", y = "Binding %", color = "") +
   geom_hline(yintercept = 80, linetype = "dashed", color = "gray", linewidth = 0.8) +
   geom_hline(yintercept = 20, linetype = "dashed", color = "gray", linewidth = 0.8) +
   annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = Inf,
            alpha = 0.15, fill = "gray70") +
   annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 20,
            alpha = 0.15, fill = "gray70") +
-  theme_minimal()
+  base_theme
+
+fig_s1
+ggsave("./docs/figureS1_parallelism.png",
+       width = fig_width_double,
+       height = fig_height_single,
+       dpi = fig_dpi)
 
 
 combined_data <- new_data %>%
@@ -178,8 +187,8 @@ data <- read_csv("./data/Merged_ELISA_results_ALLPLATES.csv")
 ## Data Preparation
 Samples were spiked (standard 4, 400 pg/mL). 
 
-```{r}
-data <- data %>% 
+```{r recovery-analysis}
+data <- data %>%
   filter(Plate_num == 9) %>%
     select(Plate_num, Sample, Category, Spike, Binding_perc, 
          Weight_mg, Conc_pg_ml, Well, Dilution_factor_sample, Order) %>%
@@ -250,33 +259,35 @@ recovery_plot <- recovery %>%
   mutate(Dilution_label = paste0("1:", Dilution_factor_sample))
 
 ggplot(recovery_plot, aes(x = Dilution_label, y = recovery_perc)) +
-  geom_point(size = 3) +
+  geom_point(size = point_size, alpha = point_alpha) +
   geom_hline(yintercept = 80, linetype = "dashed", color = "gray50") +
   geom_hline(yintercept = 120, linetype = "dashed", color = "gray50") +
   geom_hline(yintercept = 100, linetype = "dotted", color = "black") +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = 120, 
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 80, ymax = 120,
            alpha = 0.1, fill = "green") +
-  labs(x = "Dilution", y = "Recovery %", title = "Spike Recovery (20 mg)") +
-  theme_minimal() +
+  labs(x = "Dilution", y = "Recovery %", title = "Recovery") +
   scale_y_continuous(limits = c(50, 150))
 
 # Calculate R2
 model <- lm(Expected ~ Observed, data = recovery_plot)
 r2 <- round(summary(model)$r.squared, 3)
 
-ggplot(recovery_plot, aes(x = Observed, y = Expected)) +
-  geom_point(size = 3) +
+fig_s2 <- ggplot(recovery_plot, aes(x = Observed, y = Expected)) +
   geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "gray50") +  # 1:1 line
-  geom_smooth(method = "lm", se = FALSE, color = "purple3", linewidth = 0.5) +  # observed relationship
+  geom_point(size = point_size, alpha = point_alpha+20) +
+  geom_smooth(method = "lm", se = FALSE, color = "purple3", linewidth = line_width) +  # observed relationship
   annotate("text", x = Inf, y = -Inf, hjust = 1.1, vjust = -1,
            label = paste0("R² = ", r2)) +
-  labs(x = "Observed (pg/ml)", y = "Expected (pg/ml)", title = "Spike Recovery (20 mg)") +
-  theme_minimal() +
- theme(
-    axis.title = element_text(size = 14),
-    axis.text = element_text(size = 12),
-    plot.title = element_text(size = 16)
-  )
+  scale_x_continuous(limits = c(0, max(recovery_plot$Observed) * 1.1)) +
+  scale_y_continuous(limits = c(0, max(recovery_plot$Observed) * 1.1)) +
+  labs(x = "Observed (pg/ml)", y = "Expected (pg/ml)", title = "Figure S2: Recovery") +
+  base_theme
+
+fig_s2
+ggsave("./docs/figureS2_recovery.png",
+       width = fig_width_single-1.5,
+       height = fig_height_single-1.5,
+       dpi = fig_dpi)
 
 
 recovery_long <- recovery_plot %>%
@@ -284,13 +295,13 @@ recovery_long <- recovery_plot %>%
   pivot_longer(cols = c(Observed, Expected), 
                names_to = "Type", values_to = "Concentration")
 
-ggplot(recovery_long, aes(x = Dilution_label, y = Concentration, 
+ggplot(recovery_long, aes(x = Dilution_label, y = Concentration,
                           color = Type, group = Type)) +
-  geom_point(size = 3) +
-  geom_line() +
-  labs(x = "Dilution", y = "Concentration (pg/mL)", 
+  geom_point(size = point_size, alpha = point_alpha) +
+  geom_line(linewidth = line_width) +
+  labs(x = "Dilution", y = "Concentration (pg/mL)",
        title = "Observed vs Expected - P20", color = "") +
-  theme_minimal()
+  base_theme
 
 # Correlation
 cor_test <- cor.test(recovery_plot$Observed, recovery_plot$Expected)
@@ -308,7 +319,7 @@ cat("Recovery:", mean_recovery, "±", sd_recovery, "%\n")
 ```
 
 
-```{r}
+```{r recovery-stats}
 # Correlation
 cor_test <- cor.test(recovery_plot$Observed, recovery_plot$Expected)
 r <- round(cor_test$estimate, 3)
@@ -333,3 +344,62 @@ data <- read_csv("./data/Merged_ELISA_results_ALLPLATES.csv")
 
 PENDING
 
+# Intra-assay CV
+
+```{r cv-analysis}
+cv_data <- read.csv("./data/CV_experiment_data.csv")
+
+cv_by_sample <- cv_data %>%
+  filter(Sample != "") %>%
+  group_by(Plate_num, Sample) %>%
+  summarise(
+    Mean_OD = mean(OD, na.rm = TRUE),
+    SD_OD   = sd(OD, na.rm = TRUE),
+    N       = n(),
+    CV_perc = (SD_OD / Mean_OD) * 100,
+    .groups = "drop"
+  )
+
+mean_cv <- round(mean(cv_by_sample$CV_perc, na.rm = TRUE), 2)
+
+cv_by_sample %>%
+  mutate(across(where(is.numeric), ~round(.x, 3))) %>%
+  kable(caption = paste0("Intra-assay CV by sample (average CV = ", mean_cv, "%)")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover"))
+
+range_cv <- range(cv_by_sample$CV_perc, na.rm = TRUE)
+cat("Average CV across all samples:", mean_cv, "%\n")
+cat("Range of CV values:", range_cv[1], "to", range_cv[2], "%\n")
+```
+
+# Inter-assay CV
+
+```{r cv-inter-assay}
+cv_inter_data <- read.csv("./data/CV_inter_assay.csv")
+
+cv_inter_by_sample <- cv_inter_data |>
+  filter(trimws(Sample) != "") |>
+  group_by(Sample, Plate_num) |>
+  summarise(
+    Mean_OD = mean(OD, na.rm = TRUE),
+    SD_OD   = sd(OD, na.rm = TRUE),
+    N       = n(),
+    CV_perc = (SD_OD / Mean_OD) * 100,
+    .groups = "drop"
+  )
+
+mean_cv_inter <- round(mean(cv_inter_by_sample$CV_perc, na.rm = TRUE), 2)
+
+caption_inter <- paste0(
+  "Inter-assay CV by sample (average CV = ", mean_cv_inter, "%)"
+)
+
+cv_inter_by_sample |>
+  mutate(across(where(is.numeric), ~round(.x, 3))) |>
+  kable(caption = caption_inter) |>
+  kable_styling(bootstrap_options = c("striped", "hover"))
+
+range_cv_inter <- range(cv_inter_by_sample$CV_perc, na.rm = TRUE)
+cat("Average CV across all samples:", mean_cv_inter, "%\n")
+cat("Range of CV values:", range_cv_inter[1], "to", range_cv_inter[2], "%\n")
+```
