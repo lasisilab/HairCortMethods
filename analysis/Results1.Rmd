@@ -421,7 +421,7 @@ final_plot
   
 
 # Save high-resolution figure for publication
-ggsave("./docs/figure1.png",
+ggsave("./docs/figure-1-spike-and-subtraction.png",
        width = fig_width_double,
        height = fig_height_double+0.5,
        dpi = fig_dpi)

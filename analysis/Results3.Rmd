@@ -405,7 +405,7 @@ combined <-(p_bind_weight +
 
 combined
 # Save the figure
-ggsave("./docs/figure3A.png",
+ggsave("./docs/figure-3a-mass-vs-count-bind.png",
       width = fig_width_double,
       height = fig_height_single,
       dpi = fig_dpi)
@@ -498,7 +498,7 @@ plot3B <- (p_cort_weight +
 plot3B
 
 # Save the figure
-ggsave("./docs/figure3B.png",
+ggsave("./docs/figure-3b-mass-vs-count-conc.png",
        width = fig_width_double,
        height = fig_height_single,
        dpi = fig_dpi)

@@ -138,7 +138,7 @@ fig_s1 <- ggplot() +
   base_theme
 
 fig_s1
-ggsave("./docs/figureS1_parallelism.png",
+ggsave("./docs/figure-s1-parallelism.png",
        width = fig_width_double,
        height = fig_height_single,
        dpi = fig_dpi)
@@ -284,7 +284,7 @@ fig_s2 <- ggplot(recovery_plot, aes(x = Observed, y = Expected)) +
   base_theme
 
 fig_s2
-ggsave("./docs/figureS2_recovery.png",
+ggsave("./docs/figure-s2-recovery.png",
        width = fig_width_single-1.5,
        height = fig_height_single-1.5,
        dpi = fig_dpi)

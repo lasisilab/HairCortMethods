@@ -226,7 +226,7 @@ combined <-(p1 +
 )
 combined
 
-ggsave("./docs/figure4.png",
+ggsave("./docs/figure-4-mass-vs-count-normalized.png",
        width = fig_width_double,
        height = fig_height_single,
        dpi = fig_dpi)

@@ -232,7 +232,7 @@ fig2_combined <- ggplot(data_combined,
 fig2_combined
 
 # Save the figure
-ggsave("./docs/figure2.png",
+ggsave("./docs/figure-2-sample-dilutions.png",
       width = fig_width_single,
       height = fig_height_single,
       dpi = fig_dpi)
